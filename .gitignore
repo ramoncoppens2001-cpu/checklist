@@ -3,3 +3,6 @@
 
 # echte inventarisaties met klantnamen: nooit online
 voorbeelden/*.html
+
+# testomgeving met fictieve dossiers (lokaal testen)
+testomgeving/
