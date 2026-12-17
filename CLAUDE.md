@@ -137,18 +137,31 @@ Werk op een nieuwe branch; commit en push alleen als Ramon erom vraagt.
   (`bijgewerkt` anders dan bij het openen), dan weigert `instBewaar` en moet je opnieuw openen. Zonder map geldt
   het TEAM-blok; "Kopieer als TEAM-blok" zet het team in dat formaat op het klembord. `TEAM_BRON` zegt waar het
   team vandaan komt. Test: `.werk/inst_cdp.py` (met de lokale server, zie Akkoorden).
-- **Ingelogd** (sinds V1.9): "Ik ben" (`AKK.ik`, localStorage `checklisttool:ik`, te kiezen in Instellingen en in het
-  akkoordpaneel) is wie de tool gebruikt. Een nieuw dossier krijgt dat als Checklist ingevuld door (`analyseer`,
+- **Instellingen als overzicht** (sinds V1.25): `toonInstellingen()` toont blok Jij (avatar, rollen via `rolTekst`, keuze
+  Ik ben) en blok Beheer met tegels Team (`toonTeam()`, de oude teamlijst) en Handtekeningen (`toonHandtekeningen()`, alleen
+  als `instMagBewaren()`); beide hebben `terugKnop` naar Instellingen. **Wisselen** van Ik ben (de knoppen bij de eerste
+  keuze, `vraagWieBenJe`, en `toonWisselPersoon`) gaat via `wisselIk()`: `zetIk`, venster dicht, `naarThuis()` (taxateur/uitvoerend zonder
+  dossier: beginscherm; secretariaat/beheerder of met open dossier: dashboard) en `toonWissel()` (kaartje "Je bent nu …",
+  verdwijnt na 2,3 s; avatar in de kop licht op). `zetIk` zelf blijft stil (tests). Test: `.werk/v125_test.py` (met de server).
+- **Wisselen is bewust een omweg** (sinds V1.26, wens van Ramon): er is geen keuzelijst Ik ben meer (niet in het dashboard,
+  het overzicht of Instellingen). In Instellingen › Jij staat het linkje "Werkt iemand anders op deze pc?" (`#instWissel`) →
+  `toonWisselPersoon()`: team als knoppen (`wieKnoppen("data-wiekeus", AKK.ik)`, jijzelf niet), eerst aanwijzen, dan de knop
+  "Ja, ik ben …"; ook "log uit". Zonder Ik ben: knop "Kies wie je bent" → `vraagWieBenJe(true)`. Test: `.werk/v126_test.py`.
+- **Ingelogd** (sinds V1.9): "Ik ben" (`AKK.ik`, localStorage `checklisttool:ik`, alleen te wisselen in Instellingen) is wie de tool gebruikt. Een nieuw dossier krijgt dat als Checklist ingevuld door (`analyseer`,
   niet bij de voorbeelddossiers); bij wisselen gaat het veld mee als het leeg was of de vorige persoon had. In de kop
   wordt het tandwiel een rondje met de initialen (`ikKnop()`); onder het veld staat `ikHint()`.
 - **Rollen en wat je ziet** (sinds V1.10, blok "wie ben je" vóór "één checklist bekijken"): `ikRol()` kiest uit de
-  rollen van "Ik ben": `beheerder` > `uitvoerend` > `taxateur` > `secretariaat`. Sinds V1.14 staat het overzicht
-  (`akkPaneel(true)`) alleen achter de knop rechtsboven (`#knopAkkoorden`, vier tegels, venster "Overzicht
-  checklists"); het beginscherm is voor iedereen hetzelfde, met in `#akkPaneel` alleen `akkStartRegel()`: één regel
+  rollen van "Ik ben": `beheerder` > `uitvoerend` > `taxateur` > `secretariaat`. Het overzicht staat achter het tabblad
+  Dashboard (zie Kop); het beginscherm is voor iedereen hetzelfde, met in `#akkPaneel` alleen `akkStartRegel()`: één regel
   als er iets op jou wacht of terugkomt (of koppel / geef toegang). In het overzicht ziet de invuller "Terug naar
   jou: niet akkoord" (`terugNaarMij`) en zijn eigen lopende checklists (`vanMij`).
-  Knoppen rechtsboven: opnieuw beginnen, overzicht, uitleg, en helemaal rechts "Ik ben" (rondje).
-- **Dashboard per rol** (sinds V1.16, blok vóór "één checklist bekijken"): de knop rechtsboven opent het scherm
+- **Kop** (sinds V1.26, `tekenKopTabs()`): naast het logo twee tabbladen (`#koptabs`): Dashboard (met teller van wat op jou
+  wacht, `data-actie="kopdash"` → `naarDashboard`) en de checklist ("Checklist 10482", of "Nieuwe checklist",
+  `data-actie="kopcl"`). `inChecklist()` (dossier open, of map kiezen) zet `body.inchecklist`: alleen dan staan de stappen 1-4
+  en Opnieuw beginnen in de kop. `opDashboard()` bepaalt welk tabblad aan staat. Het logo gaat buiten een checklist naar het
+  dashboard. Op de telefoon (≤560 px) geen stappen in de kop, de tabbladen kort. Rechts: opnieuw beginnen, uitleg, Ik ben.
+  Ikonen in de kop zijn 16 px in een rondje van 32 en de lijn onder de kop is een `box-shadow` (anders een halve pixel scheef).
+- **Dashboard per rol** (sinds V1.16, blok vóór "één checklist bekijken"): het tabblad Dashboard opent het scherm
   `#s-dashboard` (`naarDashboard()`, `tekenDashboard()`, ook zonder geladen dossier). Per `ikRol()`: taxateur = Te
   checken, Jij gaf niet akkoord, Onlangs door jou akkoord; secretariaat = Te checken (factuur en laatste check), Klaar
   om af te ronden (knop Rond af, `data-dbrondaf`), Ligt nog bij de taxateur, Onlangs afgerond; uitvoerend = Terug naar
@@ -354,7 +367,7 @@ IndexedDB (`akkGeheugen`), per sessie vraagt de browser "toestaan" (`akkToegang`
 Stand per checklist: `akkStand()` (wacht / nee / klaar / afgerond). "Ik ben" (`AKK.ik`, localStorage
 `checklisttool:ik`) bepaalt wat op jou wacht; alleen de gevraagde persoon kan voor die rol akkoord geven
 (vertrouwen, zoals een paraaf; op de schijf is de eigenaar van elk akkoordbestand te zien).
-Schermen: lijst op het beginscherm (`#akkPaneel`, `akkPaneel()`) en achter de knop in de kop (`#knopAkkoorden`,
+Schermen: lijst op het beginscherm (`#akkPaneel`, `akkPaneel()`) en achter het tabblad Dashboard (sinds V1.26; eerder `#knopAkkoorden`,
 teller); `akkOpen()` toont het blad (`akkVulBlad`) met Akkoord / Niet akkoord (opmerking verplicht);
 `toonTerAkkoord()` (knop bij Overzicht en in de PDF-studio) kiest 1e taxateur, secretariaat en invuller,
 `akkStuur()` schrijft het bestand en `akkGestuurd()` opent een mailto. Op het blad van het geopende dossier
@@ -404,8 +417,9 @@ binnen de gekoppelde Dossiers-map, dan berekent `akkPadUitMap()` met `AKK.root.r
 (`S.relPad`); dat gaat mee in de checklist (`relPad`), zodat de tool het dossier na het tweede akkoord terugvindt.
 
 **Eigen pdf** (`PdfPen`, `maakChecklistPdf`, blok vóór de Akkoorden): een pdf zonder printdialoog, in de stijl van
-Formulier: Helvetica (WinAnsi, breedtes in `PDF_BREEDTE`), vectorvinkjes, het logo uit `LOGO_D`, per akkoord een vak
-met gele balk, naam, tijd en het akkoordbestand. Enkel object past op één blad (marges `L 13, R 197, ONDER 282`);
+Formulier: Helvetica (WinAnsi, breedtes in `PDF_BREEDTE`), vectorvinkjes, het logo uit `LOGO_D`, per akkoord (sinds V1.26
+zonder vak, keuze van Ramon uit drie varianten): "Akkoord · naam" en tijd links, de handtekening rechts; geen rand, gele
+balk of bestandsnaam (`pdfAkkVak`; op het blad `akkBlokHtml`, in het venster Handtekeningen `htVakHtml`). Enkel object past op één blad (marges `L 13, R 197, ONDER 282`);
 een portefeuille krijgt een bijlage per object. Bekijken: `.werk/pdf_maak_test.py` en
 `powershell.exe -File .werk/pdf_naar_png.ps1 -Pdf … -Uit …` (Windows-pdf-weergave naar png).
 
@@ -418,6 +432,24 @@ Back-testing en Ondertekening), rekenmodellen (.xlsm met verborgen Comparison), 
 (`python -I -m http.server 8765 --bind 127.0.0.1`), dan `python -I .werk/e2e.py` (hele keten als AP, MO, DC, KK,
 JV en RSC, pdf's naar `.werk/pdf/e2e_*.pdf`) en `.werk/e2e_terugval.py` (laadvenster, map weg → download).
 `akk_cdp.py` en `inst_cdp.py` gebruiken nu dezelfde server (`/.werk/…`).
+
+**Handtekeningen** (sinds V1.24, blok "Handtekeningen" vóór het A4-blok): de beheerder koppelt in Instellingen ›
+Handtekeningen beheren (`toonHandtekeningen`) een gescande png/jpg aan iemand uit het team; de bestandsnaam raadt de persoon
+(`htRaadPersoon`: `daan_klaver_sign.png` → DK). `htVerwerk` maakt het papier doorzichtig, de inkt één kleur, snijdt de rand
+eraf en verkleint (±300 px hoog). Per persoon `grootte` (mm), `dx`, `dy`, `dikte` (lijndikte, `htMetDikte`) en `kleur`.
+Opslag: `.checklists\handtekeningen.json` (`{ schema, bijgewerkt, door, lijst: { INI: {...} } }`), nooit in `index.html`
+(repo openbaar; de map `handtekeningen\` staat in `.gitignore`). `htLaad()` in `akkLaad`, `htBereid` zet ze klaar voor de pdf
+(`HT.pdf`, FlateDecode + SMask via `PdfPen.beeld`). In de pdf: in het akkoordvak bij Akkoord (`pdfAkkVak`, kolom Akkoord 50%)
+en bij Ingevuld door in de gegevens (twee kolommen, max `HT_CEL` mm hoog), zodat een enkel object op één blad blijft.
+Niet bij Niet akkoord of Akkoord gevraagd. TA's = secretariaat. Test: `.werk/v124_test.py` (echte plaatjes, pdf's, proef,
+venster op 1280/375) en `.werk/v124_map.py` (opslaan en teruglezen, met de server).
+**Map handtekeningen** (sinds V1.26, `htUitMap`, `HT_MAP`): scans in `.checklists\handtekeningen` koppelt de tool bij het laden
+(`htLaad`, hoogstens eens per minuut; `htLaad(true)` bij het venster) op bestandsnaam aan een persoon. Bekend = zelfde `bron`
+én `bronTijd` in de lijst. Een nieuwe scan houdt grootte, plek, dikte en kleur (`{ ...HT_STANDAARD, ...oud, ...verwerkt }`).
+Niet te koppelen namen staan in `HT.losse` en als regel zonder persoon in het venster. Alleen wie `instMagBewaren()` schrijft
+`handtekeningen.json` (met de `bijgewerkt`-controle); anderen gebruiken ze alleen in het geheugen. Test: `.werk/v126_test.py`.
+**2027** (nog te doen): `AKK_JAAR` staat vast op 2026. Een gekoppelde map `2027` werkt grotendeels, maar teksten noemen 2026
+en `instellingen.json` en `handtekeningen.json` moeten dan ook in `2027\.checklists` staan.
 
 **Pdf-tekst** (`PdfDoc`): objecten uit de ruwe bytes, objectstreams, FlateDecode
 (`DecompressionStream`), paginaboom, lettertypen met ToUnicode of codering, formulieren (`Do`).

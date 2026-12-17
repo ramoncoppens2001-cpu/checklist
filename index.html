@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Checklist Tool V1.23 · 10-12-2026 -->
+<!-- Checklist Tool V1.26 · 17-12-2026 -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -215,7 +215,7 @@ kbd{font:600 10.5px var(--mono);padding:1px 5px;border-radius:5px;background:rgb
 
 /* ---------- kop ---------- */
 .kop{background:var(--kopvlak);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
-  border-bottom:1px solid var(--lijn);position:sticky;top:0;z-index:40;height:var(--kophoogte);flex:0 0 auto}
+  box-shadow:inset 0 -1px 0 var(--lijn);position:sticky;top:0;z-index:40;height:var(--kophoogte);flex:0 0 auto}
 @supports not (backdrop-filter:blur(1px)){.kop{background:#FAF9F7}}
 .kopbinnen{height:100%;max-width:1600px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:16px}
 .merk{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--inkt);cursor:pointer;letter-spacing:-.015em;flex:0 0 auto;border:0;background:none;padding:4px 6px 4px 0;font-size:15px}
@@ -317,6 +317,7 @@ kbd{font:600 10.5px var(--mono);padding:1px 5px;border-radius:5px;background:rgb
 .vldraster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 18px;padding:14px 16px 4px}
 .vld{margin-bottom:14px;min-width:0}
 .vld.breed{grid-column:1/-1}
+.vld.dubbel{grid-column:span 2}
 .vld>label{display:block;font-size:12px;font-weight:500;color:var(--zacht);margin-bottom:6px}
 .optioneel{font-weight:400;color:var(--flauw)}
 .invoer,.vld input{width:100%;font-size:13.5px;padding:8px 11px;border:0;border-radius:var(--r-klein);background:var(--vlak);color:var(--inkt);transition:box-shadow var(--soepel),background var(--soepel)}
@@ -353,7 +354,8 @@ details.uitklap[open] summary::before{transform:rotate(90deg)}
 .ktegel:hover,.ktegel:focus-visible{transform:translateY(-2px);box-shadow:var(--schaduw-op);outline:none}
 .ktegel:focus-visible{box-shadow:0 0 0 2px var(--navy),var(--schaduw-op)}
 .ktegel:active{transform:scale(.99)}
-.ktbeeld{height:190px;flex:0 0 auto;overflow:hidden;background:var(--illu-lucht)}
+.ktegel{container-type:inline-size}
+.ktbeeld{height:max(190px,36cqw);flex:0 0 auto;overflow:hidden;background:var(--illu-lucht)}
 .kttekst{display:flex;flex-direction:column;gap:8px;padding:20px 26px 24px;flex:1 1 auto}
 .ktegel b{font-size:24px;font-weight:700;letter-spacing:-.02em}
 .ktuitleg{font-size:14px;color:var(--zacht);line-height:1.5}
@@ -594,7 +596,8 @@ details.uitklap[open] summary::before{transform:rotate(90deg)}
 .kvink svg{width:20px;height:20px;padding:4px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--navy4);color:transparent;transition:background var(--soepel),color var(--soepel),box-shadow var(--soepel)}
 .kand.gekozen .kvink svg{background:var(--goed);color:#fff;box-shadow:none}
 .kinfo{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:9px;row-gap:3px;align-items:center;border:0;background:none;text-align:left;padding:7px 8px 7px 2px;cursor:pointer}
-.kinfo .ft{grid-row:1/3}
+.kinfo .ft{grid-row:1/3;width:44px;padding:0}
+.zrij .ft{width:44px;padding:0}
 .ktekst{display:flex;flex-direction:column;min-width:0}
 .knaam{font-size:12.8px;font-weight:500;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .kpad{font-size:11.5px;color:var(--flauw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -895,7 +898,7 @@ details.uitklap[open] summary::before{transform:rotate(90deg)}
 .railsluit{display:none}
 
 /* ---------- 3 · overzicht ---------- */
-.tegels{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .tegel{background:var(--wit);border-radius:var(--r-kaart);box-shadow:var(--schaduw);padding:16px 18px;min-width:0;position:relative}
 .tegel .tl{font-size:11.5px;color:var(--flauw);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .tegel .tw{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:8px 0 6px;font-variant-numeric:tabular-nums}
@@ -909,6 +912,7 @@ details.uitklap[open] summary::before{transform:rotate(90deg)}
 .tegel.hoofd .tbalk i{background:var(--geel)}
 .checkpunten{padding:10px 16px 14px;display:flex;flex-direction:column;gap:6px}
 .cpunt{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.45;background:#FFF1E4;border-radius:10px;padding:9px 12px}
+.vlijf > .cpunt + .cpunt{margin-top:6px}
 .cpunt.mis{background:var(--signaal-t)}
 .cpunt .dci{width:16px;height:16px;border-radius:50%;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;font-size:10px;font-weight:700;background:#E07B00;color:#fff}
 .cpunt.mis .dci{background:var(--signaal)}
@@ -1161,7 +1165,7 @@ details.geavanceerd .sttekst{margin:4px 0 10px}
 
 
 /* ---------- akkoorden (V1.7) ---------- */
-.rakk{border:.3mm solid #25273A;border-left:1.4mm solid #FFDF00;padding:1mm 2mm;line-height:1.35;font-size:9px;margin:.3mm 0}
+.rakk{padding:.6mm 0;line-height:1.35;font-size:9px;margin:.3mm 0}
 .rakk b{font-weight:700}
 .rakk small{display:block;color:#666874;font-size:7.8px}
 .rakk.wacht{border-color:#C4C5CC;border-left-color:#C4C5CC;color:#666874}
@@ -1170,8 +1174,6 @@ details.geavanceerd .sttekst{margin:4px 0 10px}
 .akkpaneel.mij{box-shadow:0 0 0 2px var(--geel),var(--schaduw)}
 .akkkop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .akkkop b{display:block;font-size:16px;font-weight:700;margin-top:2px}
-.akkik{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--zacht)}
-.akkik select{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:0;background:var(--vlak);color:var(--inkt);max-width:220px}
 .akkuitleg{margin:0;font-size:13px;color:var(--zacht)}
 .akkpaneel>.k{align-self:flex-start}
 .akksub{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--flauw);margin-top:2px}
@@ -1191,7 +1193,7 @@ details.geavanceerd .sttekst{margin:4px 0 10px}
 .akkwie small{grid-column:2/-1;color:var(--flauw);font-size:12px}
 .akkfeiten{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--zacht);margin:0 0 10px}
 .akkfeiten b{color:var(--inkt)}
-.akkblad{background:#E7E2DD;border-radius:12px;padding:12px;overflow:auto;max-height:58vh;margin-top:10px}
+.akkblad{background:#E7E2DD;border-radius:12px;padding:12px;overflow:hidden;margin-top:10px}
 .akkblad .a4{margin:0 auto 12px}
 .akkvelden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 10px}
 .akkvelden select{width:100%}
@@ -1203,11 +1205,21 @@ details.geavanceerd .sttekst{margin:4px 0 10px}
 .akkover{padding:12px 16px}
 .akkover .akkmini{margin:0}
 .akkknop{position:relative}
-.akkknop .teller{position:absolute;top:1px;right:0;min-width:16px;height:16px;border-radius:8px;background:var(--signaal);color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+.akkknop .teller{position:absolute;top:-3px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:var(--signaal);color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 0 0 2px var(--kop-achter,#F7F5F2)}
+/* kop (V1.26): tabbladen naast het logo; stappen en Opnieuw beginnen alleen in een checklist */
+body:not(.inchecklist) .stappen,body:not(.inchecklist) #knopOpnieuw{display:none}
+.koptabs:empty{display:none}
+.koptabs{display:inline-flex;gap:2px;background:rgba(37,39,58,.06);border-radius:var(--r-pil);padding:3px;flex:0 0 auto}
+.koptabs button{border:0;background:none;font:500 13px var(--sans);color:var(--zacht);height:32px;padding:0 14px;border-radius:var(--r-pil);display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
+.koptabs button:hover:not(.aan){color:var(--inkt)}
+.koptabs button.aan{background:var(--wit);color:var(--inkt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.05)}
+.koptabs b{font-weight:700}
+.tabteller{min-width:16px;height:16px;border-radius:8px;background:var(--signaal);color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+.tabkort{display:none}
 @media (max-width:760px){
   .akkvelden{grid-template-columns:minmax(0,1fr)}
-  .akkwie{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .akkwie small{grid-column:1/-1}
+  .akkwie{grid-template-columns:auto minmax(0,1fr)}
+  .akkwie > span:not(.st),.akkwie small{grid-column:1/-1}
   .akkrij{grid-template-columns:minmax(0,1fr) auto}
   .akknr{display:none}
 }
@@ -1215,7 +1227,7 @@ details.geavanceerd .sttekst{margin:4px 0 10px}
 .pdfvoorbeeld{display:block;width:100%;height:70vh;border:0;border-radius:10px;background:#525659}
 /* ---------- instellingen: het team (V1.8) ---------- */
 .ikavatar{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--geel);font-size:9.5px;font-weight:700;letter-spacing:-.03em;line-height:1;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
-.instbron{font-size:12.5px;color:var(--zacht);background:var(--vlak-warm);border-radius:10px;padding:9px 12px;margin-bottom:12px}
+.instbron{overflow-wrap:anywhere;font-size:12.5px;color:var(--zacht);background:var(--vlak-warm);border-radius:10px;padding:9px 12px;margin-bottom:12px}
 .instkop{display:flex;align-items:baseline;gap:12px;margin:4px 0 8px}
 .instkop b{font-size:15px}
 .teamkop,.teamrij{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1.3fr) auto 32px;gap:8px;align-items:center}
@@ -1231,6 +1243,59 @@ details.geavanceerd .sttekst{margin:4px 0 10px}
 .teamrol input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
 .instacties{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .instik{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+/* Instellingen als overzicht (sinds V1.25): Jij en Beheer */
+.instblok{border-radius:var(--r-groot);padding:14px 16px;background:var(--vlak-warm)}
+.instblok+.instblok{margin-top:12px}
+.instblok .kicker{margin-bottom:8px}
+.instjij{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ijavatar{flex:0 0 46px;width:46px;height:46px;font-size:14px}
+.ijtekst{display:flex;flex-direction:column;min-width:0;flex:1 1 160px}
+.ijtekst b{font-size:16px}
+.ijtekst small{font-size:12.5px;color:var(--zacht)}
+.ijuitleg{font-size:12.5px;color:var(--flauw);margin:10px 0 0}
+.instbeheer{background:var(--wit);border:1px solid var(--lijn-sterk)}
+.instbkop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.instslot{font-size:12px;font-weight:600;color:var(--zacht);background:var(--vlak);border-radius:var(--r-pil);padding:3px 10px}
+.instslot.open{color:var(--navy);background:var(--geel-t)}
+.insttegels{display:grid;gap:8px;margin:4px 0 12px}
+.insttegel{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--inkt);background:var(--vlak-warm);border:0;border-radius:var(--r);padding:13px 14px;cursor:pointer;transition:background var(--soepel),box-shadow var(--soepel)}
+.insttegel:hover{background:var(--cream)}
+.insttegel:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.itik{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--geel);display:inline-flex;align-items:center;justify-content:center}
+.ittekst{display:flex;flex-direction:column;min-width:0;flex:1}
+.ittekst b{font-size:15px}
+.ittekst small{font-size:12.5px;color:var(--zacht)}
+.itknop{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;white-space:nowrap}
+@media (max-width:420px){ .itknop{font-size:0;gap:0} .instblok{padding:12px} }
+/* handtekeningen (sinds V1.24): per persoon het akkoordvak zoals in de pdf, in mm */
+:root{--ht-zoom:1.4;--ht-inkt-rand:#25273A}
+.htuitleg{font-size:12px;align-self:center;flex:1 1 240px}
+.htrijen{display:grid;gap:10px}
+.htrij{background:var(--vlak-warm);border-radius:var(--r);padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"boven boven" "vb inst";gap:10px 18px;align-items:center}
+.htboven{grid-area:boven;display:flex;align-items:center;gap:10px;min-width:0}
+.htwie{width:auto;max-width:260px;padding:7px 9px;font-size:13px}
+.htbron{font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.htvoorbeeld{grid-area:vb;background:var(--wit);border-radius:var(--r-klein);padding:6px;overflow:hidden}
+.htvbl{display:block;font-size:11px;color:var(--flauw);margin:2px 0 2px}
+.htcel{border:.3mm solid var(--navy5)}
+.htvak{position:relative;zoom:var(--ht-zoom);font-family:Helvetica,Arial,sans-serif;color:var(--navy);line-height:1}
+.htrand{position:absolute;left:0;right:0;top:1mm;border:.3mm solid var(--ht-inkt-rand);border-left:1.4mm solid var(--geel)}
+.htr{position:absolute;left:3mm;white-space:nowrap}
+.htr-vet{font-weight:700}
+.htr-grijs{color:#666874}
+.htr-licht{color:#92939C}
+.htplek{position:absolute;line-height:0}
+.hthand{display:inline-block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.htinst{grid-area:inst;display:grid;gap:6px;min-width:0}
+.htschuif{display:grid;grid-template-columns:120px minmax(0,1fr) 56px;align-items:center;gap:8px;font-size:12.5px;color:var(--zacht)}
+.htschuif input[type=range]{width:100%;accent-color:var(--navy)}
+.htschuif output{font-variant-numeric:tabular-nums;text-align:right;color:var(--inkt)}
+.htschuif select{grid-column:2/4;padding:6px 9px;font-size:13px}
+.htzonder{margin-top:12px;font-size:12.5px}
+.rakkhand{float:right;margin:-.6mm 0 -.6mm 2mm;line-height:0}
+@media (max-width:1100px){ .htrij{grid-template-columns:minmax(0,1fr);grid-template-areas:"boven" "vb" "inst"} }
+@media (max-width:760px){ :root{--ht-zoom:1} }
+@media (max-width:420px){ :root{--ht-zoom:.74} .htschuif{grid-template-columns:96px minmax(0,1fr) 48px} }
 @media (max-width:760px){
   .teamkop{display:none}
   .teamrij{grid-template-columns:80px minmax(0,1fr) 32px;padding:8px;border-radius:12px;background:var(--vlak-warm)}
@@ -1240,7 +1305,7 @@ details.geavanceerd .sttekst{margin:4px 0 10px}
 }
 
 /* ---------- rollen: overzicht van de beheerder (V1.10) ---------- */
-.dbtegels{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.dbtegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .dbtegel{background:var(--vlak-warm);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .dbtegel b{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
 .dbtegel span{font-size:11.5px;color:var(--zacht);line-height:1.3}
@@ -1252,7 +1317,6 @@ details.geavanceerd .sttekst{margin:4px 0 10px}
 .akksub.rood{color:var(--signaal)}
 /* dashboard per rol (V1.16) */
 .dbkop .rechtsin{align-items:center}
-.dbkop .akkik{font-size:13px}
 .dbtegels.groot{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .dbtegels.groot .dbtegel{background:var(--wit);box-shadow:var(--schaduw);border-radius:var(--r-kaart);padding:16px 18px}
 .dbtegels.groot .dbtegel b{font-size:32px}
@@ -1349,6 +1413,11 @@ details.zelfdoen .keuzetegels{margin-top:10px}
 .wieknop{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:0;background:var(--vlak-warm);border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;color:inherit}
 .wieknop b{font-size:14px}.wieknop span{font-size:12px;color:var(--zacht)}
 .wieknop:hover,.wieknop:focus-visible{background:var(--geel-t)}
+.htmapuitleg{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--zacht);margin:-4px 0 12px}
+.htmapuitleg svg{flex:0 0 auto;margin-top:1px}
+.wieknop.aan{background:var(--navy);color:#fff}.wieknop.aan span{color:rgba(255,255,255,.75)}
+.tekstknop{border:0;background:none;padding:0;font:inherit;color:var(--inkt);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.tekstknop:hover{color:var(--navy)}
 .mapkaart.metlijst .mapbeeld{display:none}
 .mapkaart.metlijst .vakdrop{min-height:0;padding:14px 16px}
 .mapkaart.metlijst .datavak{box-shadow:none;padding:0;background:none}
@@ -1423,7 +1492,7 @@ details.zelfdoen .keuzetegels{margin-top:10px}
   .staptekst small{display:none}
   .startkop h1,.dataintro h1,.ovkop h1,.mapkaart h1{font-size:24px}
   .start{padding-top:0;gap:18px}
-  .ktbeeld{height:140px}
+  .ktbeeld{height:max(140px,36cqw)}
   .kttekst{padding:16px 18px 18px}
   .ktegel b{font-size:21px}
   .mapkaart{padding:22px 18px 18px;margin-top:0}
@@ -1440,6 +1509,7 @@ details.zelfdoen .keuzetegels{margin-top:10px}
   .objrij .objtel{grid-column:3;grid-row:1}
   .objrij .objadres,.objrij .objplaats{grid-column:2/4;white-space:normal}
   .vldraster{grid-template-columns:minmax(0,1fr)}
+  .vld.dubbel{grid-column:auto}
   .datavak.klein .vakdrop{flex-direction:column;align-items:flex-start}
   .datavak.klein .knoppen{margin-left:0;justify-content:flex-start}
   .controle,.werk,.werkvlak{display:block}
@@ -1452,7 +1522,7 @@ details.zelfdoen .keuzetegels{margin-top:10px}
   .vbp{height:64vh;min-height:380px}
   .papier{padding:26px 22px;min-height:0}
   .papierwrap{padding:12px}
-  .bk kbd{display:none}
+  .bk kbd,.k > kbd{display:none}
   .beslisbalk{position:sticky;bottom:0;z-index:20;flex-wrap:wrap;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.07)}
   .bbtoel{flex:1 1 100%;flex-wrap:wrap;gap:6px}
   .bbtoel .invoer{padding:8px 11px}
@@ -1481,10 +1551,14 @@ details.zelfdoen .keuzetegels{margin-top:10px}
   .stappen button:not(.aan) .staptekst{display:none}
   .stappen button:not(.aan){padding:4px}
   .stappen{gap:2px}
+  .koptabs .tablang{display:none}
+  .stappen{display:none!important}
+  .koptabs .tabkort{display:inline}
+  .koptabs button{padding:0 10px}
 }
 @media (max-width:420px){
   .kopbinnen{gap:4px;padding:0 8px}
-  .kop .ikoonknop{width:27px}
+  .kop .ikoonknop{width:28px;height:28px}
   .kop .ikavatar{flex-basis:25px;width:25px;height:25px;font-size:9px}
   .kop .rechts{gap:0}
   .stapnr{width:22px;height:22px;font-size:11.5px}
@@ -1499,6 +1573,25 @@ details.zelfdoen .keuzetegels{margin-top:10px}
 .invrij .invsoort{font-size:12px;color:var(--zacht);white-space:nowrap}
 .invrij .invtel{grid-column:1/3;font-size:12px;color:var(--flauw)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* wisselen van Ik ben (sinds V1.25) */
+.wissel{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(37,39,58,.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:wsIn .22s ease-out both;cursor:pointer}
+.wissel.weg{animation:wsUit .25s ease-in both}
+.wsdoos{background:var(--wit);border-radius:var(--r-kaart);box-shadow:var(--schaduw-op);padding:26px 34px 24px;min-width:min(320px,100%);max-width:420px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;animation:wsDoos .38s cubic-bezier(.22,1.3,.36,1) both}
+.wsavatars{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.wsavatars .ikavatar{flex:0 0 auto}
+.wsvan{width:34px;height:34px;font-size:11px;opacity:.35;animation:wsVan .5s ease-out .1s both}
+.wspijl{color:var(--navy4);display:inline-flex}
+.wsnaar{width:60px;height:60px;font-size:18px;animation:wsPop .45s cubic-bezier(.22,1.5,.36,1) .12s both;box-shadow:0 0 0 0 rgba(255,223,0,.7)}
+.wsnaam{font-size:21px;line-height:1.25;color:var(--inkt)}
+.wsrol{display:inline-block;font-size:12.5px;font-weight:600;color:var(--navy);background:var(--geel-t);border-radius:var(--r-pil);padding:3px 11px}
+.wsuitleg{font-size:12.5px;color:var(--flauw);margin-top:6px}
+#knopInstellingen.nieuwik .ikavatar{animation:wsKop 1.2s ease-out 2}
+@keyframes wsIn{from{opacity:0}to{opacity:1}}
+@keyframes wsUit{to{opacity:0}}
+@keyframes wsDoos{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes wsVan{from{opacity:1;transform:scale(1.4)}to{opacity:.35;transform:none}}
+@keyframes wsPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1;box-shadow:0 0 0 0 rgba(255,223,0,.7)}100%{transform:none;box-shadow:0 0 0 14px rgba(255,223,0,0)}}
+@keyframes wsKop{0%{box-shadow:0 0 0 0 rgba(255,223,0,.9)}100%{box-shadow:0 0 0 10px rgba(255,223,0,0)}}
 
 /* ---------- afdrukken ---------- */
 @media print{
@@ -1515,6 +1608,7 @@ details.zelfdoen .keuzetegels{margin-top:10px}
 <body>
 <header class="kop"><div class="kopbinnen">
   <button class="merk" id="knopMerk" title="Naar de controle"><span class="vlag" aria-hidden="true"></span><span class="woord">Checklist Tool</span></button>
+  <nav class="koptabs" id="koptabs" aria-label="Dashboard of checklist"></nav>
   <nav class="stappen" id="stappen" aria-label="Stappen">
     <button data-stap="dossier">Dossier</button>
     <button data-stap="controle">Controle</button>
@@ -1524,9 +1618,8 @@ details.zelfdoen .keuzetegels{margin-top:10px}
   <span class="kopcontext" id="kopcontext"></span>
   <div class="rechts">
     <button class="ikoonknop" id="knopOpnieuw" title="Opnieuw beginnen" aria-label="Opnieuw beginnen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg></button>
-    <button class="ikoonknop akkknop verborgen" id="knopAkkoorden" title="Overzicht van de checklists ter akkoord" aria-label="Overzicht van de checklists"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="teller verborgen" id="akkTeller"></span></button>
     <button class="ikoonknop" id="knopUitleg" title="Hoe werkt het?" aria-label="Uitleg en sneltoetsen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg></button>
-    <button class="ikoonknop" id="knopInstellingen" title="Instellingen: het team" aria-label="Instellingen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+    <button class="ikoonknop" id="knopInstellingen" title="Instellingen: het team" aria-label="Instellingen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
   </div>
 </div></header>
 
@@ -1578,8 +1671,8 @@ details.zelfdoen .keuzetegels{margin-top:10px}
 "use strict";
 const MODUS = "bestand";
 const MERK = "logo";
-const VERSIE = "1.23";
-const VERSIES = [{"versie": "1.23", "datum": "10-12-2026", "punten": ["De tool leest de indeling van de schijf: staat er direct onder de opdrachtgever een dossiernummer, dan is het een enkel object; staat er een andere naam, dan is het een portefeuille met die naam.", "Projectnaam heet nu Portefeuille en wordt automatisch ingevuld met de naam van de portefeuillemap, net als jaar, opdrachtgever en dossiernummer.", "Kies je een map binnen een portefeuille, dan vult de tool ook Subportefeuille in. Die staat ook op het blad, in de pdf en in de naam van de pdf.", "Het jaar, de opdrachtgever en de portefeuille komen nu ook uit de gekoppelde map T:\\Dossiers, niet alleen uit een inventarisatie."]}, {"versie": "1.22", "datum": "10-12-2026", "punten": ["Stap voor stap: geen tweede balk meer onder de kop. Linksboven staat nu Stap 3 van 8 · Objectinformatie; klik erop voor een lijst met alle stappen. Ernaast een smalle balk met de voortgang per stap.", "In de kop staat bij Controle nu in welke stap je bent.", "Vinkjes, kruisjes en uitroeptekens staan precies in het midden van hun rondje."]}, {"versie": "1.21", "datum": "10-12-2026", "punten": ["Enkel object: geen veld Projectnaam meer, net als in de Excel-checklist. Bij een portefeuille blijft het staan.", "Ook op het blad en in de pdf van een enkel object staat geen projectnaam meer."]}, {"versie": "1.20", "datum": "10-12-2026", "punten": ["Nieuw: Stap voor stap. Je loopt de checklist per onderdeel door (Opdracht, Correspondentie, Objectinformatie …): bovenaan de stappen, daaronder de punten van de stap. Elk punt bevestig je zelf, ook wat de tool al heeft afgevinkt.", "Aan het eind van elke stap zie je wat je hebt besloten; daarna ga je door naar de volgende stap. Na de laatste stap kom je bij het overzicht.", "Rechtsboven kies je Stap voor stap of Lijst (de lijst links, zoals eerst). De tool onthoudt je keuze.", "De knoppen staan nu in een balk onderaan, met een grote groene knop Dit klopt. Enter doet hetzelfde.", "Controle: de lijst links staat tegen de rand en alles is minder rond."]}, {"versie": "1.19", "datum": "04-12-2026", "punten": ["Taxateurs: het beginscherm is je dashboard, met wat op jouw akkoord wacht. Onderaan start je zelf een checklist (enkel object of portefeuille).", "De knop rechtsboven en Nieuwe checklist brengen een taxateur naar hetzelfde beginscherm.", "Nog geen toegang tot de map of nog niet gekozen wie je bent? Dan zie je eerst het gewone beginscherm."]}, {"versie": "1.18", "datum": "04-12-2026", "punten": ["Berekening alleen-lezen: de knop Open de map met berekeningen zet het pad op je klembord en laat in een korte animatie zien hoe je de rekenmodellen in Verkenner zelf op alleen-lezen zet (Win+E, pad plakken, Eigenschappen, Alleen-lezen). Daarna klik je Gedaan.", "De hulp voor PowerShell is eruit: er hoeft niets meer op je computer te worden ingesteld.", "Portefeuille: de bestandsnamen haal je op met kopiëren en plakken in PowerShell, zoals in V1.13."]}, {"versie": "1.17", "datum": "04-12-2026", "punten": ["Back-testing: in het rekenmodel zie je alleen nog de tabbladen Comparison (Comparison total, BTL, resi, comparison (2) …) en Vergelijking, ook als ze verborgen zijn. Staat er geen, dan zie je alle tabbladen."]}, {"versie": "1.16", "datum": "03-12-2026", "punten": ["Foto’s laden pas als je erop klikt (of op Toon de foto’s): de tool leest niet meer tientallen grote foto’s tegelijk van de schijf.", "Alleen-lezen: bij het punt zie je meteen hoeveel rekenmodellen al op alleen-lezen staan en hoeveel nog niet.", "Stel één keer de hulp in (één opdracht plakken in PowerShell). Daarna start de tool PowerShell zelf: Controleer de stand, of Zet op alleen-lezen, met een balk en een bevestiging per bestand. Ook 80 berekeningen van een portefeuille in één keer.", "Zonder hulp werkt het nog zoals eerst: opdracht kopiëren en plakken.", "Padlengte opnieuw vormgegeven: het langste pad tegen de grens van 230, per pad hoeveel er over is, en rechts het pad in stukken met het aantal tekens per map.", "Een lange toelichting loopt op het blad en in de pdf door over meer regels, in plaats van af te breken met …. Ook een lange opmerking bij een akkoord.", "Nieuw: een toelichting bovenaan de checklist (bij Overzicht en bij Akkoord). Hij komt op de pdf onder de gegevens.", "Dashboard per rol achter de knop rechtsboven: taxateurs zien wat ze moeten checken, het secretariaat ook wat klaar is om af te ronden, uitvoerenden bij wie hun checklists liggen. Taxateurs en secretariaat komen bij het openen meteen op hun dashboard.", "Portefeuille: de tool leest niet meer de hele map via de browser, maar haalt de bestandsnamen op met PowerShell (via de hulp in één klik, anders kopiëren en plakken). Een bestand opent pas als je het bekijkt.", "Portefeuille met één huurlijst voor alle objecten: de tool leest de lijst en kijkt per object of het adres erin staat. Staat het erin, dan staat de lijst klaar; zo niet, dan blijft dat object open met “adres niet gevonden”."]}, {"versie": "1.15", "datum": "29-11-2026", "punten": ["De dossierlijst onthoudt de tool: bij Kies staat hij er meteen, in plaats van elke keer alle mappen opnieuw te lezen.", "Zodra de tool toegang heeft, werkt hij de lijst één keer op de achtergrond bij; naast vernieuw zie je wanneer dat was.", "Is de lijst er nog niet, dan kun je al zoeken in wat er gelezen is."]}, {"versie": "1.14", "datum": "29-11-2026", "punten": ["Bij het openen vraagt de tool meteen in een venster om toegang tot T:\\Dossiers\\2026 (of om de map te koppelen); daarna wie je bent.", "Het overzicht van de checklists staat niet meer op het beginscherm, maar achter de knop rechtsboven (nieuw icoon). Wacht er iets op jou, dan staat er één regel met Bekijk.", "Knoppen rechtsboven in een logische volgorde: opnieuw beginnen, overzicht, uitleg en helemaal rechts je initialen.", "Geen versienummer meer naast de naam; je vindt het onder de (i) en onderaan de pdf.", "Het tellertje bij Overzicht rechtsboven is weer zichtbaar (rood)."]}, {"versie": "1.13", "datum": "28-11-2026", "punten": ["Plak het pad van een map (Verkenner › Als pad kopiëren) en klik Open. Staat de map in de gekoppelde T:\\Dossiers\\2026, dan opent hij meteen.", "Staat de map ergens anders, dan haalt PowerShell in één keer alle bestandsnamen op, ook wat op alleen-lezen staat. Je plakt de lijst terug en de tool leest hem meteen in; handig voor grote portefeuilles.", "Een pad in het zoekvak van de dossierlijst werkt ook: Enter opent die map.", "Koos je bij het koppelen de schijf T:\\ of T:\\Dossiers, dan gaat de tool zelf naar T:\\Dossiers\\2026. Eerder gaf dat een verkeerd pad en geen dossiers."]}, {"versie": "1.12", "datum": "28-11-2026", "punten": ["Standaard koppel je nu de map T:\\Dossiers\\2026: de checklists staan in .checklists daarin, en de dossiers zoek je in dezelfde map.", "Heb je alleen .checklists gekoppeld, dan zegt de tool dat je één map hoger kiest, zodat het zoeken naar dossiers ook werkt.", "De initialen rechtsboven passen weer netjes in het rondje."]}, {"versie": "1.11", "datum": "27-11-2026", "punten": ["Is T:\\Dossiers gekoppeld, dan kies je het dossier uit een lijst met zoekvak, zonder Verkenner; je laatst geopende dossiers staan bovenaan.", "De browser onthoudt de map; vraagt hij opnieuw om toestemming, dan gebeurt dat bij je eerste klik, je hoeft geen knop te zoeken.", "Bij de eerste start vraagt de tool één keer wie je bent; daarna onthoudt de browser het.", "Kies je toch via Verkenner, dan opent die in T:\\Dossiers."]}, {"versie": "1.10", "datum": "27-11-2026", "punten": ["Zijn de 1e taxateur en het secretariaat allebei akkoord, dan maakt de tool de pdf zelf en zet hem in 06. Checklist van het dossier; een venster met een balk laat zien wat hij doet. Daarna gaat de checklist naar afgerond.", "De pdf maakt de tool zonder printvenster, in het ontwerp Formulier, met de akkoorden (naam en tijd) bij de checks.", "Stap 4 heet Akkoord. Maak PDF staat niet meer in de gewone route; zelf afdrukken kan nog onder Geavanceerd.", "Bij Akkoord: ‘Bekijk de pdf zoals hij wordt’.", "Het pad is nu T:\\Dossiers\\…; kies je de dossiermap binnen de gekoppelde map Dossiers, dan weet de tool het pad precies.", "Lukt het niet om in de dossiermap te schrijven, dan kun je de pdf downloaden en zelf neerzetten.", "Wat je ziet hangt af van wie je bent: taxateur en secretariaat zien eerst wat op hun akkoord wacht, de invuller zijn eigen checklists (met wat terugkomt bij niet akkoord bovenaan).", "Nieuwe rol beheerder (RSC): overzicht van alle checklists, met tellers per fase en bij wie iets ligt; herinneren en weghalen. Alleen een beheerder kan het team aanpassen."]}, {"versie": "1.9", "datum": "27-11-2026", "punten": ["Checklist ingevuld door wordt vanzelf ingevuld met wie er is ingelogd (Ik ben). Een eerder bewaard dossier waarin het al is ingevuld, blijft zoals het was.", "Kies je bij Ik ben iemand anders terwijl een dossier open staat, dan gaat Checklist ingevuld door mee (als het leeg was of de vorige persoon had).", "Rechtsboven staan je initialen in een rondje als je bent ingelogd; klikken opent Instellingen."]}, {"versie": "1.8", "datum": "27-11-2026", "punten": ["Instellingen (tandwiel in de kop): het team aanpassen in de tool. Per persoon initialen, naam, e-mail en de rollen taxateur, uitvoerend en secretariaat.", "Met de gedeelde map staat het team in .checklists\\instellingen.json: één keer aanpassen en iedereen ziet hetzelfde. Zonder map geldt het TEAM-blok in het bestand.", "Heeft iemand het team net aangepast, dan overschrijft Opslaan dat niet zomaar.", "Het TEAM-blok kan een vierde kolom e-mail hebben; de mail bij Stuur ter akkoord gebruikt die adressen.", "Kopieer als TEAM-blok: het team uit de instellingen in één keer in het bestand zetten."]}, {"versie": "1.7", "datum": "27-11-2026", "punten": ["Stuur ter akkoord (bij Overzicht en PDF): de checklist komt in T:\\Dossiers\\2026\\.checklists\\data, met wie akkoord moet geven (1e taxateur en secretariaat). Daarna opent een korte mail.", "Akkoord geven in de tool: op het beginscherm en achter de knop in de kop staat wat op jou wacht. Je bekijkt het blad en klikt Akkoord of Niet akkoord (met een opmerking).", "Elk akkoord is een eigen klein bestand in .checklists\\akkoord: wie, wanneer, welke checklist. Twee mensen tegelijk overschrijven elkaar nooit.", "Op het blad staat bij de checks ‘Akkoord gevraagd’, en daarna het akkoord met naam en tijd.", "Zijn alle akkoorden binnen: maak de pdf voor 06. Checklist en zet de checklist in afgerond.", "Eén keer de map T:\\Dossiers kiezen; de tool onthoudt hem. Bij ‘Ik ben’ kies je wie je bent."]}, {"versie": "1.6", "datum": "27-11-2026", "punten": ["Bij Berekening alleen-lezen: knop ‘Zet de berekeningen op alleen-lezen’. Je ziet de map en de rekenmodellen (.xlsm), vinkt aan wat moet, en klikt Zet op alleen-lezen.", "Daarna één keer plakken in PowerShell (de browser mag zelf geen bestanden aanpassen); daar loopt een balk mee en staat aan het eind hoeveel er zijn gezet. De code zelf blijft verstopt.", "Met ‘Gelukt: zet op In orde’ vinkt de tool het punt af, met een toelichting.", "PDF: standaard het ontwerp Formulier, gelijk aan de Excel-checklist. Andere ontwerpen staan onder Geavanceerd.", "Vier nieuwe ontwerpen volgens de Brand Guidelines en de Power BI-richtlijnen: Huisstijl, Kubus, Dashboard en Navy en teal."]}, {"versie": "1.5", "datum": "27-11-2026", "punten": ["Berekening: DRAFT in de naam telt niet meer tegen. Een rekenmodel als ‘11705-02 Werner von Siemensstraat DRAFT.xlsm’ in 4.1 Werkmap staat meteen klaar en wordt afgevinkt.", "Ook bij Onderbouwing markthuur en Berekening alleen-lezen telt het DRAFT-rekenmodel mee.", "Kopieën in een map back-up tellen net als Oud: wel in de lijst, niet klaar."]}, {"versie": "1.4", "datum": "27-11-2026", "punten": ["Nieuwe stijl, zoals Bronbestand: de vier stappen met nummer in de kop, keuzetegels met illustraties, en bij het dossier een samenvatting rechts met de knop om te beginnen.", "Het pad van de map stelt de tool zelf samen uit jaar, opdrachtgever en de naam van de map; plakken hoeft niet meer (aanpassen kan nog bij Pad).", "Berekening: rekenmodellen in submappen van de Werkmap en in Oud worden ook getoond. Staat er maar één rekenmodel, dan staat dat klaar, ook met DRAFT in de naam.", "Berekening: alleen-lezen en .xlsm wegen zwaarder; ‘Kopie van’ en ‘test’ gaan niet meer voor.", "Back-testing: het rekenmodel en het definitieve rapport staan klaar. Het rekenmodel opent op het tabblad Comparison (COM, BTL, resi …) en laat zien wat er is ingevuld.", "In een pdf zoekt de tool de back-testing en de ondertekening op, en opent hij de pagina waar die staan.", "Back-testing vinkt de tool nooit zelf af, behalve n.v.t. bij een volledige waardering of second opinion.", "De voorbeeldportefeuille is een herwaardering, met back-testing.", "Op een telefoon past de controle weer binnen het scherm."]}, {"versie": "1.3", "datum": "07-11-2026", "punten": ["Mappen volgens het sjabloon: 04. Berekening, 05. Rapport, 06. Checklist met Akkoord mails; bij een portefeuille de submappen 1 t/m 9 per object.", "Inventarisatie van een opdrachtgever inladen en dan het dossier kiezen; alleen-lezen komt mee.", "Objectmappen met een adres achter het nummer (12539 Radarweg 256) worden herkend.", "Akkoordmails van de taxateurs worden gevonden in Akkoord mails en andere akkoordmappen.", "Bij de berekening gaat het bestand op alleen-lezen voor.", "Back-testing kijkt ook in de map Vorige taxaties.", "Het sjabloon Onderbouwing referenties telt niet meer mee.", "Overzicht: controle van de mapindeling tegen het sjabloon.", "Op een telefoon passen de vier stappen in de kop."]}, {"versie": "1.2", "datum": "30-10-2026", "punten": ["Team met namen en rollen: 8 taxateurs, 15 uitvoerende taxateurs en het secretariaat.", "Bij Checklist ingevuld door staan alleen de uitvoerende taxateurs.", "Taxateurs staan in de volgorde waarin je ze kiest, met 1e en 2e erbij; zo komen ze ook op de pdf.", "Bij de paraaf voor de dossiercheck stelt de tool de 1e taxateur voor.", "Op de pdf staan namen met initialen; in het ontwerp Formulier krijgen lange namen twee vakken.", "PK en AT zijn uit de lijst gehaald; YE en ST zijn erbij gekomen.", "Versienummer in de tool, onderaan de pdf en in de bestandsnaam."]}, {"versie": "1.1", "datum": "30-10-2026", "punten": ["Open velden om zelf een naam of initialen te typen, bij Taxateurs, Checklist ingevuld door en de parafen.", "Blok TEAM bovenaan het bestand, om namen en rollen in Kladblok aan te passen."]}, {"versie": "1.0", "datum": "30-10-2026", "punten": ["Voortgangsbalk bij het inlezen van een map, met een knop Stoppen.", "Opnieuw beginnen gaat terug naar de keuze enkel object of portefeuille.", "Knop Maak PDF, en zes ontwerpen voor de pdf met een voorbeeld.", "Op de pdf donkere vinkjes, n.v.t. lichtgrijs, geen voetnoot, en bovenaan 'aanwezig'."]}];
+const VERSIE = "1.26";
+const VERSIES = [{"versie": "1.26", "datum": "17-12-2026", "punten": ["Van persoon wisselen kan alleen nog in Instellingen, via ‘Werkt iemand anders op deze pc?’: eerst iemand aanwijzen, dan bevestigen. De keuze ‘Ik ben’ staat niet meer in het dashboard en het overzicht.", "Handtekeningen: zet een scan in .checklists\\handtekeningen (bijvoorbeeld daan_klaver_sign.png) en de tool koppelt hem bij het openen zelf aan die persoon. Grootte en plek blijven in handtekeningen.json; een nieuwe scan houdt die instellingen. Een plaatje zonder herkenbare naam kies je in het venster Handtekeningen.", "Bovenin staan nu twee tabbladen naast het logo: Dashboard en je checklist (of Nieuwe checklist), met de teller van wat op jou wacht. De stappen 1 tot 4 en Opnieuw beginnen zie je alleen als je met een checklist bezig bent. Het logo brengt je naar het dashboard.", "Het akkoord op de pdf staat zonder vak: naam en tijd links, de handtekening rechts. Het voorbeeld bij Handtekeningen ziet er net zo uit.", "De knoppen rechtsboven staan precies in het midden (stonden een halve pixel scheef).", "Tegels in het overzicht en het dashboard vullen de hele breedte.", "Bij de gevonden bestanden staan de namen recht onder elkaar (PDF, Excel en Word even breed).", "Terugkerend (One-off, Q1 tot Q4) staat op één regel.", "De illustratie op het beginscherm van de taxateur wordt niet meer afgesneden.", "Een checklist bekijken heeft nog één schuifbalk; op de telefoon staan status en rol netjes boven de naam.", "Bij Akkoord: ‘1 punt staat nog open’ in plaats van ‘1 punten’, en er staat bij dat de checks met het akkoord komen.", "Stap klaar zegt ‘aanwezig’ in plaats van ‘akkoord’; meldingen in een venster staan niet meer tegen elkaar.", "Op de telefoon geen sneltoetsen meer op knoppen.", "Bij de akkoorden staat ‘MO wacht’ in plaats van ‘MO …’."]}, {"versie": "1.25", "datum": "17-12-2026", "punten": ["Kies je bij Ik ben iemand anders, dan zie je kort een kaartje met wie je nu bent en je rol, en ga je naar het beginscherm van die persoon (taxateur en uitvoerend: beginscherm; secretariaat en beheerder: dashboard; met een open dossier: dashboard).", "Instellingen is een overzicht: bovenaan Jij (wie ben je), daaronder Beheer met de tegels Team en Handtekeningen. Die openen elk een eigen venster met een knop terug.", "Bij Beheer staat meteen of jij mag aanpassen of wie dat wel mag."]}, {"versie": "1.24", "datum": "17-12-2026", "punten": ["Handtekeningen: de beheerder koppelt in Instellingen › Handtekeningen beheren een gescande handtekening aan iemand uit het team. De tool maakt het papier doorzichtig en snijdt de rand eraf.", "Per handtekening grootte, plek (links/rechts, omhoog/omlaag) en kleur in te stellen, met een voorbeeld zoals in de pdf en een Proef-pdf.", "De handtekeningen staan in T:\\Dossiers\\2026\\.checklists\\handtekeningen.json, voor iedereen gelijk; niet in dit bestand.", "In de pdf staat de handtekening in het akkoordvak bij Akkoord (taxateur en secretariaat) en bij Ingevuld door in de gegevens bovenaan.", "De kolom Akkoord in de pdf is breder, zodat de handtekening naast de tekst past. Een enkel object past nog steeds op één blad."]}, {"versie": "1.23", "datum": "10-12-2026", "punten": ["De tool leest de indeling van de schijf: staat er direct onder de opdrachtgever een dossiernummer, dan is het een enkel object; staat er een andere naam, dan is het een portefeuille met die naam.", "Projectnaam heet nu Portefeuille en wordt automatisch ingevuld met de naam van de portefeuillemap, net als jaar, opdrachtgever en dossiernummer.", "Kies je een map binnen een portefeuille, dan vult de tool ook Subportefeuille in. Die staat ook op het blad, in de pdf en in de naam van de pdf.", "Het jaar, de opdrachtgever en de portefeuille komen nu ook uit de gekoppelde map T:\\Dossiers, niet alleen uit een inventarisatie."]}, {"versie": "1.22", "datum": "10-12-2026", "punten": ["Stap voor stap: geen tweede balk meer onder de kop. Linksboven staat nu Stap 3 van 8 · Objectinformatie; klik erop voor een lijst met alle stappen. Ernaast een smalle balk met de voortgang per stap.", "In de kop staat bij Controle nu in welke stap je bent.", "Vinkjes, kruisjes en uitroeptekens staan precies in het midden van hun rondje."]}, {"versie": "1.21", "datum": "10-12-2026", "punten": ["Enkel object: geen veld Projectnaam meer, net als in de Excel-checklist. Bij een portefeuille blijft het staan.", "Ook op het blad en in de pdf van een enkel object staat geen projectnaam meer."]}, {"versie": "1.20", "datum": "10-12-2026", "punten": ["Nieuw: Stap voor stap. Je loopt de checklist per onderdeel door (Opdracht, Correspondentie, Objectinformatie …): bovenaan de stappen, daaronder de punten van de stap. Elk punt bevestig je zelf, ook wat de tool al heeft afgevinkt.", "Aan het eind van elke stap zie je wat je hebt besloten; daarna ga je door naar de volgende stap. Na de laatste stap kom je bij het overzicht.", "Rechtsboven kies je Stap voor stap of Lijst (de lijst links, zoals eerst). De tool onthoudt je keuze.", "De knoppen staan nu in een balk onderaan, met een grote groene knop Dit klopt. Enter doet hetzelfde.", "Controle: de lijst links staat tegen de rand en alles is minder rond."]}, {"versie": "1.19", "datum": "04-12-2026", "punten": ["Taxateurs: het beginscherm is je dashboard, met wat op jouw akkoord wacht. Onderaan start je zelf een checklist (enkel object of portefeuille).", "De knop rechtsboven en Nieuwe checklist brengen een taxateur naar hetzelfde beginscherm.", "Nog geen toegang tot de map of nog niet gekozen wie je bent? Dan zie je eerst het gewone beginscherm."]}, {"versie": "1.18", "datum": "04-12-2026", "punten": ["Berekening alleen-lezen: de knop Open de map met berekeningen zet het pad op je klembord en laat in een korte animatie zien hoe je de rekenmodellen in Verkenner zelf op alleen-lezen zet (Win+E, pad plakken, Eigenschappen, Alleen-lezen). Daarna klik je Gedaan.", "De hulp voor PowerShell is eruit: er hoeft niets meer op je computer te worden ingesteld.", "Portefeuille: de bestandsnamen haal je op met kopiëren en plakken in PowerShell, zoals in V1.13."]}, {"versie": "1.17", "datum": "04-12-2026", "punten": ["Back-testing: in het rekenmodel zie je alleen nog de tabbladen Comparison (Comparison total, BTL, resi, comparison (2) …) en Vergelijking, ook als ze verborgen zijn. Staat er geen, dan zie je alle tabbladen."]}, {"versie": "1.16", "datum": "03-12-2026", "punten": ["Foto’s laden pas als je erop klikt (of op Toon de foto’s): de tool leest niet meer tientallen grote foto’s tegelijk van de schijf.", "Alleen-lezen: bij het punt zie je meteen hoeveel rekenmodellen al op alleen-lezen staan en hoeveel nog niet.", "Stel één keer de hulp in (één opdracht plakken in PowerShell). Daarna start de tool PowerShell zelf: Controleer de stand, of Zet op alleen-lezen, met een balk en een bevestiging per bestand. Ook 80 berekeningen van een portefeuille in één keer.", "Zonder hulp werkt het nog zoals eerst: opdracht kopiëren en plakken.", "Padlengte opnieuw vormgegeven: het langste pad tegen de grens van 230, per pad hoeveel er over is, en rechts het pad in stukken met het aantal tekens per map.", "Een lange toelichting loopt op het blad en in de pdf door over meer regels, in plaats van af te breken met …. Ook een lange opmerking bij een akkoord.", "Nieuw: een toelichting bovenaan de checklist (bij Overzicht en bij Akkoord). Hij komt op de pdf onder de gegevens.", "Dashboard per rol achter de knop rechtsboven: taxateurs zien wat ze moeten checken, het secretariaat ook wat klaar is om af te ronden, uitvoerenden bij wie hun checklists liggen. Taxateurs en secretariaat komen bij het openen meteen op hun dashboard.", "Portefeuille: de tool leest niet meer de hele map via de browser, maar haalt de bestandsnamen op met PowerShell (via de hulp in één klik, anders kopiëren en plakken). Een bestand opent pas als je het bekijkt.", "Portefeuille met één huurlijst voor alle objecten: de tool leest de lijst en kijkt per object of het adres erin staat. Staat het erin, dan staat de lijst klaar; zo niet, dan blijft dat object open met “adres niet gevonden”."]}, {"versie": "1.15", "datum": "29-11-2026", "punten": ["De dossierlijst onthoudt de tool: bij Kies staat hij er meteen, in plaats van elke keer alle mappen opnieuw te lezen.", "Zodra de tool toegang heeft, werkt hij de lijst één keer op de achtergrond bij; naast vernieuw zie je wanneer dat was.", "Is de lijst er nog niet, dan kun je al zoeken in wat er gelezen is."]}, {"versie": "1.14", "datum": "29-11-2026", "punten": ["Bij het openen vraagt de tool meteen in een venster om toegang tot T:\\Dossiers\\2026 (of om de map te koppelen); daarna wie je bent.", "Het overzicht van de checklists staat niet meer op het beginscherm, maar achter de knop rechtsboven (nieuw icoon). Wacht er iets op jou, dan staat er één regel met Bekijk.", "Knoppen rechtsboven in een logische volgorde: opnieuw beginnen, overzicht, uitleg en helemaal rechts je initialen.", "Geen versienummer meer naast de naam; je vindt het onder de (i) en onderaan de pdf.", "Het tellertje bij Overzicht rechtsboven is weer zichtbaar (rood)."]}, {"versie": "1.13", "datum": "28-11-2026", "punten": ["Plak het pad van een map (Verkenner › Als pad kopiëren) en klik Open. Staat de map in de gekoppelde T:\\Dossiers\\2026, dan opent hij meteen.", "Staat de map ergens anders, dan haalt PowerShell in één keer alle bestandsnamen op, ook wat op alleen-lezen staat. Je plakt de lijst terug en de tool leest hem meteen in; handig voor grote portefeuilles.", "Een pad in het zoekvak van de dossierlijst werkt ook: Enter opent die map.", "Koos je bij het koppelen de schijf T:\\ of T:\\Dossiers, dan gaat de tool zelf naar T:\\Dossiers\\2026. Eerder gaf dat een verkeerd pad en geen dossiers."]}, {"versie": "1.12", "datum": "28-11-2026", "punten": ["Standaard koppel je nu de map T:\\Dossiers\\2026: de checklists staan in .checklists daarin, en de dossiers zoek je in dezelfde map.", "Heb je alleen .checklists gekoppeld, dan zegt de tool dat je één map hoger kiest, zodat het zoeken naar dossiers ook werkt.", "De initialen rechtsboven passen weer netjes in het rondje."]}, {"versie": "1.11", "datum": "27-11-2026", "punten": ["Is T:\\Dossiers gekoppeld, dan kies je het dossier uit een lijst met zoekvak, zonder Verkenner; je laatst geopende dossiers staan bovenaan.", "De browser onthoudt de map; vraagt hij opnieuw om toestemming, dan gebeurt dat bij je eerste klik, je hoeft geen knop te zoeken.", "Bij de eerste start vraagt de tool één keer wie je bent; daarna onthoudt de browser het.", "Kies je toch via Verkenner, dan opent die in T:\\Dossiers."]}, {"versie": "1.10", "datum": "27-11-2026", "punten": ["Zijn de 1e taxateur en het secretariaat allebei akkoord, dan maakt de tool de pdf zelf en zet hem in 06. Checklist van het dossier; een venster met een balk laat zien wat hij doet. Daarna gaat de checklist naar afgerond.", "De pdf maakt de tool zonder printvenster, in het ontwerp Formulier, met de akkoorden (naam en tijd) bij de checks.", "Stap 4 heet Akkoord. Maak PDF staat niet meer in de gewone route; zelf afdrukken kan nog onder Geavanceerd.", "Bij Akkoord: ‘Bekijk de pdf zoals hij wordt’.", "Het pad is nu T:\\Dossiers\\…; kies je de dossiermap binnen de gekoppelde map Dossiers, dan weet de tool het pad precies.", "Lukt het niet om in de dossiermap te schrijven, dan kun je de pdf downloaden en zelf neerzetten.", "Wat je ziet hangt af van wie je bent: taxateur en secretariaat zien eerst wat op hun akkoord wacht, de invuller zijn eigen checklists (met wat terugkomt bij niet akkoord bovenaan).", "Nieuwe rol beheerder (RSC): overzicht van alle checklists, met tellers per fase en bij wie iets ligt; herinneren en weghalen. Alleen een beheerder kan het team aanpassen."]}, {"versie": "1.9", "datum": "27-11-2026", "punten": ["Checklist ingevuld door wordt vanzelf ingevuld met wie er is ingelogd (Ik ben). Een eerder bewaard dossier waarin het al is ingevuld, blijft zoals het was.", "Kies je bij Ik ben iemand anders terwijl een dossier open staat, dan gaat Checklist ingevuld door mee (als het leeg was of de vorige persoon had).", "Rechtsboven staan je initialen in een rondje als je bent ingelogd; klikken opent Instellingen."]}, {"versie": "1.8", "datum": "27-11-2026", "punten": ["Instellingen (tandwiel in de kop): het team aanpassen in de tool. Per persoon initialen, naam, e-mail en de rollen taxateur, uitvoerend en secretariaat.", "Met de gedeelde map staat het team in .checklists\\instellingen.json: één keer aanpassen en iedereen ziet hetzelfde. Zonder map geldt het TEAM-blok in het bestand.", "Heeft iemand het team net aangepast, dan overschrijft Opslaan dat niet zomaar.", "Het TEAM-blok kan een vierde kolom e-mail hebben; de mail bij Stuur ter akkoord gebruikt die adressen.", "Kopieer als TEAM-blok: het team uit de instellingen in één keer in het bestand zetten."]}, {"versie": "1.7", "datum": "27-11-2026", "punten": ["Stuur ter akkoord (bij Overzicht en PDF): de checklist komt in T:\\Dossiers\\2026\\.checklists\\data, met wie akkoord moet geven (1e taxateur en secretariaat). Daarna opent een korte mail.", "Akkoord geven in de tool: op het beginscherm en achter de knop in de kop staat wat op jou wacht. Je bekijkt het blad en klikt Akkoord of Niet akkoord (met een opmerking).", "Elk akkoord is een eigen klein bestand in .checklists\\akkoord: wie, wanneer, welke checklist. Twee mensen tegelijk overschrijven elkaar nooit.", "Op het blad staat bij de checks ‘Akkoord gevraagd’, en daarna het akkoord met naam en tijd.", "Zijn alle akkoorden binnen: maak de pdf voor 06. Checklist en zet de checklist in afgerond.", "Eén keer de map T:\\Dossiers kiezen; de tool onthoudt hem. Bij ‘Ik ben’ kies je wie je bent."]}, {"versie": "1.6", "datum": "27-11-2026", "punten": ["Bij Berekening alleen-lezen: knop ‘Zet de berekeningen op alleen-lezen’. Je ziet de map en de rekenmodellen (.xlsm), vinkt aan wat moet, en klikt Zet op alleen-lezen.", "Daarna één keer plakken in PowerShell (de browser mag zelf geen bestanden aanpassen); daar loopt een balk mee en staat aan het eind hoeveel er zijn gezet. De code zelf blijft verstopt.", "Met ‘Gelukt: zet op In orde’ vinkt de tool het punt af, met een toelichting.", "PDF: standaard het ontwerp Formulier, gelijk aan de Excel-checklist. Andere ontwerpen staan onder Geavanceerd.", "Vier nieuwe ontwerpen volgens de Brand Guidelines en de Power BI-richtlijnen: Huisstijl, Kubus, Dashboard en Navy en teal."]}, {"versie": "1.5", "datum": "27-11-2026", "punten": ["Berekening: DRAFT in de naam telt niet meer tegen. Een rekenmodel als ‘11705-02 Werner von Siemensstraat DRAFT.xlsm’ in 4.1 Werkmap staat meteen klaar en wordt afgevinkt.", "Ook bij Onderbouwing markthuur en Berekening alleen-lezen telt het DRAFT-rekenmodel mee.", "Kopieën in een map back-up tellen net als Oud: wel in de lijst, niet klaar."]}, {"versie": "1.4", "datum": "27-11-2026", "punten": ["Nieuwe stijl, zoals Bronbestand: de vier stappen met nummer in de kop, keuzetegels met illustraties, en bij het dossier een samenvatting rechts met de knop om te beginnen.", "Het pad van de map stelt de tool zelf samen uit jaar, opdrachtgever en de naam van de map; plakken hoeft niet meer (aanpassen kan nog bij Pad).", "Berekening: rekenmodellen in submappen van de Werkmap en in Oud worden ook getoond. Staat er maar één rekenmodel, dan staat dat klaar, ook met DRAFT in de naam.", "Berekening: alleen-lezen en .xlsm wegen zwaarder; ‘Kopie van’ en ‘test’ gaan niet meer voor.", "Back-testing: het rekenmodel en het definitieve rapport staan klaar. Het rekenmodel opent op het tabblad Comparison (COM, BTL, resi …) en laat zien wat er is ingevuld.", "In een pdf zoekt de tool de back-testing en de ondertekening op, en opent hij de pagina waar die staan.", "Back-testing vinkt de tool nooit zelf af, behalve n.v.t. bij een volledige waardering of second opinion.", "De voorbeeldportefeuille is een herwaardering, met back-testing.", "Op een telefoon past de controle weer binnen het scherm."]}, {"versie": "1.3", "datum": "07-11-2026", "punten": ["Mappen volgens het sjabloon: 04. Berekening, 05. Rapport, 06. Checklist met Akkoord mails; bij een portefeuille de submappen 1 t/m 9 per object.", "Inventarisatie van een opdrachtgever inladen en dan het dossier kiezen; alleen-lezen komt mee.", "Objectmappen met een adres achter het nummer (12539 Radarweg 256) worden herkend.", "Akkoordmails van de taxateurs worden gevonden in Akkoord mails en andere akkoordmappen.", "Bij de berekening gaat het bestand op alleen-lezen voor.", "Back-testing kijkt ook in de map Vorige taxaties.", "Het sjabloon Onderbouwing referenties telt niet meer mee.", "Overzicht: controle van de mapindeling tegen het sjabloon.", "Op een telefoon passen de vier stappen in de kop."]}, {"versie": "1.2", "datum": "30-10-2026", "punten": ["Team met namen en rollen: 8 taxateurs, 15 uitvoerende taxateurs en het secretariaat.", "Bij Checklist ingevuld door staan alleen de uitvoerende taxateurs.", "Taxateurs staan in de volgorde waarin je ze kiest, met 1e en 2e erbij; zo komen ze ook op de pdf.", "Bij de paraaf voor de dossiercheck stelt de tool de 1e taxateur voor.", "Op de pdf staan namen met initialen; in het ontwerp Formulier krijgen lange namen twee vakken.", "PK en AT zijn uit de lijst gehaald; YE en ST zijn erbij gekomen.", "Versienummer in de tool, onderaan de pdf en in de bestandsnaam."]}, {"versie": "1.1", "datum": "30-10-2026", "punten": ["Open velden om zelf een naam of initialen te typen, bij Taxateurs, Checklist ingevuld door en de parafen.", "Blok TEAM bovenaan het bestand, om namen en rollen in Kladblok aan te passen."]}, {"versie": "1.0", "datum": "30-10-2026", "punten": ["Voortgangsbalk bij het inlezen van een map, met een knop Stoppen.", "Opnieuw beginnen gaat terug naar de keuze enkel object of portefeuille.", "Knop Maak PDF, en zes ontwerpen voor de pdf met een voorbeeld.", "Op de pdf donkere vinkjes, n.v.t. lichtgrijs, geen voetnoot, en bovenaan 'aanwezig'."]}];
 const MERKNAAM = "Savills ";
 const LOGO_D = "M72.884,468.165c-25.574,0-42.914-13.098-42.914-37.422v-0.936h14.038v0.621c0,15.904,11.536,25.268,28.998,25.268c9.356,0,27.132-4.057,27.132-19.031c0-28.997-66.737-8.416-66.737-49.893c0-20.896,19.463-30.252,38.797-30.252c22.765,0,38.232,13.094,38.232,34.305v0.936H96.399v-0.936c0-13.723-9.67-21.833-25.267-21.833c-10.915,0-23.701,4.678-23.701,17.158c0,27.132,66.737,8.102,66.737,49.894C114.168,458.183,93.461,468.165,72.884,468.165 M210.424,465.048c-1.244-3.119-2.13-13.723-2.13-18.708v-57.388c0-22.765-13.974-32.432-38.304-32.432c-22.45,0-42.099,9.981-42.099,34.619v0.936h14.038v-0.936c0-15.911,11.851-22.14,26.511-22.14c17.461,0,25.566,6.229,25.566,20.267c0,10.91-5.296,12.161-15.281,13.408l-5.296,0.629c-24.638,2.803-49.904,5.611-49.904,33.673c0,19.337,13.102,31.188,34.937,31.188c19.02,0,31.178-8.416,36.481-19.96c0,0,0,11.229,1.558,16.843H210.424z M194.006,424.193c0,8.108-2.802,15.596-8.105,21.21c-6.547,6.544-15.91,10.289-26.51,10.289c-10.286,0-21.829-5.614-21.829-19.023c0-16.218,17.462-19.956,36.174-22.146l9.979-1.244c2.815-0.307,8.112-1.25,10.292-3.116V424.193z M300.97,359.636h-1.244h-13.767l-28.647,89.323l-28.954-89.323h-16.261l37.424,105.409h15.282L300.97,359.636z M324.835,331.893c0-5.572-4.582-9.828-9.82-9.828c-5.24,0-9.821,4.256-9.821,9.5c0,5.568,4.581,9.82,9.821,9.82c5.238,0,9.82-4.252,9.82-9.82V331.893z M322.497,465.045V359.636h-0.936h-13.724v105.409H322.497z M351.495,465.045V319.717h-0.93h-13.723v145.328H351.495z M380.2,465.045V319.717h-0.937H365.54v145.328H380.2z M431.52,468.165c20.592,0,41.291-9.982,41.291-32.121c0-41.792-67.044-22.762-67.044-49.894c0-12.48,12.779-17.158,24.002-17.158c15.596,0,25.266,8.109,25.266,21.833v0.936h14.031v-0.936c0-21.21-15.468-34.305-38.54-34.305c-19.341,0-38.797,9.356-38.797,30.252c0,41.477,67.044,20.896,67.044,49.893c0,14.975-18.083,19.031-27.432,19.031c-17.162,0-29.012-9.363-29.012-25.268v-0.621h-14.038v0.936C388.291,455.067,405.638,468.165,431.52,468.165";
 /* =====================================================================
@@ -4362,7 +4455,6 @@ function toonScherm(naam) {
   if (naam === "overzicht") tekenOverzicht();
   if (naam === "a4") tekenA4();
   if (naam === "dashboard") tekenDashboard();
-  $("#knopAkkoorden")?.classList.toggle("aan", naam === "dashboard" || (naam === "dossier" && !!UI.beginDash));
   const sc = $(`#s-${naam}`); if (sc) sc.scrollTop = 0;
   try { if (location.hash !== `#${naam}`) history.replaceState(null, "", `#${naam}`); } catch {}
 }
@@ -4399,6 +4491,21 @@ function tekenKop() {
     b.innerHTML = `<span class="stapnr">${klaar ? svgVink(12, 3.4) : i + 1}</span><span class="staptekst"><b>${esc(b.dataset.label)}</b>${regel ? `<small>${esc(regel)}</small>` : ""}</span>`;
   });
   $("#kopcontext").innerHTML = kopContext() + (S.bron?.demo ? ` <span class="st demo">fictief</span>` : "");
+  document.body.classList.toggle("inchecklist", inChecklist());
+  tekenKopTabs();
+}
+/* Bezig met een checklist: een dossier is open, of je kiest de map. Anders ben je "thuis" (dashboard of beginscherm). */
+const inChecklist = () => !!S.bron || (UI.scherm === "dossier" && !!S.keuze);
+const opDashboard = () => UI.scherm === "dashboard" || (UI.scherm === "dossier" && !S.bron && !S.keuze && !!UI.beginDash);
+/* Twee tabbladen naast het logo (V1.26): Dashboard en de checklist (of Nieuwe checklist). De stappen 1 tot 4 staan er
+   alleen naast als je met een checklist bezig bent. */
+function tekenKopTabs() {
+  const nav = $("#koptabs");
+  if (!nav) return;
+  if (!akkKan() || MODUS !== "bestand") { nav.innerHTML = ""; return; }
+  const n = AKK.lijst.filter(akkVoorMij).length, dash = opDashboard();
+  const nr = S.bron ? (S.type === "portefeuille" ? portNaam() || S.bron.naam : S.dossier.dossiernummer || S.bron.naam) : "";
+  nav.innerHTML = `<button type="button" data-actie="kopdash" class="${dash ? "aan" : ""}" ${dash ? 'aria-current="page"' : ""}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="tablang">Dashboard</span>${n ? `<span class="tabteller">${n}</span>` : ""}</button><button type="button" data-actie="kopcl" class="${dash ? "" : "aan"}" ${dash ? "" : 'aria-current="page"'}>${S.bron ? `<span class="tablang">Checklist</span> <b>${esc(nr)}</b>` : `<span class="tablang">Nieuwe checklist</span><span class="tabkort">Nieuw</span>`}</button>`;
 }
 
 /* ---------------- 1 · DOSSIER ---------------- */
@@ -4442,7 +4549,6 @@ function tekenDossier() {
   const vak = $("#dossierInhoud");
   $("#dossierVoetbalk").classList.toggle("verborgen", !S.bron);
   UI.beginDash = !S.bron && !S.keuze && beginIsDashboard();
-  if (UI.scherm === "dossier") $("#knopAkkoorden")?.classList.toggle("aan", UI.beginDash);
   if (!S.bron && !S.keuze) { vak.innerHTML = UI.beginDash ? beginDashboard() : startTegels(); akkTekenPaneel(true); return; }
   if (!S.bron) { vak.innerHTML = mapKiezen(); if ($("#dosLijst")) { vulDossierLijst(); if (!matchMedia("(max-width:760px)").matches) $("#dosZoek")?.focus(); } return; }
   const t = tellingen();
@@ -4486,7 +4592,7 @@ function keuzeTegels() {
     </div>`;
 }
 const demoRegel = () => `<div class="startanders"><span>${svgOog()} Eerst kijken hoe het werkt?</span><button class="k spook" data-demo="enkel">Voorbeeld enkel object</button><button class="k spook" data-demo="portefeuille">Voorbeeld portefeuille</button></div>`;
-/* Het gewone beginscherm. Het overzicht van de checklists zit achter de knop rechtsboven; hier alleen een regel als er
+/* Het gewone beginscherm. Het overzicht van de checklists zit achter het tabblad Dashboard; hier alleen een regel als er
    iets op jou wacht (V1.14). */
 function startTegels() {
   const naam = typeof ikNaam === "function" && AKK.ik ? `, ${esc(ikNaam())}` : "";
@@ -4707,7 +4813,7 @@ function gegevensFormulier() {
       ${veld("flowId", "FLOW ID", d.flowId)}
       <div class="vld breed"><label>Type taxatie</label>${keuzes("typeTaxatie", INSTELLINGEN.typeTaxatie, d.typeTaxatie)}</div>
       <div class="vld"><label>High risk?</label>${keuzes("highRisk", ["ja", "nee"], d.highRisk)}<details class="uitklap"><summary>Wat is high risk?</summary><ul class="hrlijst">${INSTELLINGEN.highRiskUitleg.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details></div>
-      <div class="vld"><label>Terugkerend</label>${keuzes("terugkerend", INSTELLINGEN.terugkerend, d.terugkerend)}</div>
+      <div class="vld dubbel"><label>Terugkerend</label>${keuzes("terugkerend", INSTELLINGEN.terugkerend, d.terugkerend)}</div>
       <div class="vld breed"><label>Taxateurs <span class="optioneel">(eerst de 1e, dan de 2e taxateur · of typ een naam en druk op Enter)</span></label>${personen("taxateurs")}</div>
       <div class="vld breed"><label>Checklist ingevuld door</label>${personen("ingevuldDoor")}<div class="hint" id="ikHint">${ikHint()}</div></div>
     </div>
@@ -4817,7 +4923,7 @@ function tekenStapKlaar() {
     const onder = st.toelichting || (bewijs.length ? bewijs[0].naam + (bewijs.length > 1 ? ` +${bewijs.length - 1}` : "") : "");
     return `<li><button class="skrij s-${stand} ${st.auto ? "auto" : ""}" data-punt="${j}"><span class="ri">${statusIkoon(stand, 10)}</span><b>${esc(p.kort || p.titel)}</b>${onder ? `<small>${esc(onder)}</small>` : ""}<span class="st s-${stand}">${st.auto ? "nog bevestigen" : statusTekst(p, st.status)}</span></button></li>`;
   };
-  const delen = [tel.ok && `${tel.ok} akkoord`, tel.nvt && `${tel.nvt} n.v.t.`, tel.deels && `${tel.deels} deels`, tel.mist && `${tel.mist} ontbreekt`].filter(Boolean);
+  const delen = [tel.ok && `${tel.ok} aanwezig`, tel.nvt && `${tel.nvt} n.v.t.`, tel.deels && `${tel.deels} deels`, tel.mist && `${tel.mist} ontbreekt`].filter(Boolean);
   const volgendeTekst = na ? `Volgende stap: ${esc(na.titel)}` : "Naar het overzicht";
   $("#puntKop").innerHTML = `<div class="pkboven"><div class="stapkop" id="stapKop"></div><div class="pknav">${werkwijzeKnop()}</div></div>
   <div class="stapklaar" role="status">
@@ -5368,7 +5474,7 @@ function tekenA4() {
   $("#a4Keuzes").innerHTML = `
     <div class="stkop"><h2>${auto ? "Akkoord en pdf" : "PDF maken"}</h2><p>${auto ? "Stuur de checklist ter akkoord. Zijn de 1e taxateur en het secretariaat akkoord, dan maakt de tool de pdf zelf en zet hem in 06. Checklist van het dossier." : "Kies een ontwerp. Het voorbeeld past zich meteen aan."}</p></div>
     ${auto ? `<div class="stgroep"><div class="stlabel">Akkoord</div>${akkStatusTekst()}
-      ${t.open - AKK_ROLLEN.filter((r) => !S.punten[r.pid].status).length > 0 ? `<div class="cpunt let"><span class="dci">${svgUitroep(10)}</span><span>${t.open - AKK_ROLLEN.filter((r) => !S.punten[r.pid].status).length} punten staan nog open. Die komen leeg op het blad.</span></div>` : ""}
+      ${(() => { const viaAkk = AKK_ROLLEN.filter((r) => !S.punten[r.pid].status).length, rest = t.open - viaAkk; return rest > 0 ? `<div class="cpunt let"><span class="dci">${svgUitroep(10)}</span><span>${meervoud(rest, "punt staat", "punten staan")} nog open. Die komen leeg op het blad.${viaAkk ? ` De ${viaAkk === 1 ? "check komt" : `${viaAkk} checks komen`} er met het akkoord op.` : ""}</span></div>` : ""; })()}
       <button class="k cta breed" data-actie="stuurakkoord">${S.terAkkoord ? "Opnieuw ter akkoord sturen" : "Stuur ter akkoord"} ${svgPijl()}</button>
       <button class="k stil breed" data-actie="pdfvoorbeeld">${svgBestand(14)} Bekijk de pdf zoals hij wordt</button></div>` : ""}
     <div class="stgroep"><div class="stlabel">Ontwerp</div>
@@ -5738,7 +5844,7 @@ function koppel() {
     const hr = t.closest("[data-dbherinner]"); if (hr) { const it = AKK.lijst.find((x) => x.naam === hr.dataset.dbherinner); if (it) akkHerinner(it); return; }
     const ak = t.closest("[data-akkid]"); if (ak) { akkOpen(ak.dataset.akkid); return; }
     const dos = t.closest("[data-dosrel]"); if (dos) { openDossierUitLijst(dos.dataset.dosrel); return; }
-    const wie = t.closest("[data-wieik]"); if (wie) { zetIk(wie.dataset.wieik); sluitVenster(); akkTekenPaneel(); melding(`Welkom, ${esc(ikNaam())}. Deze browser onthoudt het.`, "goed"); return; }
+    const wie = t.closest("[data-wieik]"); if (wie) { wisselIk(wie.dataset.wieik); return; }
     const sj = t.closest("[data-sjabloon]"); if (sj) { A4.sjabloon = sj.dataset.sjabloon; try { localStorage.setItem("checklisttool:ontwerp", A4.sjabloon); } catch {} tekenA4(); return; }
     if (!t.closest(".stapkiezer")) sluitStapMenu();
     const ww = t.closest("[data-werkwijze]"); if (ww) { zetWerkwijze(ww.dataset.werkwijze); return; }
@@ -5757,6 +5863,8 @@ function koppel() {
     if (actie === "akkkoppel") { akkKoppel(); return; }
     if (actie === "akkalles" || actie === "akkoverzicht") { akkLijstVenster(); return; }
     if (actie === "dbvernieuw") { naarDashboard().then(() => melding(`${svgVink(14)} Bijgewerkt`, "goed")); return; }
+    if (actie === "kopdash") { sluitVenster(); naarDashboard(); return; }
+    if (actie === "kopcl") { if (S.bron) { if (!["controle", "overzicht", "a4", "dossier"].includes(UI.scherm) || opDashboard() || UI.scherm === "dashboard") toonScherm("controle"); return; } S.keuze = null; UI.beginDash = false; toonScherm("dossier"); const z = $("#beginZelf"); if (z) z.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (actie === "dbnieuw") { if (!S.bron) S.keuze = null; toonScherm("dossier"); $("#beginZelf")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (actie === "dosopnieuw") { vulDossierLijst(true); return; }
     if (actie === "akktoegang") { akkToegang(); return; }
@@ -5833,7 +5941,6 @@ function koppel() {
     }
   }, true);
   document.addEventListener("change", (e) => {
-    if (e.target.matches("[data-akkik]")) { zetIk(e.target.value); return; }
     if (e.target.id === "v-pad") {
       // klaar met het pad: leeg = weer automatisch
       if (!e.target.value.trim()) S.dossier.padHand = false;
@@ -5868,10 +5975,9 @@ function koppel() {
   document.addEventListener("drop", (e) => { if (UI.scherm !== "dossier") toonScherm("dossier"); verwerkDrop(e); });
   $("#knopUitleg").addEventListener("click", uitleg);
   $("#knopOpnieuw").addEventListener("click", opnieuw);
-  $("#knopAkkoorden").addEventListener("click", akkLijstVenster);
   $("#knopInstellingen").addEventListener("click", toonInstellingen);
   window.addEventListener("resize", akkSchaal);
-  $("#knopMerk").addEventListener("click", () => toonScherm(S.bron ? "controle" : "dossier"));
+  $("#knopMerk").addEventListener("click", () => (inChecklist() ? toonScherm(S.bron ? "controle" : "dossier") : naarDashboard()));
   $("#railKnop").addEventListener("click", () => document.body.classList.toggle("railopen"));
   $("#railSluit").addEventListener("click", sluitRail);
   window.addEventListener("resize", () => { if (UI.scherm === "a4") schaalA4(); });
@@ -6118,6 +6224,14 @@ class PdfPen {
     this.rect(x, y, w, w, { vul: "#FFE843" });
     if (typeof LOGO_D !== "undefined") this.svgPad(LOGO_D, x, y, w, 500, "#C90C0F");
   }
+  /* Een plaatje (handtekening) met de linkerbovenhoek op (x, y), w x h mm.
+     b = { sleutel, px, py, rgbZ, aZ }: kleur en doorzichtigheid, al ingepakt (FlateDecode). */
+  beeld(b, x, y, w, h) {
+    if (!this.beelden) this.beelden = [];
+    let i = this.beelden.findIndex((x) => x.sleutel === b.sleutel);
+    if (i < 0) { this.beelden.push(b); i = this.beelden.length - 1; }
+    this.ops.push(`q ${PdfPen.pt(w)} 0 0 ${PdfPen.pt(h)} ${this.X(x)} ${this.Y(y + h)} cm /Im${i + 1} Do Q`);
+  }
   /* Het bestand: catalogus, pagina's, twee lettertypen, inhoud per pagina. */
   bytes(titel = "Checklist") {
     const objs = [];
@@ -6127,11 +6241,19 @@ class PdfPen {
     nieuw("PAGINAS");
     nieuw("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
     nieuw("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    // plaatjes: kleur (RGB) met een eigen masker voor de doorzichtigheid
+    const binair = (u) => { let s = ""; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return s; };
+    const xobj = (this.beelden || []).map((b, i) => {
+      const m = nieuw(`<< /Type /XObject /Subtype /Image /Width ${b.px} /Height ${b.py} /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length ${b.aZ.length} >>\nstream\n${binair(b.aZ)}\nendstream`);
+      const o = nieuw(`<< /Type /XObject /Subtype /Image /Width ${b.px} /Height ${b.py} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /SMask ${m} 0 R /Length ${b.rgbZ.length} >>\nstream\n${binair(b.rgbZ)}\nendstream`);
+      return `/Im${i + 1} ${o} 0 R`;
+    });
+    const xres = xobj.length ? ` /XObject << ${xobj.join(" ")} >>` : "";
     const kids = [];
     for (const ops of this.paginas) {
       const inhoud = ops.join("\n");
       const c = nieuw(`<< /Length ${inhoud.length} >>\nstream\n${inhoud}\nendstream`);
-      kids.push(nieuw(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${c} 0 R >>`));
+      kids.push(nieuw(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xres} >> /Contents ${c} 0 R >>`));
     }
     objs[1] = `<< /Type /Pages /Kids [${kids.map((k) => `${k} 0 R`).join(" ")}] /Count ${kids.length} >>`;
     const info = nieuw(`<< /Title (${tekstLit(titel)}) /Producer (Checklist Tool V${typeof VERSIE !== "undefined" ? VERSIE : ""}) >>`);
@@ -6147,6 +6269,44 @@ class PdfPen {
   }
 }
 
+/* Het akkoordvak op papier: rand, gele balk, wie en wanneer, en bij een akkoord rechts de
+   handtekening (sinds V1.24). v = { soort: ok/nee/wacht, kop, regel, opmerking, voet, hand }.
+   Geeft de hoogte van de rij en een tekenfunctie; bw is de breedte van het vak in mm. */
+function pdfAkkVak(v, bw) {
+  // sinds V1.26 zonder vak (rand, gele balk en bestandsnaam): naam en tijd links, de handtekening rechts
+  const NAVY = "#25273A", ROOD = "#CE181E", GRIJS = "#666874";
+  const tw = bw - 4.5;
+  v = { ...v, voet: "" };
+  const rand = () => {};
+  if (v.soort === "wacht") {
+    return { h: 12.4, teken(pen, bx, yy) {
+      rand(pen, bx, yy, 12.4);
+      pen.tekst(bx + 3, yy + 5.6, v.kop, { font: "F2", pt: 7.5, kleur: GRIJS });
+      pen.tekst(bx + 3, yy + 9.4, pdfPast(v.regel, "F1", 6.5, tw), { pt: 6.5, kleur: GRIJS });
+    } };
+  }
+  const hand = v.hand ? htPdfMaat(v.hand, bw * 0.45) : null;
+  const twBoven = hand ? Math.max(28, tw - hand.w - 3) : tw;
+  const opm = v.opmerking ? pdfRegels(`“${v.opmerking}”`, "F1", 6.3, twBoven, 8) : [];
+  // ruimte voor de handtekening: van boven in het vak tot boven de voetregel (of de onderrand)
+  const vrij = (v.voet ? 6.2 : 8.8) + opm.length * 2.6;
+  const extra = hand ? Math.max(0, hand.h - vrij) : 0;
+  const h = 12.4 + opm.length * 2.6 + extra;
+  const kleur = v.soort === "ok" ? NAVY : ROOD;
+  return { h, teken(pen, bx, yy) {
+    rand(pen, bx, yy, h);
+    const tx = bx + 3;
+    pen.tekst(tx, yy + 4.7, pdfPast(v.kop, "F2", 7.5, twBoven), { font: "F2", pt: 7.5, kleur });
+    pen.tekst(tx, yy + 7.7, pdfPast(v.regel, "F1", 6.3, twBoven), { pt: 6.3, kleur: GRIJS });
+    opm.forEach((r, i) => pen.tekst(tx, yy + 10.3 + i * 2.6, r, { pt: 6.3, kleur }));
+    if (v.voet) pen.tekst(tx, yy + 10.3 + opm.length * 2.6 + extra, pdfPast(v.voet, "F1", 5.8, tw), { pt: 5.8, kleur: "#92939C" });
+    if (hand) {
+      const boven = yy + 1.8, ruimte = vrij + extra;
+      pen.beeld(hand.b, bx + bw - 2 - hand.w + hand.dx, boven + (ruimte - hand.h) / 2 + hand.dy, hand.w, hand.h);
+    }
+  } };
+}
+
 /* De checklist op papier, uit de gegevens die ter akkoord gingen (data) en de akkoorden (stand).
    Zelfde indeling als het ontwerp Formulier: kop, stand, gegevens, tabellen, checks met akkoord. */
 function maakChecklistPdf(data, stand) {
@@ -6156,6 +6316,7 @@ function maakChecklistPdf(data, stand) {
   const d = data.dossier || {}, t = data.telling || {};
   let y = 12;
   const datum = data.afgerondOp ? new Date(data.afgerondOp) : new Date();
+  const invuller = d.ingevuldDoor || data.door;
 
   const kop = (vervolg) => {
     if (vervolg) {
@@ -6198,9 +6359,11 @@ function maakChecklistPdf(data, stand) {
     const cellen = [];
     let k = 0, r = 0;
     for (const [l, w] of paren) {
-      const span = pdfBreedte(w, "F2", 7.5) > kol - 4 && k < 3 ? 2 : 1;
+      // Ingevuld door met handtekening (sinds V1.24): twee kolommen breed, de handtekening rechts
+      const hand = l === "Ingevuld door" && invuller ? htVan(invuller) : null;
+      const span = hand || (pdfBreedte(w, "F2", 7.5) > kol - 4 && k < 3) ? 2 : 1;
       if (k + span > 4) { k = 0; r++; }
-      cellen.push({ l, w, k, r, span });
+      cellen.push({ l, w, k, r, span, hand });
       k += span;
       if (k >= 4) { k = 0; r++; }
     }
@@ -6211,7 +6374,12 @@ function maakChecklistPdf(data, stand) {
       if (c.k + c.span < 4) pen.lijn(cx + cw, cy, cx + cw, cy + rijH, LICHT, 0.2);
       if (c.r < rijen - 1) pen.lijn(cx, cy + rijH, cx + cw, cy + rijH, LICHT, 0.2);
       pen.tekst(cx + 2.4, cy + 2.7, c.l, { pt: 5.6, kleur: "#7A7C87" });
-      pen.tekst(cx + 2.4, cy + 5.8, pdfPast(c.w, "F2", 7.5, cw - 4.5), { font: "F2", pt: 7.5 });
+      const naamW = Math.min(pdfBreedte(c.w, "F2", 7.5), cw * 0.5);
+      pen.tekst(cx + 2.4, cy + 5.8, pdfPast(c.w, "F2", 7.5, c.hand ? naamW + 0.5 : cw - 4.5), { font: "F2", pt: 7.5 });
+      if (c.hand) {
+        const m = htPdfMaat(c.hand.ini, cw - 4.8 - naamW - 3, HT_CEL);
+        pen.beeld(m.b, cx + cw - 2.4 - m.w, cy + (rijH - m.h) / 2, m.w, m.h);
+      }
     }
     y += rijen * rijH + 3;
     // opmerking van de invuller: een vak met gele balk, alle regels (alinea's blijven staan)
@@ -6306,35 +6474,36 @@ function maakChecklistPdf(data, stand) {
   tabel([0.47, 0.1, 0.07, 0.36], ["Onderdeel", "Objectdossier", "n.v.t.", "Toelichting / locatie"], puntRegels(punten.filter((p) => p.sectie === "digitaal")), { midden: [1, 2] });
   // checks met het akkoord
   const checks = punten.filter((p) => p.sectie === "checks");
-  tabel([0.4, 0.17, 0.43], ["Checks", "Wie", "Akkoord"], checks.map((p) => {
+  const KOL = [0.36, 0.14, 0.5], vakW = W * KOL[2] - 3.2;
+  const checkRij = (titel, rol, vak) => ({
+    hoogte: vak ? vak.h : 7.5,
+    teken: (xs, yy, h) => {
+      pen.tekst(xs[0] + 1.6, yy + 4.6, pdfPast(titel, "F1", 7.5, xs[1] - xs[0] - 3), { pt: 7.5 });
+      pen.tekst(xs[1] + 1.6, yy + 4.6, pdfPast(rol, "F1", 7.5, xs[2] - xs[1] - 3), { pt: 7.5 });
+      if (!vak) { pen.lijn(xs[2] + 3.6, yy + h - 2, xs[2] + 41.6, yy + h - 2, RAND, 0.25); return; }
+      vak.teken(pen, xs[2] + 1.6, yy);
+    },
+  });
+  const rijen = [];
+  for (const p of checks) {
     const per = (stand?.per || []).find((x) => x.pid === p.id);
-    // een lange opmerking bij het akkoord loopt over meer regels door
-    const opm = per?.antwoord?.opmerking ? pdfRegels(`“${per.antwoord.opmerking}”`, "F1", 6.3, W * 0.43 - 7.7, 8) : [];
-    return {
-      hoogte: per ? 12.4 + opm.length * 2.6 : 7.5,
-      teken: (xs, yy, h) => {
-        pen.tekst(xs[0] + 1.6, yy + 4.6, pdfPast(p.titel, "F1", 7.5, xs[1] - xs[0] - 3), { pt: 7.5 });
-        pen.tekst(xs[1] + 1.6, yy + 4.6, PUNT[p.id]?.rol || "", { pt: 7.5 });
-        const bx = xs[2] + 1.6, bw = xs[3] - xs[2] - 3.2;
-        if (!per) { pen.lijn(bx + 2, yy + h - 2, bx + 40, yy + h - 2, RAND, 0.25); return; }
-        const a = per.antwoord;
-        const kleurRand = !a ? LICHT : a.akkoord ? NAVY : "#CE181E", balk = !a ? LICHT : a.akkoord ? "#FFDF00" : "#CE181E";
-        pen.rect(bx, yy + 1, bw, h - 2, { lijn: kleurRand, dikte: 0.3 });
-        pen.rect(bx, yy + 1, 1.4, h - 2, { vul: balk });
-        const tx = bx + 3, tw = bw - 4.5;
-        if (!a) {
-          pen.tekst(tx, yy + 5.6, "Akkoord gevraagd", { font: "F2", pt: 7.5, kleur: GRIJS });
-          pen.tekst(tx, yy + 9.4, pdfPast(`aan ${persoonTekst(per.ini)}`, "F1", 6.5, tw), { pt: 6.5, kleur: GRIJS });
-        } else {
-          const tijd = new Date(a.tijd);
-          pen.tekst(tx, yy + 4.7, pdfPast(`${a.akkoord ? "Akkoord" : "Niet akkoord"} · ${persoonTekst(a.ini || per.ini)}`, "F2", 7.5, tw), { font: "F2", pt: 7.5, kleur: a.akkoord ? NAVY : "#CE181E" });
-          pen.tekst(tx, yy + 7.7, pdfPast(`in de Checklist Tool · ${datumNL(tijd)} ${tijdNL(tijd)}`, "F1", 6.3, tw), { pt: 6.3, kleur: GRIJS });
-          opm.forEach((r, i) => pen.tekst(tx, yy + 10.3 + i * 2.6, r, { pt: 6.3, kleur: a.akkoord ? NAVY : "#CE181E" }));
-          if (a.bestand) pen.tekst(tx, yy + 10.3 + opm.length * 2.6, pdfPast(`Vastgelegd: .checklists\\akkoord\\${a.bestand}`, "F1", 5.8, tw), { pt: 5.8, kleur: "#92939C" });
-        }
-      },
-    };
-  }));
+    const a = per?.antwoord;
+    let vak = null;
+    if (per && !a) vak = pdfAkkVak({ soort: "wacht", kop: "Akkoord gevraagd", regel: `aan ${persoonTekst(per.ini)}` }, vakW);
+    else if (a) {
+      const tijd = new Date(a.tijd);
+      vak = pdfAkkVak({
+        soort: a.akkoord ? "ok" : "nee",
+        kop: `${a.akkoord ? "Akkoord" : "Niet akkoord"} · ${persoonTekst(a.ini || per.ini)}`,
+        regel: `in de Checklist Tool · ${datumNL(tijd)} ${tijdNL(tijd)}`,
+        opmerking: a.opmerking || "",
+        voet: a.bestand ? `Vastgelegd: .checklists\\akkoord\\${a.bestand}` : "",
+        hand: a.akkoord ? a.ini || per.ini : "",
+      }, vakW);
+    }
+    rijen.push(checkRij(p.titel, PUNT[p.id]?.rol || "", vak));
+  }
+  tabel(KOL, ["Checks", "Wie", "Akkoord"], rijen);
   // portefeuille: bijlage met per object een kolom
   const objecten = data.objecten || [];
   if (data.type === "portefeuille" && objecten.length) {
@@ -6537,6 +6706,7 @@ const veiligeNaam = (s) => String(s ?? "").replace(/[\\/:*?"<>|]+/g, "").replace
 async function akkLaad() {
   AKK.fout = "";
   await instLaad();
+  await htLaad();
   try {
     const lees = async (naam) => { try { return await leesJsons(await akkSub(naam)); } catch { return []; } };
     const [data, afg, akk] = await Promise.all([lees("data"), lees("afgerond"), lees("akkoord")]);
@@ -6568,7 +6738,9 @@ function akkBlokHtml(p, datumVraag) {
   const naam = persoonTekst(p.ini);
   if (!p.antwoord) return `<div class="rakk wacht"><b>Akkoord gevraagd</b><small>aan ${esc(naam)}${datumVraag ? " · " + esc(datumNL(new Date(datumVraag))) : ""}</small></div>`;
   const a = p.antwoord, t = new Date(a.tijd), wie = persoonTekst(a.ini || p.ini);
-  if (a.akkoord) return `<div class="rakk ok"><b>Akkoord · ${esc(wie)}</b><small>in de Checklist Tool · ${esc(datumNL(t))} ${esc(tijdNL(t))}</small><small>Vastgelegd: .checklists\\akkoord\\${esc(a.bestand || "")}</small></div>`;
+  const hand = a.akkoord ? htVan(a.ini || p.ini) : null;
+  const m = hand ? htMaat(hand, 34) : null;
+  if (a.akkoord) return `<div class="rakk ok">${hand ? `<span class="rakkhand" style="transform:translate(${m.dx}mm,${m.dy}mm)">${htHtml(hand, m.w, m.h)}</span>` : ""}<b>Akkoord · ${esc(wie)}</b><small>in de Checklist Tool · ${esc(datumNL(t))} ${esc(tijdNL(t))}</small></div>`;
   return `<div class="rakk nee"><b>Niet akkoord · ${esc(wie)}</b><small>${esc(datumNL(t))} ${esc(tijdNL(t))}${a.opmerking ? " · " + esc(a.opmerking) : ""}</small></div>`;
 }
 /* Wat op het blad van het geopende dossier komt: de vraag uit S.terAkkoord, met de antwoorden uit de map. */
@@ -6602,20 +6774,17 @@ function ikHint() {
   return zelfde(S.dossier.ingevuldDoor, AKK.ik) ? `Ingevuld met jou: je bent ingelogd als ${esc(persoonTekst(AKK.ik))}. Deed iemand anders de checklist, kies dan die persoon.` : `Je bent ingelogd als ${esc(persoonTekst(AKK.ik))}.`;
 }
 /* Het tandwiel wordt een rondje met je initialen als je bent ingelogd. */
-const TANDWIEL = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>`;
+const TANDWIEL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>`;
 function ikKnop() {
   const k = $("#knopInstellingen");
   if (!k) return;
   k.innerHTML = AKK.ik ? `<span class="ikavatar">${esc(AKK.ik)}</span>` : TANDWIEL;
-  k.title = AKK.ik ? `Ingelogd als ${persoonTekst(AKK.ik)} · Instellingen` : "Instellingen: wie ben je, en het team";
+  k.title = AKK.ik ? `Ingelogd als ${persoonTekst(AKK.ik)} · Instellingen` : "Instellingen: wie ben je, team en handtekeningen";
 }
 /* vanBegin: aangeroepen door tekenDossier zelf, dan het beginscherm niet opnieuw tekenen. */
 function akkTekenPaneel(vanBegin = false) {
   ikKnop();
-  const knop = $("#knopAkkoorden"), teller = $("#akkTeller");
-  if (knop) knop.classList.toggle("verborgen", !akkKan());
-  const n = AKK.lijst.filter(akkVoorMij).length;
-  if (teller) { teller.textContent = n; teller.classList.toggle("verborgen", !n); }
+  tekenKopTabs();
   const vak = $("#akkPaneel");
   if (vak) vak.innerHTML = akkStartRegel();
   if (UI.scherm === "dashboard") tekenDashboard();
@@ -6625,7 +6794,7 @@ function akkTekenPaneel(vanBegin = false) {
     UI.dashGehad = true; toonScherm("dashboard");
   }
 }
-/* Beginscherm: één regel als er iets op jou wacht of terugkomt. Het hele overzicht zit achter de knop rechtsboven (V1.14). */
+/* Beginscherm: één regel als er iets op jou wacht of terugkomt. Het hele overzicht zit achter het tabblad Dashboard (V1.26). */
 function akkStartRegel() {
   if (!akkKan() || MODUS !== "bestand") return "";
   const regel = (tekst, actie, knop, soort = "") => `<button type="button" class="startregel ${soort}" data-actie="${actie}"><span>${tekst}</span><b>${knop} ${svgPijl(14)}</b></button>`;
@@ -6654,16 +6823,13 @@ function ikRol() {
 const ikNaam = () => (teamLid(AKK.ik)?.naam || AKK.ik || "").split(" ")[0];
 const vanMij = (item) => akkIk(item.data.door);
 const terugNaarMij = (item) => vanMij(item) && akkStand(item).fase === "nee";
-function akkIkKeuze() {
-  return `<label class="akkik">Ik ben <select data-akkik aria-label="Wie ben jij">${[{ ini: "", naam: "kies…" }, ...TEAM].map((p) => `<option value="${esc(p.ini)}" ${zelfde(p.ini, AKK.ik) && p.ini ? "selected" : ""}>${esc(p.ini ? `${p.ini}${p.naam ? " · " + p.naam : ""}` : p.naam)}</option>`).join("")}</select></label>`;
-}
 function akkRij(item) {
   const d = item.data, s = akkStand(item);
   const extra = s.fase === "nee" ? ` · “${esc(s.per.find((p) => p.antwoord && !p.antwoord.akkoord)?.antwoord.opmerking || "")}”` : "";
   return `<button type="button" class="akkrij ${akkVoorMij(item) ? "mij" : ""} ${s.fase === "nee" ? "nee" : ""}" data-akkid="${esc(item.naam)}">
     ${d.id !== d.titel ? `<span class="akknr">${esc(d.id)}</span>` : ""}
     <span class="akktekst"><b>${esc(d.titel || d.id)}</b><small>${esc(persoonTekst(d.door))} · ${esc(datumKort(new Date(d.terAkkoord)))}${d.ronde > 1 ? ` · ronde ${d.ronde}` : ""} · ${esc(s.tekst)}${extra}</small></span>
-    <span class="akkchips">${s.per.map((p) => `<span class="st ${p.antwoord ? (p.antwoord.akkoord ? "klaar" : "mis") : "open"}" title="${esc(p.rol)}">${esc(p.ini)} ${p.antwoord ? (p.antwoord.akkoord ? "✓" : "✕") : "…"}</span>`).join("")}</span>
+    <span class="akkchips">${s.per.map((p) => `<span class="st ${p.antwoord ? (p.antwoord.akkoord ? "klaar" : "mis") : "open"}" title="${esc(p.rol)}">${akkChipTekst(p)}</span>`).join("")}</span>
   </button>`;
 }
 const akkLijstHtml = (lijst) => `<div class="akklijst">${lijst.map(akkRij).join("")}</div>`;
@@ -6685,7 +6851,7 @@ function akkDashboard() {
 function akkPaneel(inVenster = false) {
   if (!akkKan()) return "";
   const rol = ikRol();
-  const kop = (tekst) => `<div class="akkkop"><div><div class="kicker">${rol === "beheerder" ? "Overzicht · beheerder" : "Akkoorden"}</div><b>${tekst}</b></div>${akkIkKeuze()}</div>`;
+  const kop = (tekst) => `<div class="akkkop"><div><div class="kicker">${rol === "beheerder" ? "Overzicht · beheerder" : "Akkoorden"}</div><b>${tekst}</b></div></div>`;
   if (!AKK.root) return `<section class="paneel akkpaneel">${kop("Checklists ter akkoord")}<p class="akkuitleg">Koppel één keer de map <b>T:\\Dossiers\\${AKK_JAAR}</b>. De checklists staan dan in <b>.checklists</b> daarin, en de dossiers zoek je in dezelfde map. Daarna zie je hier wat voor jou is.</p><button class="k vol" data-actie="akkkoppel">${svgMap(15)} Kies T:\\Dossiers\\${AKK_JAAR}</button></section>`;
   if (AKK.toegang !== "granted") return `<section class="paneel akkpaneel">${kop("Checklists ter akkoord")}<p class="akkuitleg">De browser vraagt opnieuw of de tool in <b>${esc(akkPadTekst())}</b> mag lezen en schrijven.</p><button class="k vol" data-actie="akktoegang">Geef toegang</button></section>`;
   if (!AKK.ik) return `<section class="paneel akkpaneel mij">${kop("Wie ben je?")}<p class="akkuitleg">Kies hierboven je naam. Dan laat de tool zien wat voor jou is, en vult hij ‘Checklist ingevuld door’ voortaan zelf in.</p></section>`;
@@ -6743,7 +6909,7 @@ function akkHerinner(item) {
 }
 
 /* ---------------- dashboard per rol (sinds V1.16) ----------------
-   Een eigen scherm achter de knop rechtsboven (eerder een venster). Wat je ziet hangt af van je rol:
+   Een eigen scherm achter het tabblad Dashboard (eerder een venster). Wat je ziet hangt af van je rol:
    taxateur: wat op je akkoord wacht (oudste eerst), wat je afkeurde en wat je onlangs goedkeurde.
    secretariaat: wat op je akkoord wacht (factuur), wat klaar is om af te ronden (pdf naar het dossier), wat afgerond is.
    uitvoerend: niets te akkoorderen; wel je eigen checklists, bij wie ze liggen en wat terugkomt.
@@ -6753,8 +6919,10 @@ const dagenSinds = (t) => Math.max(0, Math.floor((Date.now() - new Date(t)) / 86
 const wachtTekst = (t) => { const d = dagenSinds(t); return d === 0 ? "vandaag" : d === 1 ? "sinds gisteren" : `${d} dagen`; };
 const DB_OUD = 3; // zo lang mag iets liggen voordat het rood wordt
 const dbBeginMaand = () => { const m = new Date(); m.setDate(1); m.setHours(0, 0, 0, 0); return m; };
+/* Op een chip: "MO wacht", of een vinkje / kruisje met de initialen (V1.26: was "MO …"). */
+const akkChipTekst = (p) => (p.antwoord ? `${p.antwoord.akkoord ? svgVink(10) : svgKruis(9)} ${esc(p.ini)}` : `${esc(p.ini)} wacht`);
 function dbChip(p) {
-  return `<span class="st ${p.antwoord ? (p.antwoord.akkoord ? "klaar" : "mis") : "open"}" title="${esc(p.rol)}: ${esc(persoonTekst(p.ini))}">${esc(p.ini)} ${p.antwoord ? (p.antwoord.akkoord ? "✓" : "✕") : "…"}</span>`;
+  return `<span class="st ${p.antwoord ? (p.antwoord.akkoord ? "klaar" : "mis") : "open"}" title="${esc(p.rol)}: ${esc(persoonTekst(p.ini))}">${akkChipTekst(p)}</span>`;
 }
 /* Eén regel: dossier, titel, wie, de akkoorden als chips en hoe lang hij al ligt. Klik = openen (akkOpen). */
 function dbRij(item, { noot = "", knop = "", sinds = null } = {}) {
@@ -6785,11 +6953,11 @@ function tekenDashboard() {
 }
 function dashboardHtml() {
   const rol = ikRol(), naam = ikNaam();
-  const kop = (sub) => `<div class="ovkop dbkop"><div><div class="kicker">${esc({ beheerder: "Dashboard · beheerder", taxateur: "Dashboard · taxateur", secretariaat: "Dashboard · secretariaat", uitvoerend: "Mijn checklists" }[rol] || "Dashboard")}</div><h1>${naam ? `${esc(groet())}, ${esc(naam)}` : "Dashboard"}</h1><p>${sub}</p></div><div class="rechtsin">${akkIkKeuze()}<button class="k stil" data-actie="dbvernieuw">Vernieuw</button>${S.bron ? `<button class="k stil" data-stap="controle">Terug naar je checklist</button>` : `<button class="k ${rol === "uitvoerend" || rol === "beheerder" ? "cta" : "stil"}" data-actie="dbnieuw">Nieuwe checklist ${svgPijl()}</button>`}</div></div>`;
+  const kop = (sub) => `<div class="ovkop dbkop"><div><div class="kicker">${esc({ beheerder: "Dashboard · beheerder", taxateur: "Dashboard · taxateur", secretariaat: "Dashboard · secretariaat", uitvoerend: "Mijn checklists" }[rol] || "Dashboard")}</div><h1>${naam ? `${esc(groet())}, ${esc(naam)}` : "Dashboard"}</h1><p>${sub}</p></div><div class="rechtsin"><button class="k stil" data-actie="dbvernieuw">Vernieuw</button>${S.bron ? `<button class="k stil" data-stap="controle">Terug naar je checklist</button>` : `<button class="k ${rol === "uitvoerend" || rol === "beheerder" ? "cta" : "stil"}" data-actie="dbnieuw">Nieuwe checklist ${svgPijl()}</button>`}</div></div>`;
   if (!akkKan()) return kop("Het dashboard werkt in Microsoft Edge, met de map op de netwerkschijf.");
   if (!AKK.root) { return kop(`Koppel één keer <b>T:\\Dossiers\\${AKK_JAAR}</b>: daarin staan de checklists ter akkoord.`) + `<section class="paneel dbgroep"><button class="k vol" data-actie="akkkoppel">${svgMap(15)} Kies T:\\Dossiers\\${AKK_JAAR}</button></section>`; }
   if (AKK.toegang !== "granted") { return kop(`De browser vraagt opnieuw of de tool in <b>${esc(akkPadTekst())}</b> mag kijken.`) + `<section class="paneel dbgroep"><button class="k vol" data-actie="akktoegang">Geef toegang</button></section>`; }
-  if (!AKK.ik) return kop("Kies rechtsboven bij ‘Ik ben’ wie je bent. Dan zie je hier wat voor jou is.");
+  if (!AKK.ik) return kop("Kies in Instellingen (het tandwiel rechtsboven) wie je bent. Dan zie je hier wat voor jou is.");
   const L = AKK.lijst, lopend = L.filter((x) => !x.afgerond), st = (x) => akkStand(x);
   const maand = dbBeginMaand();
   const mij = L.filter(akkVoorMij).sort(oudsteEerst);
@@ -6883,7 +7051,7 @@ async function akkOpen(naam) {
       <div class="akkfeiten"><span><b>${t.ok ?? "–"}</b> aanwezig</span><span><b>${t.nvt ?? "–"}</b> n.v.t.</span><span><b>${(t.mist ?? 0) + (t.deels ?? 0)}</b> ontbreekt</span>${d.dossier?.pad ? `<span class="zacht">${esc(d.dossier.pad)}</span>` : ""}</div>
       ${s.fase === "klaar" ? `<div class="cpunt"><span class="dci">${svgVink(10, 3.2)}</span><span>Alle akkoorden zijn binnen. Met "Maak de pdf en rond af" zet de tool de pdf in <b>${esc((d.dossier?.pad || "het dossier") + "\\06. Checklist")}</b>.</span></div>` : ""}
       ${item.afgerond && d.pdf ? `<div class="cpunt"><span class="dci">${svgVink(10, 3.2)}</span><span>Afgerond${d.afgerondOp ? " op " + esc(datumKort(new Date(d.afgerondOp))) : ""}. De pdf staat in <b>${esc(d.pdf)}</b>.</span></div>` : ""}
-      ${!AKK.ik && s.fase === "wacht" ? `<div class="cpunt let"><span class="dci">${svgUitroep(10)}</span><span>Kies eerst bij “Ik ben” wie je bent, dan kun je akkoord geven.</span></div>` : ""}
+      ${!AKK.ik && s.fase === "wacht" ? `<div class="cpunt let"><span class="dci">${svgUitroep(10)}</span><span>Kies eerst in Instellingen (rechtsboven) wie je bent, dan kun je akkoord geven.</span></div>` : ""}
       <div class="akkblad"><div class="akkschaal">${akkVulBlad(item)}</div></div>`,
     knoppen,
   });
@@ -7170,25 +7338,98 @@ function zetIk(ini) {
   try { localStorage.setItem("checklisttool:ik", AKK.ik); } catch {}
   akkTekenPaneel();
   const v = $("#venster .akkpaneel"); if (v) v.outerHTML = akkPaneel(true);
-  $$("select[data-akkik]").forEach((s) => (s.value = AKK.ik));
 }
-function vraagWieBenJe() {
-  if (AKK.ik || !akkKan() || MODUS !== "bestand" || !TEAM.length) return;
-  try { if (sessionStorage.getItem("checklisttool:later")) return; } catch {}
-  if (!$("#venster").classList.contains("verborgen")) return; // er staat al iets open
-  const gehad = new Set();
+/* Het team als knoppen, per rol (iedereen één keer). attr: data-wieik (meteen kiezen) of data-wiekeus (eerst bevestigen). */
+function wieKnoppen(attr, zonder = "") {
+  const gehad = new Set(zonder ? [zonder.toUpperCase()] : []);
   const groep = (rol, titel) => {
-    const l = TEAM.filter((p) => p.rollen.includes(rol) && !gehad.has(p.ini));
-    l.forEach((p) => gehad.add(p.ini));
-    return l.length ? `<div class="akksub">${titel}</div><div class="wiekies">${l.map((p) => `<button type="button" class="wieknop" data-wieik="${esc(p.ini)}"><b>${esc(p.ini)}</b><span>${esc(p.naam || "")}</span></button>`).join("")}</div>` : "";
+    const l = TEAM.filter((p) => p.rollen.includes(rol) && !gehad.has(p.ini.toUpperCase()));
+    l.forEach((p) => gehad.add(p.ini.toUpperCase()));
+    return l.length ? `<div class="akksub">${titel}</div><div class="wiekies">${l.map((p) => `<button type="button" class="wieknop" ${attr}="${esc(p.ini)}"><b>${esc(p.ini)}</b><span>${esc(p.naam || "")}</span></button>`).join("")}</div>` : "";
   };
+  return groep("uitvoerend", "Uitvoerend") + groep("taxateur", "Taxateur") + groep("secretariaat", "Secretariaat") + groep("beheerder", "Overig");
+}
+function vraagWieBenJe(dwing = false) {
+  if (AKK.ik || !akkKan() || MODUS !== "bestand" || !TEAM.length) return;
+  if (!dwing) try { if (sessionStorage.getItem("checklisttool:later")) return; } catch {}
+  if (!$("#venster").classList.contains("verborgen")) return; // er staat al iets open
   openVenster({
     titel: "Wie ben je?",
-    tekst: "Eén keer kiezen; deze browser onthoudt het. Je ziet dan meteen wat voor jou is, en ‘Checklist ingevuld door’ vult de tool zelf in. Wisselen kan later met het rondje rechtsboven.",
-    lijf: groep("uitvoerend", "Uitvoerend") + groep("taxateur", "Taxateur") + groep("secretariaat", "Secretariaat") + groep("beheerder", "Overig"),
+    tekst: "Eén keer kiezen; deze browser onthoudt het. Je ziet dan meteen wat voor jou is, en ‘Checklist ingevuld door’ vult de tool zelf in. Werkt later iemand anders op deze pc, dan wissel je in Instellingen.",
+    lijf: wieKnoppen("data-wieik"),
     knoppen: [{ tekst: "Later", actie: () => { try { sessionStorage.setItem("checklisttool:later", "1"); } catch {} } }],
     breed: true,
   });
+}
+
+/* Van persoon wisselen (V1.26): bewust een omweg. Alleen in Instellingen, eerst iemand aanwijzen en dan bevestigen,
+   want een akkoord komt op naam van wie hier gekozen is. */
+function toonWisselPersoon() {
+  let keus = "";
+  openVenster({
+    titel: "Werkt iemand anders op deze pc?",
+    tekst: `Nu ben je <b>${esc(persoonTekst(AKK.ik))}</b>. Wissel alleen als iemand anders deze pc gebruikt: wat daarna gebeurt, zoals een akkoord geven, staat op naam van wie je hier kiest.`,
+    breed: true,
+    lijf: `${wieKnoppen("data-wiekeus", AKK.ik)}<p class="ijuitleg"><button type="button" class="tekstknop" id="wisselUit">Of: niemand, log uit op deze pc</button></p>`,
+    knoppen: [
+      terugKnop,
+      { tekst: "Annuleren" },
+      { tekst: "Kies eerst iemand", klasse: "cta", actie: () => { if (keus) wisselIk(keus); return false; } },
+    ],
+  });
+  const ok = $("#venster .k.cta");
+  ok.disabled = true;
+  $("#venster .vlijf").addEventListener("click", (e) => {
+    const k = e.target.closest("[data-wiekeus]");
+    if (k) {
+      keus = k.dataset.wiekeus;
+      $$("#venster [data-wiekeus]").forEach((b) => b.classList.toggle("aan", b === k));
+      ok.disabled = false;
+      ok.innerHTML = `Ja, ik ben ${esc(persoonTekst(keus))}`;
+      return;
+    }
+    if (e.target.closest("#wisselUit")) wisselIk("");
+  });
+}
+/* Wisselen van "Ik ben" (sinds V1.25): laten zien wie je nu bent en naar jouw thuisscherm. */
+function wisselIk(ini) {
+  if (zelfde(ini, AKK.ik) && ini) { sluitVenster(); return; }
+  const was = AKK.ik;
+  zetIk(ini);
+  sluitVenster();
+  naarThuis();
+  if (!ini) { melding("Je bent niet meer ingelogd op deze pc.", ""); return; }
+  toonWissel(was);
+}
+/* Thuis: het scherm dat bij je rol hoort. Taxateur en uitvoerend: het beginscherm (bij de taxateur is dat zijn
+   dashboard); secretariaat en beheerder: het dashboard. Met een open dossier: het dashboard (het dossier blijft open). */
+function naarThuis() {
+  const rol = ikRol();
+  if (!S.bron && (beginIsDashboard() || rol === "uitvoerend" || rol === "taxateur" || !rol)) { S.keuze = null; toonScherm("dossier"); }
+  else toonScherm("dashboard");
+  window.scrollTo({ top: 0 });
+}
+const rolTekst = (ini) => (teamLid(ini)?.rollen || []).map((r) => ROLLEN.find((x) => x.id === r)?.label || r).join(" · ");
+/* Een kaartje midden in beeld: "Je bent nu …", verdwijnt vanzelf (klik = meteen weg). */
+function toonWissel(was) {
+  $("#wissel")?.remove();
+  const lid = teamLid(AKK.ik), naam = lid?.naam || AKK.ik;
+  const o = document.createElement("div");
+  o.id = "wissel"; o.className = "wissel";
+  o.setAttribute("role", "status"); o.setAttribute("aria-live", "polite");
+  o.innerHTML = `<div class="wsdoos">
+    <div class="wsavatars">${was ? `<span class="ikavatar wsvan">${esc(was)}</span><span class="wspijl">${svgPijl(18)}</span>` : ""}<span class="ikavatar wsnaar">${esc(AKK.ik)}</span></div>
+    <div class="kicker">${was ? "Gewisseld" : "Welkom"}</div>
+    <b class="wsnaam">${was ? "Je bent nu " : ""}${esc(naam)}</b>
+    <small class="wsrol">${esc(rolTekst(AKK.ik) || "Geen rol in het team")}</small>
+    <span class="wsuitleg">Je ziet nu wat voor jou is. Deze pc onthoudt het.</span>
+  </div>`;
+  document.body.appendChild(o);
+  const weg = () => { o.classList.add("weg"); setTimeout(() => o.remove(), 260); };
+  o.addEventListener("click", weg);
+  setTimeout(weg, 2300);
+  const k = $("#knopInstellingen");
+  if (k) { k.classList.remove("nieuwik"); void k.offsetWidth; k.classList.add("nieuwik"); setTimeout(() => k.classList.remove("nieuwik"), 2600); }
 }
 
 async function akkPadUitMap() {
@@ -7246,6 +7487,7 @@ async function akkRondAf(item) {
   const d = item.data, naam = `${d.pdfNaam || `CL_${d.id}_Checklist`}.pdf`;
   const pad = d.dossier?.pad || (d.relPad || []).join("\\");
   voortgang({ titel: "PDF maken", tekst: d.titel || d.id, noot: "met de akkoorden van " + akkStand(item).per.map((p) => p.ini).join(" en "), deel: 0.15, stopbaar: false });
+  await htLaad();
   await even(350);
   const stand = akkStand(item);
   let bytes, plek = "", fout = "";
@@ -7451,28 +7693,65 @@ function instTekenRijen(lijst) {
 }
 function instBronTekst() {
   if (TEAM_BRON.soort === "map") return `Gedeeld voor iedereen in <b>${esc(akkPadTekst())}\\instellingen.json</b>${TEAM_BRON.bijgewerkt ? ` · bijgewerkt ${esc(datumKort(new Date(TEAM_BRON.bijgewerkt)))}${TEAM_BRON.door ? " door " + esc(TEAM_BRON.door) : ""}` : ""}.`;
-  if (akkKan() && AKK.root && AKK.toegang === "granted") return `Nu nog uit het TEAM-blok van dit bestand. Met Opslaan komt het in <b>${esc(akkPadTekst())}\\instellingen.json</b>, voor iedereen gelijk.`;
+  if (akkKan() && AKK.root && AKK.toegang === "granted") return `Nu nog uit het TEAM-blok van dit bestand. Met Opslaan geldt het voor iedereen, in <b>${esc(akkPadTekst())}\\instellingen.json</b>.`;
   return `Nu uit het TEAM-blok van dit bestand. Koppel de map T:\\Dossiers\\${AKK_JAAR} om het team voor iedereen op te slaan.`;
 }
 /* Zodra het team een beheerder heeft, mag alleen die het team opslaan. */
 const instMagBewaren = () => !TEAM.some((p) => p.rollen.includes("beheerder")) || isBeheerder();
+/* Instellingen (sinds V1.25 opgesplitst): bovenaan Jij (wie ben je), daaronder Beheer met
+   Team en Handtekeningen, elk in een eigen venster. */
+const beheerders = () => TEAM.filter((p) => p.rollen.includes("beheerder")).map((p) => p.ini);
 async function toonInstellingen() {
+  if (akkKan() && AKK.root && AKK.toegang === "granted") { await instLaad(); await htLaad(); }
+  const lid = teamLid(AKK.ik), mag = instMagBewaren(), bh = beheerders();
+  const tegel = (id, ikoon, titel, sub, knop) => `<button type="button" class="insttegel" id="${id}"><span class="itik" aria-hidden="true">${ikoon}</span><span class="ittekst"><b>${titel}</b><small>${sub}</small></span><span class="itknop">${knop} ${svgPijl(14)}</span></button>`;
+  const ikTeam = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.3c2.3.2 4 1.8 4.5 4.7"/></svg>`;
+  const ikPen = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c2.5-4 4.5-6 6-6 2 0-1.5 6 .5 6 1.6 0 2.6-3 4.2-3 1.3 0 1 2 2.3 2 .8 0 1.6-.6 2.5-1.5"/><path d="M3 21h18"/></svg>`;
+  const perRol = ROLLEN.filter((r) => r.id !== "beheerder").map((r) => `${TEAM.filter((p) => p.rollen.includes(r.id)).length} ${r.label.toLowerCase()}`).join(" · ");
+  openVenster({
+    titel: "Instellingen",
+    breed: true,
+    lijf: `<section class="instblok">
+        <div class="kicker">Jij</div>
+        <div class="instjij">
+          <span class="ikavatar ijavatar">${esc(AKK.ik || "?")}</span>
+          <span class="ijtekst"><b>${lid ? esc(lid.naam || lid.ini) : AKK.ik ? esc(AKK.ik) : "Nog niet gekozen"}</b><small>${AKK.ik ? esc(rolTekst(AKK.ik) || "geen rol in het team") : "Kies wie je bent"}</small></span>
+          ${AKK.ik ? "" : `<button type="button" class="k vol" id="instKiesIk">Kies wie je bent</button>`}
+        </div>
+        <p class="ijuitleg">Bepaalt wat je ziet, wat op jouw akkoord wacht en op wiens naam een akkoord komt. Alleen deze pc onthoudt het.${AKK.ik ? ` <button type="button" class="tekstknop" id="instWissel">Werkt iemand anders op deze pc?</button>` : ""}</p>
+      </section>
+      <section class="instblok instbeheer">
+        <div class="instbkop"><div class="kicker">Beheer</div><span class="instslot ${mag ? "open" : ""}">${mag ? (bh.length ? "Jij bent beheerder" : "Nog geen beheerder: iedereen mag aanpassen") : `Alleen ${esc(bh.join(", "))} kan aanpassen`}</span></div>
+        <div class="insttegels">
+          ${tegel("instTeam", ikTeam, "Team", `${TEAM.length} personen · ${perRol}`, mag ? "Aanpassen" : "Bekijken")}
+          ${mag ? tegel("instHt", ikPen, "Handtekeningen", htTelTekst(), "Beheren") : ""}
+        </div>
+        <div class="instbron">${instBronTekst()}</div>
+      </section>`,
+    knoppen: [{ tekst: "Sluiten" }],
+  });
+  $("#instTeam").addEventListener("click", () => toonTeam());
+  $("#instWissel")?.addEventListener("click", () => toonWisselPersoon());
+  $("#instKiesIk")?.addEventListener("click", () => { sluitVenster(); vraagWieBenJe(true); });
+  $("#instHt")?.addEventListener("click", () => toonHandtekeningen());
+}
+const terugKnop = { tekst: "‹ Instellingen", klasse: "spook", actie: () => { toonInstellingen(); return false; } };
+async function toonTeam() {
   if (akkKan() && AKK.root && AKK.toegang === "granted") await instLaad();
   const lijst = TEAM.map((p) => ({ ...p, rollen: [...p.rollen] }));
   const geladen = TEAM_BRON.bijgewerkt;
   openVenster({
-    titel: "Instellingen",
-    tekst: "Het team: wie kies je als taxateur, wie vult de checklist in, en wie is het secretariaat. Uit deze lijst komen de knoppen bij Dossier, de parafen en de akkoorden.",
+    titel: "Team",
+    tekst: "Wie kies je als taxateur, wie vult de checklist in, en wie is het secretariaat. Uit deze lijst komen de knoppen bij Dossier, de parafen en de akkoorden.",
     breed: "heel",
     lijf: `<div class="instbron">${instBronTekst()}</div>
-      ${instMagBewaren() ? "" : `<div class="cpunt let"><span class="dci">${svgUitroep(10)}</span><span>Alleen een beheerder (${esc(TEAM.filter((p) => p.rollen.includes("beheerder")).map((p) => p.ini).join(", "))}) kan het team aanpassen. Je kunt hieronder wel kiezen wie je bent.</span></div>`}
+      ${instMagBewaren() ? "" : `<div class="cpunt let"><span class="dci">${svgUitroep(10)}</span><span>Alleen een beheerder (${esc(beheerders().join(", "))}) kan het team aanpassen.</span></div>`}
       <div class="instkop"><b>Team</b><span class="zacht" id="teamTel"></span></div>
       <div class="teamkop"><span>Initialen</span><span>Naam</span><span>E-mail</span><span>Rollen</span></div>
       <div class="teamrijen" id="teamRijen"></div>
-      <div class="instacties"><button type="button" class="k stil" id="teamErbij">+ Persoon toevoegen</button><button type="button" class="k spook" id="teamBlok">Kopieer als TEAM-blok</button></div>
-      <div class="instkop" style="margin-top:14px"><b>Deze pc</b></div>
-      <div class="instik">${akkIkKeuze()}<span class="zacht">Wie je bent: voor “wacht op jouw akkoord”. Dit onthoudt alleen deze pc.</span></div>`,
+      <div class="instacties"><button type="button" class="k stil" id="teamErbij">+ Persoon toevoegen</button><button type="button" class="k spook" id="teamBlok">Kopieer als TEAM-blok</button></div>`,
     knoppen: [
+      terugKnop,
       { tekst: "Annuleren" },
       { tekst: "Opslaan", klasse: "cta", actie: () => { instBewaar(geladen); return false; } },
     ],
@@ -7520,6 +7799,424 @@ async function instBewaar(geladen) {
   sluitVenster();
   melding(`${svgVink(14)} Team opgeslagen voor iedereen (${TEAM.length} personen)`, "goed");
   akkTekenPaneel();
+  toonScherm(UI.scherm);
+}
+
+/* =====================================================================
+   Handtekeningen (sinds V1.24): de beheerder koppelt een gescande
+   handtekening aan iemand uit het team en stelt grootte en plek in.
+   Ze staan in T:\Dossiers\<jaar>\.checklists\handtekeningen.json, nooit
+   in dit bestand (de repo is openbaar). De tool zet ze in de pdf bij een
+   akkoord en bij wie de checklist invulde.
+   Per persoon: { beeld (png, kleur + doorzichtig), px, py, inkt, bron,
+   gezet, grootte (hoogte in mm), dx, dy (mm), kleur }.
+   ===================================================================== */
+const HT = { lijst: {}, pdf: {}, bijgewerkt: "", door: "", tijd: 0, maat: 0 };
+const HT_CACHE = {};
+const HT_KLEUREN = [
+  { id: "scan", label: "Zoals gescand" },
+  { id: "blauw", label: "Donkerblauw", hex: "#1C2E8C" },
+  { id: "zwart", label: "Zwart", hex: "#1A1A1A" },
+];
+const HT_STANDAARD = { grootte: 9, dx: 0, dy: 0, kleur: "scan", dikte: 0 };
+const HT_WIT = 215, HT_ZWART = 120; // lichter dan HT_WIT is papier, donkerder dan HT_ZWART is volle inkt
+const HT_VAK = 184 * 0.5 - 3.2; // breedte van het akkoordvak in de pdf (mm)
+const HT_CEL = 6; // hoogste handtekening in het vak Ingevuld door (mm)
+const htSleutel = (ini, lijst = HT.lijst) => Object.keys(lijst).find((k) => zelfde(k, ini));
+/* De handtekening van iemand, alleen als hij klaar is voor de pdf. */
+function htVan(ini) {
+  const k = ini ? htSleutel(ini) : null;
+  return k && HT.pdf[k] ? { ini: k, ...HT_STANDAARD, ...HT.lijst[k] } : null;
+}
+const htKleur = (e) => HT_KLEUREN.find((k) => k.id === e.kleur)?.hex || e.inkt || "#1C2E8C";
+/* Breedte en hoogte in mm: de hoogte is de ingestelde grootte, de breedte nooit meer dan maxB. */
+function htMaat(e, maxB, maxH = Infinity) {
+  let h = Math.min(+e.grootte || HT_STANDAARD.grootte, maxH), w = (h * e.px) / e.py;
+  if (w > maxB) { w = maxB; h = (w * e.py) / e.px; }
+  return { w, h, dx: +e.dx || 0, dy: +e.dy || 0 };
+}
+function htPdfMaat(ini, maxB, maxH) {
+  const e = htVan(ini);
+  return e ? { ...htMaat(e, maxB, maxH), b: HT.pdf[e.ini] } : null;
+}
+/* Voor op het scherm: de handtekening in de gekozen kleur (masker), w x h mm. */
+function htHtml(e, w, h, klasse = "") {
+  const url = `url('${HT_DIK[htDikSleutel(e)] || e.beeld}')`; // enkele aanhalingstekens: het staat in style="…"
+  return `<span class="hthand ${klasse}" role="img" aria-label="Handtekening ${esc(e.ini || "")}" style="width:${w.toFixed(2)}mm;height:${h.toFixed(2)}mm;background:${htKleur(e)};-webkit-mask:${url} center/100% 100% no-repeat;mask:${url} center/100% 100% no-repeat"></span>`;
+}
+
+/* Lijndikte: elke inktstip een paar beeldpunten breder maken (grootste waarde in de buurt). */
+const HT_DIK = {};
+const htDikSleutel = (e) => `${e.beeld.length}:${e.beeld.slice(-32)}:${+e.dikte || 0}`;
+async function htMetDikte(e) {
+  const n = Math.round(+e.dikte || 0);
+  if (!n) return e.beeld;
+  const sl = htDikSleutel(e);
+  if (HT_DIK[sl]) return HT_DIK[sl];
+  const img = new Image();
+  img.src = e.beeld;
+  await img.decode();
+  const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, W, H), q = d.data, a = new Uint8Array(W * H), t = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) a[i] = q[i * 4 + 3];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let m = 0; for (let k = -n; k <= n; k++) { const xx = x + k; if (xx >= 0 && xx < W && a[y * W + xx] > m) m = a[y * W + xx]; } t[y * W + x] = m; }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let m = 0; for (let k = -n; k <= n; k++) { const yy = y + k; if (yy >= 0 && yy < H && t[yy * W + x] > m) m = t[yy * W + x]; } q[(y * W + x) * 4 + 3] = m; }
+  g.putImageData(d, 0, 0);
+  return (HT_DIK[sl] = c.toDataURL("image/png"));
+}
+async function htInpak(u) {
+  const s = new Blob([u]).stream().pipeThrough(new CompressionStream("deflate"));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+/* Klaarzetten voor de pdf: doorzichtigheid en kleur als ingepakte beeldpunten. */
+async function htBereidEen(e) {
+  const kleur = htKleur(e), sleutel = `${e.px}x${e.py}:${htDikSleutel(e)}:${kleur}`;
+  if (HT_CACHE[sleutel]) return HT_CACHE[sleutel];
+  const img = new Image();
+  img.src = await htMetDikte(e);
+  await img.decode();
+  const c = document.createElement("canvas");
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext("2d");
+  g.drawImage(img, 0, 0);
+  const p = g.getImageData(0, 0, c.width, c.height).data, n = c.width * c.height;
+  const a = new Uint8Array(n), rgb = new Uint8Array(n * 3);
+  const r = parseInt(kleur.slice(1, 3), 16), gr = parseInt(kleur.slice(3, 5), 16), bl = parseInt(kleur.slice(5, 7), 16);
+  for (let i = 0; i < n; i++) { a[i] = p[i * 4 + 3]; rgb[i * 3] = r; rgb[i * 3 + 1] = gr; rgb[i * 3 + 2] = bl; }
+  const b = { sleutel, px: c.width, py: c.height, aZ: await htInpak(a), rgbZ: await htInpak(rgb) };
+  HT_CACHE[sleutel] = b;
+  return b;
+}
+async function htBereid(lijst) {
+  const uit = {};
+  for (const [k, e] of Object.entries(lijst || {})) {
+    try { uit[k] = await htBereidEen({ ...HT_STANDAARD, ...e }); } catch {}
+  }
+  return uit;
+}
+/* Uit de gedeelde map lezen; alleen opnieuw als het bestand veranderd is. */
+async function htLaad(mapNu = false) {
+  if (!AKK.root || AKK.toegang !== "granted") return;
+  try {
+    const f = await (await (await akkMap()).getFileHandle("handtekeningen.json")).getFile();
+    if (!(f.lastModified === HT.tijd && f.size === HT.maat)) {
+      const d = JSON.parse(await f.text());
+      const lijst = d && typeof d.lijst === "object" && d.lijst ? d.lijst : {};
+      const pdf = await htBereid(lijst);
+      Object.assign(HT, { lijst, pdf, bijgewerkt: d.bijgewerkt || "", door: d.door || "", tijd: f.lastModified, maat: f.size });
+    }
+  } catch (e) {
+    if (e?.name === "NotFoundError") Object.assign(HT, { lijst: {}, pdf: {}, bijgewerkt: "", door: "", tijd: 0, maat: 0 });
+  }
+  await htUitMap(mapNu);
+}
+/* De map .checklists\handtekeningen (V1.26): zet daar een scan neer, bijvoorbeeld daan_klaver_sign.png, en de tool
+   koppelt hem bij het openen zelf aan die persoon. Grootte, plek, dikte en kleur blijven in handtekeningen.json staan;
+   een nieuwe scan van iemand die er al is, houdt die instellingen. Een plaatje heet bekend als het met dezelfde naam en
+   tijd al in de lijst staat. Kan de tool de naam niet koppelen, dan staat het in HT.losse en kies je in het venster
+   Handtekeningen van wie het is. Opslaan doet alleen wie het team mag aanpassen; anderen gebruiken het alleen nu. */
+const HT_MAP = "handtekeningen";
+async function htUitMap(nu = false) {
+  if (!nu && Date.now() - (HT.mapGelezen || 0) < 60000) return;
+  HT.mapGelezen = Date.now();
+  let map;
+  try { map = await (await akkMap()).getDirectoryHandle(HT_MAP); } catch { HT.losse = []; return; }
+  const bekend = (naam, tijd) => Object.values(HT.lijst).some((e) => e.bron === naam && e.bronTijd === tijd);
+  const nieuw = [], losse = [], mis = [];
+  try {
+    for await (const [naam, hd] of map.entries()) {
+      if (hd.kind !== "file" || !/\.(png|jpe?g)$/i.test(naam)) continue;
+      const f = await hd.getFile();
+      if (bekend(naam, f.lastModified)) continue;
+      const ini = htRaadPersoon(naam);
+      if (!ini) { losse.push({ naam, tijd: f.lastModified, hd }); continue; }
+      try {
+        const e = await htVerwerk(f);
+        const oud = HT.lijst[htSleutel(ini) || ini] || {};
+        // een tweede plaatje van dezelfde persoon in één keer: het nieuwste telt
+        if (oud.bronTijd && oud.bronTijd > f.lastModified && nieuw.includes(ini)) continue;
+        HT.lijst[htSleutel(ini) || ini] = { ...HT_STANDAARD, ...oud, ...e, bronTijd: f.lastModified, uitMap: true };
+        if (!nieuw.includes(ini)) nieuw.push(ini);
+      } catch (x) { mis.push(`${naam}: ${x?.message || x}`); }
+    }
+  } catch { return; }
+  HT.losse = losse;
+  HT.mapFout = mis;
+  if (!nieuw.length) return;
+  HT.pdf = await htBereid(HT.lijst);
+  HT.uitMapNieuw = nieuw;
+  if (!instMagBewaren()) return;
+  // voor iedereen vastleggen, maar niet over een versie heen die intussen door een ander is opgeslagen
+  try {
+    const m = await akkMap(true);
+    let nuOp = null;
+    try { nuOp = JSON.parse(await (await (await m.getFileHandle("handtekeningen.json")).getFile()).text()); } catch {}
+    if (nuOp && nuOp.bijgewerkt && nuOp.bijgewerkt !== HT.bijgewerkt) return;
+    const bijgewerkt = new Date().toISOString();
+    await schrijfJson(m, "handtekeningen.json", { schema: 1, bijgewerkt, door: AKK.ik || "", lijst: HT.lijst });
+    const f = await (await m.getFileHandle("handtekeningen.json")).getFile();
+    Object.assign(HT, { bijgewerkt, door: AKK.ik || "", tijd: f.lastModified, maat: f.size });
+  } catch {}
+}
+
+/* Een gescande handtekening opschonen: papier doorzichtig, inkt in één kleur, rand eraf, kleiner. */
+async function htVerwerk(bestand) {
+  const bron = await createImageBitmap(bestand);
+  const s1 = Math.min(1, 1600 / bron.width);
+  const W = Math.max(1, Math.round(bron.width * s1)), H = Math.max(1, Math.round(bron.height * s1));
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  g.drawImage(bron, 0, 0, W, H);
+  const p = g.getImageData(0, 0, W, H).data;
+  const al = new Float32Array(W * H), rij = new Float32Array(H), kol = new Float32Array(W);
+  let sr = 0, sg = 0, sb = 0, sn = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, r = p[i * 4], gr = p[i * 4 + 1], b = p[i * 4 + 2];
+    let a = (HT_WIT - (0.299 * r + 0.587 * gr + 0.114 * b)) / (HT_WIT - HT_ZWART);
+    a = a < 0.12 ? 0 : a > 1 ? 1 : a;
+    al[i] = a; rij[y] += a; kol[x] += a;
+    if (a >= 0.95) { sr += r; sg += gr; sb += b; sn++; }
+  }
+  // de rand: rijen en kolommen met (bijna) geen inkt eraf; losse stipjes tellen niet
+  const eerste = (v) => v.findIndex((s) => s > 1.5), laatste = (v) => v.length - 1 - [...v].reverse().findIndex((s) => s > 1.5);
+  const y0 = eerste(rij), x0 = eerste(kol);
+  if (y0 < 0 || x0 < 0) throw new Error("geen handtekening gevonden");
+  const y1 = laatste(rij), x1 = laatste(kol);
+  const m = Math.round((y1 - y0) * 0.04) + 2;
+  const cx0 = Math.max(0, x0 - m), cy0 = Math.max(0, y0 - m), cw = Math.min(W, x1 + m + 1) - cx0, ch = Math.min(H, y1 + m + 1) - cy0;
+  const hex = (v) => Math.round(v).toString(16).padStart(2, "0");
+  const inkt = sn ? `#${hex(sr / sn)}${hex(sg / sn)}${hex(sb / sn)}` : "#1C2E8C";
+  const c2 = document.createElement("canvas");
+  c2.width = cw; c2.height = ch;
+  const g2 = c2.getContext("2d"), id = g2.createImageData(cw, ch);
+  const [ir, ig, ib] = [1, 3, 5].map((k) => parseInt(inkt.slice(k, k + 2), 16));
+  for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+    const j = (y * cw + x) * 4;
+    id.data[j] = ir; id.data[j + 1] = ig; id.data[j + 2] = ib;
+    id.data[j + 3] = Math.round(al[(y + cy0) * W + x + cx0] * 255);
+  }
+  g2.putImageData(id, 0, 0);
+  // genoeg voor de pdf: ±300 beeldpunten hoog (een handtekening van 9 mm is dan ruim 800 dpi)
+  const s2 = Math.min(1, 300 / ch, 1400 / cw);
+  const c3 = document.createElement("canvas");
+  c3.width = Math.max(1, Math.round(cw * s2)); c3.height = Math.max(1, Math.round(ch * s2));
+  const g3 = c3.getContext("2d");
+  g3.imageSmoothingQuality = "high";
+  g3.drawImage(c2, 0, 0, c3.width, c3.height);
+  // dunne lijnen worden bij het verkleinen half doorzichtig: de inkt weer voller maken
+  if (s2 < 1) {
+    const d3 = g3.getImageData(0, 0, c3.width, c3.height), q = d3.data;
+    for (let j = 3; j < q.length; j += 4) q[j] = Math.round(255 * (1 - Math.pow(1 - q[j] / 255, 1 + 1.5 * Math.min(1, 1 / s2 / 4))));
+    g3.putImageData(d3, 0, 0);
+  }
+  return { beeld: c3.toDataURL("image/png"), px: c3.width, py: c3.height, inkt, bron: bestand.name, gezet: new Date().toISOString() };
+}
+/* Uit de bestandsnaam raden van wie het is: "daan_klaver_sign.png" is Daan Klaver, "MO.png" is MO. */
+function htRaadPersoon(naam) {
+  const s = normTekst(String(naam).replace(/\.[a-z0-9]+$/i, "")).replace(/\b(sign|signature|handtekening|paraaf|scan)\b/g, " ").replace(/\s+/g, " ").trim();
+  const p = TEAM.find((x) => x.naam && normTekst(x.naam) === s)
+    || TEAM.find((x) => zelfde(x.ini, s.replace(/\s/g, "")))
+    || TEAM.find((x) => x.naam && s.includes(normTekst(x.naam)));
+  return p ? p.ini : "";
+}
+
+/* ---------------- beheren: venster met per persoon een voorbeeld zoals in de pdf ---------------- */
+/* Het akkoordvak zoals in de pdf (zelfde maten in mm), met de handtekening erin. */
+function htVakHtml(e) {
+  const nu = new Date();
+  const m = htMaat(e, HT_VAK * 0.45);
+  const vrij = 8.8, extra = Math.max(0, m.h - vrij), h = 12.4 + extra;
+  const regel = (y, pt, tekst, kl = "") => `<span class="htr ${kl}" style="top:${(y - pt * 0.3528 * 0.78).toFixed(2)}mm;font-size:${pt}pt">${esc(tekst)}</span>`;
+  return `<div class="htvak" style="width:${HT_VAK.toFixed(1)}mm;height:${h.toFixed(2)}mm">
+    ${regel(4.7, 7.5, `Akkoord · ${persoonTekst(e.ini) || "kies wie"}`, "htr-vet")}
+    ${regel(7.7, 6.3, `in de Checklist Tool · ${datumNL(nu)} ${tijdNL(nu)}`, "htr-grijs")}
+    <span class="htplek" style="left:${(HT_VAK - 2 - m.w + m.dx).toFixed(2)}mm;top:${(1.8 + (vrij + extra - m.h) / 2 + m.dy).toFixed(2)}mm">${htHtml(e, m.w, m.h)}</span>
+  </div>`;
+}
+/* Het vak Ingevuld door bij de gegevens (twee kolommen breed, 7 mm hoog), zoals in de pdf. */
+function htCelHtml(e) {
+  const cw = 92, naam = persoonTekst(e.ini) || "kies wie";
+  const naamW = Math.min(pdfBreedte(naam, "F2", 7.5), cw * 0.5);
+  const m = htMaat(e, cw - 4.8 - naamW - 3, HT_CEL);
+  return `<div class="htvak htcel" style="width:${cw}mm;height:7mm">
+    <span class="htr htr-grijs" style="left:2.4mm;top:${(2.7 - 5.6 * 0.3528 * 0.78).toFixed(2)}mm;font-size:5.6pt">Ingevuld door</span>
+    <span class="htr htr-vet" style="left:2.4mm;top:${(5.8 - 7.5 * 0.3528 * 0.78).toFixed(2)}mm;font-size:7.5pt">${esc(naam)}</span>
+    <span class="htplek" style="left:${(cw - 2.4 - m.w).toFixed(2)}mm;top:${((7 - m.h) / 2).toFixed(2)}mm">${htHtml(e, m.w, m.h)}</span>
+  </div>`;
+}
+const htDikTekst = (n) => (+n ? `+${n}` : "normaal");
+function htRijHtml(e, i) {
+  const opties = [`<option value="">kies wie…</option>`, ...TEAM.map((p) => `<option value="${esc(p.ini)}" ${zelfde(p.ini, e.ini) ? "selected" : ""}>${esc(p.naam ? `${p.naam} (${p.ini})` : p.ini)}</option>`)].join("");
+  const schuif = (sl, label, min, max, stap, eenheid) => `<label class="htschuif"><span>${label}</span><input type="range" data-h="${sl}" min="${min}" max="${max}" step="${stap}" value="${e[sl]}"><output data-ho="${sl}">${sl === "dikte" ? htDikTekst(e[sl]) : `${(+e[sl]).toLocaleString("nl-NL")} ${eenheid}`}</output></label>`;
+  return `<div class="htrij" data-hr="${i}">
+    <div class="htboven">
+      <select class="invoer htwie" data-h="ini" aria-label="Van wie">${opties}</select>
+      <span class="zacht htbron" title="${esc(e.bron || "")}">${esc(e.bron || "")}</span>
+      <button type="button" class="ikoonknop" data-hweg="${i}" title="Weghalen" aria-label="Handtekening weghalen">${svgKruis(13)}</button>
+    </div>
+    <div class="htvoorbeeld"><small class="htvbl">Bij een akkoord</small>${htVakHtml(e)}<small class="htvbl">Bij Ingevuld door</small>${htCelHtml(e)}</div>
+    <div class="htinst">
+      ${schuif("grootte", "Grootte", 5, 13, 0.5, "mm")}
+      ${schuif("dx", "Links of rechts", -20, 4, 0.5, "mm")}
+      ${schuif("dy", "Omhoog of omlaag", -4, 4, 0.25, "mm")}
+      ${schuif("dikte", "Lijndikte", 0, 4, 1, "")}
+      <label class="htschuif"><span>Kleur</span><select class="invoer" data-h="kleur">${HT_KLEUREN.map((k) => `<option value="${k.id}" ${e.kleur === k.id ? "selected" : ""}>${k.label}</option>`).join("")}</select></label>
+    </div>
+  </div>`;
+}
+/* Wie een handtekening nodig heeft (taxateurs en secretariaat) en er nog geen heeft. */
+function htZonder(rijen) {
+  return TEAM.filter((p) => (p.rollen.includes("taxateur") || p.rollen.includes("secretariaat")) && !rijen.some((r) => zelfde(r.ini, p.ini)));
+}
+function htTelTekst() {
+  const nodig = TEAM.filter((p) => p.rollen.includes("taxateur") || p.rollen.includes("secretariaat"));
+  const met = nodig.filter((p) => htSleutel(p.ini)).length, totaal = Object.keys(HT.lijst).length;
+  return `${totaal} opgeslagen · ${met} van de ${nodig.length} taxateurs en secretariaat`;
+}
+async function toonHandtekeningen() {
+  if (akkKan() && AKK.root && AKK.toegang === "granted") { await instLaad(); await htLaad(true); }
+  const kan = akkKan() && AKK.root && AKK.toegang === "granted";
+  const rijen = Object.entries(HT.lijst).map(([ini, e]) => ({ ...HT_STANDAARD, ...e, ini }));
+  for (const l of HT.losse || []) {
+    try { rijen.push({ ...HT_STANDAARD, ...(await htVerwerk(await l.hd.getFile())), bronTijd: l.tijd, uitMap: true, ini: "" }); } catch {}
+  }
+  const uitMap = HT.uitMapNieuw || [];
+  HT.uitMapNieuw = [];
+  const geladen = HT.bijgewerkt;
+  openVenster({
+    titel: "Handtekeningen",
+    tekst: "Koppel een gescande handtekening aan iemand uit het team. Hij komt in de pdf bij een akkoord (taxateur, secretariaat) en bij wie de checklist invulde. Stel grootte en plek in tot het voorbeeld klopt.",
+    breed: "heel",
+    lijf: `<div class="instbron">${kan ? `Gedeeld voor iedereen in <b>${esc(akkPadTekst())}\\handtekeningen.json</b>${HT.bijgewerkt ? ` · bijgewerkt ${esc(datumKort(new Date(HT.bijgewerkt)))}${HT.door ? " door " + esc(HT.door) : ""}` : ""}. Wie de map kan openen, kan ze ook zien.` : `Koppel eerst de map T:\\Dossiers\\${AKK_JAAR}: daar staan de handtekeningen, voor iedereen gelijk.`}</div>
+      ${kan ? `<div class="htmapuitleg">${svgMap(15)}<span>Of zet de scans in <b>${esc(akkPadTekst())}\\${HT_MAP}</b>. Bij het openen koppelt de tool nieuwe plaatjes zelf op naam; grootte en plek stel je hier in.${uitMap.length ? ` <b>Net uit de map: ${esc(uitMap.join(", "))}.</b>` : ""}${(HT.losse || []).length ? ` Kies hieronder van wie ${(HT.losse || []).length === 1 ? "het plaatje zonder naam is" : "de plaatjes zonder naam zijn"}.` : ""}</span></div>` : ""}
+      <div class="instacties" style="margin:0 0 12px"><button type="button" class="k vol" id="htKies">+ Kies plaatjes</button><span class="zacht htuitleg">png of jpg, meer tegelijk mag; de naam (bijv. daan_klaver_sign.png) koppelt hem zelf aan de juiste persoon.</span>
+        <input type="file" id="htBestand" accept="image/png,image/jpeg" multiple hidden></div>
+      <div class="htrijen" id="htRijen"></div>
+      <div class="htzonder" id="htZonder"></div>`,
+    knoppen: [
+      terugKnop,
+      { tekst: "Annuleren" },
+      { tekst: "Proef-pdf", klasse: "spook", actie: () => { htProef(rijen); return false; } },
+      { tekst: "Opslaan", klasse: "cta", actie: () => { htBewaar(rijen, geladen); return false; } },
+    ],
+  });
+  const teken = () => {
+    $("#htRijen").innerHTML = rijen.length ? rijen.map(htRijHtml).join("") : `<p class="zacht">Nog geen handtekeningen. Kies de plaatjes, bijvoorbeeld uit de map handtekeningen.</p>`;
+    const zonder = htZonder(rijen);
+    $("#htZonder").innerHTML = zonder.length ? `<b>Nog zonder handtekening</b> <span class="zacht">${zonder.map((p) => esc(p.naam ? `${p.naam} (${p.ini})` : p.ini)).join(" · ")}</span>` : "";
+  };
+  teken();
+  if (!instMagBewaren()) { $$("#venster input, #venster select, #venster button[data-hweg], #htKies").forEach((x) => (x.disabled = true)); const k = $("#venster .k.cta"); if (k) k.disabled = true; }
+  const v = $("#venster .vdoos");
+  $("#htKies").addEventListener("click", () => $("#htBestand").click());
+  $("#htBestand").addEventListener("change", async (ev) => {
+    const lijst = [...ev.target.files];
+    ev.target.value = "";
+    let goed = 0, zonderNaam = 0;
+    const mis = [];
+    for (const f of lijst) {
+      try {
+        const e = await htVerwerk(f);
+        const ini = htRaadPersoon(f.name);
+        const al = ini ? rijen.find((r) => zelfde(r.ini, ini)) : null;
+        if (al) Object.assign(al, e);
+        else rijen.push({ ...HT_STANDAARD, ...e, ini });
+        goed++;
+        if (!ini) zonderNaam++;
+      } catch (x) { mis.push(`${f.name}: ${x?.message || x}`); }
+    }
+    teken();
+    if (mis.length) melding(esc(mis.slice(0, 2).join(" · ")), "mis");
+    else melding(`${svgVink(14)} ${goed} ingelezen${zonderNaam ? ` · kies bij ${zonderNaam} zelf van wie hij is` : ""}`, zonderNaam ? "" : "goed");
+  });
+  v.addEventListener("click", (ev) => {
+    const w = ev.target.closest("[data-hweg]");
+    if (!w || w.disabled) return;
+    rijen.splice(+w.dataset.hweg, 1);
+    teken();
+  });
+  // schuiven en kiezen: alleen het voorbeeld van die rij bijwerken (de focus blijft staan)
+  const wijzig = async (ev) => {
+    const veld = ev.target.closest("[data-h]"), rij = ev.target.closest("[data-hr]");
+    if (!veld || !rij) return;
+    const e = rijen[+rij.dataset.hr], sl = veld.dataset.h;
+    e[sl] = ["grootte", "dx", "dy", "dikte"].includes(sl) ? +veld.value : veld.value;
+    const o = $(`[data-ho="${sl}"]`, rij);
+    if (o) o.textContent = sl === "dikte" ? htDikTekst(e.dikte) : `${(+veld.value).toLocaleString("nl-NL")} mm`;
+    if (sl === "dikte") await htMetDikte(e);
+    $(".htvoorbeeld", rij).innerHTML = `<small class="htvbl">Bij een akkoord</small>${htVakHtml(e)}<small class="htvbl">Bij Ingevuld door</small>${htCelHtml(e)}`;
+    if (sl === "ini") { const zonder = htZonder(rijen); $("#htZonder").innerHTML = zonder.length ? `<b>Nog zonder handtekening</b> <span class="zacht">${zonder.map((p) => esc(p.naam ? `${p.naam} (${p.ini})` : p.ini)).join(" · ")}</span>` : ""; }
+  };
+  v.addEventListener("input", wijzig);
+  v.addEventListener("change", (ev) => { if (ev.target.matches("select[data-h]")) wijzig(ev); });
+}
+function htControleer(rijen) {
+  const fout = [];
+  rijen.forEach((r, i) => {
+    if (!r.ini) fout.push(`${r.bron || "regel " + (i + 1)}: kies van wie hij is`);
+    else if (rijen.findIndex((x) => zelfde(x.ini, r.ini)) !== i) fout.push(`${r.ini} heeft er twee`);
+  });
+  return fout;
+}
+const htNaarLijst = (rijen) => Object.fromEntries(rijen.map(({ ini, ...e }) => [ini, e]));
+/* Een pdf met per persoon het akkoordvak, precies zoals in de checklist. Opent in een nieuw tabblad. */
+async function htProef(rijen) {
+  const fout = htControleer(rijen);
+  if (fout.length) { melding(esc(fout.slice(0, 3).join(" · ")), "mis"); return; }
+  if (!rijen.length) { melding("Kies eerst een of meer handtekeningen.", "mis"); return; }
+  const oud = { lijst: HT.lijst, pdf: HT.pdf };
+  let bytes;
+  try {
+    HT.lijst = htNaarLijst(rijen);
+    HT.pdf = await htBereid(HT.lijst);
+    const pen = new PdfPen(), L = 13, W = 184, nu = new Date();
+    let y = 18;
+    pen.tekst(L, y, "HANDTEKENINGEN · PROEF", { font: "F2", pt: 6.5, kleur: "#92939C" });
+    pen.tekst(L, y + 7, "Zo staan ze in het akkoordvak van de checklist", { pt: 13 });
+    y += 14;
+    const kol = [L, L + W * 0.36, L + W * 0.5, L + W];
+    for (const r of rijen) {
+      const vak = pdfAkkVak({ soort: "ok", kop: `Akkoord · ${persoonTekst(r.ini)}`, regel: `in de Checklist Tool · ${datumNL(nu)} ${tijdNL(nu)}`, voet: `Vastgelegd: .checklists\\akkoord\\voorbeeld · ${r.ini}.json`, hand: r.ini }, HT_VAK);
+      if (y + vak.h > 280) { pen.nieuw(); y = 18; }
+      pen.rect(L, y, W, vak.h, { lijn: "#C4C5CC", dikte: 0.2 });
+      pen.tekst(kol[0] + 1.6, y + 4.6, pdfPast(persoonTekst(r.ini), "F1", 7.5, kol[1] - kol[0] - 3), { pt: 7.5 });
+      pen.tekst(kol[1] + 1.6, y + 4.6, `${(+r.grootte).toLocaleString("nl-NL")} mm`, { pt: 7.5, kleur: "#666874" });
+      vak.teken(pen, kol[2] + 1.6, y);
+      y += vak.h + 2;
+    }
+    bytes = pen.bytes("Handtekeningen proef");
+  } catch (x) { melding(`De proef lukte niet: ${esc(x?.message || x)}`, "mis"); return; }
+  finally { HT.lijst = oud.lijst; HT.pdf = oud.pdf; }
+  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  const w = window.open(url, "_blank");
+  if (!w) pdfDownload(bytes, "Handtekeningen proef.pdf");
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+async function htBewaar(rijen, geladen) {
+  const fout = htControleer(rijen);
+  if (fout.length) { melding(esc(fout.slice(0, 3).join(" · ")), "mis"); return; }
+  if (!instMagBewaren()) { melding("Alleen een beheerder kan de handtekeningen aanpassen.", "mis"); return; }
+  if (!akkKan()) { melding("Opslaan kan alleen in Edge of Chrome.", "mis"); return; }
+  if (!(await akkKlaar())) return;
+  try {
+    const map = await akkMap(true);
+    let nu = null;
+    try { nu = JSON.parse(await (await (await map.getFileHandle("handtekeningen.json")).getFile()).text()); } catch {}
+    if (nu && nu.bijgewerkt && nu.bijgewerkt !== geladen) {
+      melding(`De handtekeningen zijn net aangepast door ${esc(nu.door || "iemand anders")}. Sluit het venster en open het opnieuw.`, "mis");
+      return;
+    }
+    await schrijfJson(map, "handtekeningen.json", { schema: 1, bijgewerkt: new Date().toISOString(), door: AKK.ik || "", lijst: htNaarLijst(rijen) });
+    HT.tijd = 0;
+    await htLaad();
+  } catch (x) { melding(`Opslaan lukte niet: ${esc(x?.message || x)}`, "mis"); return; }
+  sluitVenster();
+  melding(`${svgVink(14)} Handtekeningen opgeslagen voor iedereen (${rijen.length})`, "goed");
   toonScherm(UI.scherm);
 }
 

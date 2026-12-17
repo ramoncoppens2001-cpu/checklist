@@ -6,3 +6,6 @@ voorbeelden/*.html
 
 # testomgeving met fictieve dossiers (lokaal testen)
 testomgeving/
+
+# gescande handtekeningen: nooit online (staan in de gedeelde map .checklists)
+handtekeningen/
