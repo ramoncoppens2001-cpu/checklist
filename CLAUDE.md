@@ -309,7 +309,7 @@ en object), `type` en `keuze`. Voortgang wordt per dossier in `localStorage` bew
   Bestanden in een map oud/old/archief/vervallen (`inOudeMap`): −4,5. `alleInMap`: alles in de map
   (ook Oud en submappen) wordt minstens getoond. `enigeKies`: één bestand in de map buiten Oud staat
   klaar. Bij de berekening gaat alleen-lezen voor, maar niet uit Oud. DRAFT staat bewust niet bij
-  `niet` van de berekening: het rekenmodel heet vaak `11705-02 <adres> DRAFT.xlsm` (sinds V1.5). Een map
+  `niet` van de berekening: het rekenmodel heet vaak `12345-02 <adres> DRAFT.xlsm` (sinds V1.5). Een map
   `back-up` telt als Oud.
 - Vanaf `TOON = 2,5` ziet de gebruiker het bestand, vanaf `KIES = 4` staat het klaar (`voorgekozen`).
   Met `voorkeurAlleenLezen` (berekening) staat een bestand op alleen-lezen voor de rest.
@@ -357,10 +357,10 @@ Portefeuille: `T:\Archief\<jaar>\<opdrachtgever>\<projectnaam>`
 06. Checklist\Akkoord mails
 <dossiernummer per object>\1. Inspectie Formulier & Foto's … 9. Diversen
 ```
-- Een objectmap begint met 5 cijfers, eventueel met versie en adres: `12539`, `12539-01`,
-  `12539 Radarweg 256`, `09768 - Albert Cuypstraat 210-H` (`objMapInfo`). Berekeningen en rapporten
-  van een portefeuille staan algemeen en horen bij een object via het nummer in de naam (`12539-01 …`).
-- Bestandsnamen beginnen vaak met dossiernummer en versie (`12110-02 …`). Een pad mag hoogstens 230
+- Een objectmap begint met 5 cijfers, eventueel met versie en adres: `12301`, `12301-01`,
+  `12301 Voorbeeldweg 12`, `09123 - Voorbeeldstraat 8-H` (`objMapInfo`). Berekeningen en rapporten
+  van een portefeuille staan algemeen en horen bij een object via het nummer in de naam (`12301-01 …`).
+- Bestandsnamen beginnen vaak met dossiernummer en versie (`12345-02 …`). Een pad mag hoogstens 230
   tekens zijn.
 - **In de praktijk** bestaan ook oudere indelingen naast elkaar (`05. Berekening`, `06. Rapport`,
   `09.0 Berekening`, `01.2 Werkmap Berekeningen`, `02.0 Correspondentie Object`, akkoordmails in
