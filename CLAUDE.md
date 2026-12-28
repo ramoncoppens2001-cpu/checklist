@@ -108,6 +108,8 @@ sh .werk/pdftest.sh   # pdf-lezer op pdf's van verschillende makers
 - De echte flow (geen demo, File-objecten) staat in `.werk/maakecht.py`: pad samengesteld, rekenmodel
   in `4.1 Werkmap\Julia` met DRAFT, verborgen tabblad Comparison BTL, back-testing en ondertekening in
   de pdf. Headless Edge toont de pdf zelf niet (grijs vlak); de sprong naar de pagina test je in Edge.
+- V1.33: `python -I .werk/rond.py v133a v133b v133c` (koppelen, gegevens en toevoegen, rapporten t/m eind; schrijft echt op de
+  OPFS-testschijf). `v120_test` en een deel van `v129_test` draaien met nalopen `alles`.
 - V1.16 (met de server, na `maak_testomgeving.py`): `.werk/v116_port.py` (portefeuille via PowerShell, huurlijst;
   het deel met de hulp is sinds V1.18 vervallen), `.werk/v116_dash.py` (dashboard per rol), `.werk/v116_blad.py` (lange toelichting, foto's, pad),
   `.werk/v116_a4tel.py` (bladen per demo). Herkenning tegen V1.15: `.werk/vergelijk115.py` (basis `.werk/uit_v115.json`).
@@ -277,6 +279,22 @@ Werk op een nieuwe branch; commit en push alleen als Ramon erom vraagt.
   (`vraagAkkoordStuur` → `akkStuur` → `openMail`). Daarna de stand met Open de mail en Opnieuw ter akkoord (`UI.akkOpnieuw`).
   Het oude venster `toonTerAkkoord` wordt niet meer gebruikt. Test: `.werk/v128_test.py` (met de server).
 
+- **Nalopen** (sinds V1.33, `UI.nalopen`, localStorage `checklisttool:nalopen`, `zetNalopen`): standaard `nodig`: wat de tool zeker
+  weet telt meteen als nagelopen en je gaat alleen langs wat open is, ook over een stap heen (`volgendeOpen`); aan het eind
+  `tekenStapKlaar` met `einde` (wat ontbreekt, dan wat de tool zelf afvinkte). `alles`: elk automatisch punt is een voorstel dat
+  je bevestigt (het gedrag van V1.20-V1.32, `nogBevestigen`). Te kiezen bij Dossier (vervangt de schakelaar automatisch
+  afvinken; stond die uit, dan `alles`), in het menu van de stappen en in het overzicht. Punten met `alleenBij` (High risk)
+  komen ook dan niet langs als ze n.v.t. zijn.
+- **Verplichte gegevens** (sinds V1.33, `NODIG`, `nodigLeeg`, `verversNodig` vanuit `tekenKop`): leeg = `.vld.nodig`, rood met
+  uitroepteken. Van Dossier naar een volgende stap vraagt `gegevensVraag` er één keer per dossier om (`S.gegevensLater`);
+  doorgaan mag. Bij Vraag akkoord en de pdf staat `nodigRegel()`.
+- **Toevoegen bij een punt** (sinds V1.33, blok "iets toevoegen dat er nog niet is"): `toevoegBlok` onder Gevonden. Slepen
+  (`dropBijPunt`) of kiezen → `toonToevoegen` (map uit `HOORT` via `doelMap`, aan te passen) → `zetInDossier`/`schrijfNaast`: een
+  kopie in de dossiermap, nooit overschrijven (dan `naam (2)`). `kijkOpnieuw` leest alleen die ene map en vergelijkt; `stilKijken`
+  doet dat vanzelf bij terugkomen in de tool (window focus) als het punt nog leeg is. `neemOp` + `herkenOpnieuw` werken de
+  kandidaten bij zonder het dossier opnieuw te lezen. Lege mappen kent de tool via `mapLijstKlaar`. Alleen namen (geen map): de
+  gebruiker zet het zelf neer en klikt Staat erin. Nog niet getest: een mail echt uit Outlook slepen, en schrijven op `T:\`.
+
 **Inlezen** (zodat grote mappen op `T:\` snel blijven):
 1. `leesMap()` leest alleen namen, met voortgangsbalk en Stoppen (`STOP.aan`).
 2. `vulDetails()` haalt datum en grootte op, alleen van bestanden die bij een punt gevonden zijn.
@@ -315,6 +333,9 @@ en object), `type` en `keuze`. Voortgang wordt per dossier in `localStorage` bew
   Met `voorkeurAlleenLezen` (berekening) staat een bestand op alleen-lezen voor de rest.
   `isZeker()` bepaalt of `autoAfvinken()` het punt zelf afvinkt. Nooit automatisch: `nooitAuto`
   (back-testing; ook de vervallen punten onderbouwing markthuur en bevoegd ondertekend) en parafen; n.v.t. via `nvtAls` mag wel.
+- `rapporten` (D&B, TDD, LDD, EDD; sinds V1.33): `nietKlaar` (niets staat klaar) en `nooitAuto`; de gebruiker kiest het bestand en geeft
+  met `welke`-knopjes (`st.welk`, `kiesWelk`) aan welk rapport het is, dat komt in de toelichting. ESG-scans en energielabels
+  tellen niet. `akkoordhr`: `alleenBij`, automatisch n.v.t. tenzij High risk op ja staat.
 - `eenLijst` (huur, sinds V1.16): bij een portefeuille telt een algemene huurlijst buiten de objectmappen voor elk
   object, als de naam op een lijst lijkt (`lijktHuurlijst`: huurlijst, huuroverzicht, rent roll …, niet met het nummer
   van een ander object). `controleerEenLijst()` (na `laadDossier`) leest de lijst (`tekstVanBestand`: Excel, pdf,
@@ -379,6 +400,10 @@ is, Oud alleen als er niets anders is). "Gedaan: zet op In orde" zet `ro` op de 
 (`psPuntInOrde`): vertrouwen, de browser kan het niet nakijken.
 De hulp (V1.16-V1.17: PowerShell via een eigen protocol `checklisttool:` en de registry) en de PowerShell-opdracht voor
 alleen-lezen (`psAlleenLezen`, `psStap2`) zijn in V1.18 weggehaald op verzoek van Ramon: niets op de pc installeren.
+
+**Koppelen met animatie** (sinds V1.33): `toonKoppelUitleg()` (bij het openen zonder koppeling en bij elke knop `akkkoppel`): een
+nagemaakt mapvenster in vijf stappen (`KP_STAPPEN`, `kpAnimatieHtml`, svg; per stap in CSS `.kp[data-stap]`, afgespeeld door
+`vkSpeel(KP_STAPPEN)`). Het venster blijft staan tijdens het kiezen en toont `AKK.koppelFout` bij een verkeerde map.
 
 **Akkoorden** (sinds V1.7, blok `/* ===== Akkoorden … */` vóór het A4-blok): de checklist gaat ter akkoord
 in de gedeelde map `T:\Checklists` (sinds V1.27, voor alle jaren; `AKK_MAP`, `akkMap()`, `akkPadTekst()`). Iedereen
