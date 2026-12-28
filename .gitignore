@@ -9,3 +9,6 @@ testomgeving/
 
 # gescande handtekeningen: nooit online (staan in de gedeelde map .checklists)
 handtekeningen/
+
+# map om naar T:\ te kopiëren en mee te testen (team, handtekeningen)
+voor T/

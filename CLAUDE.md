@@ -22,6 +22,21 @@ uitvoerend taxateur. De huidige versie staat in `const VERSIE` en bovenaan `cons
 7. **Blijf in `C:\Users\ramon.coppens\Documents\ClaudeProjects`.** Tijdelijke bestanden (testharnas,
    schermafdrukken, Edge-profiel) in `.werk\` in deze map; die staat in `.gitignore`.
 
+## Nog te controleren door Ramon
+
+- [ ] **Vier punten op proef uit de checklist** (V1.29, 27-12-2026, voorstel van Martijn uit `Aanpassingen.txt`). Ramon wil nog
+  nagaan of dit oké is. Weg uit de controle, het overzicht, het blad en de pdf:
+  1. Aanvullende opdrachtcorrespondentie (`opdrachtcorr`, Opdracht)
+  2. Referenties, navolgbaar geselecteerd en vindbaar (`referenties`, Objectinformatie)
+  3. Onderbouwing markthuur en rendement, tabblad (`onderbouwing`, Berekening)
+  4. Bevoegd ondertekend volgens kwaliteitshandboek (`ondertekend`, Rapport)
+
+  Letten op: 3 en 4 waren `nooitAuto`, dus daar keek altijd iemand zelf naar. Zonder punt 4 vraagt de tool nergens meer om de
+  handtekeningen in het rapport na te kijken; "Getekend rapport" kan automatisch worden afgevinkt op naam en map.
+  **Terugzetten**: haal het id uit `PUNTEN_UIT` (net boven `PUNTEN`), de definities staan er nog. **Akkoord**: verwijder
+  `PUNTEN_UIT`, de vier definities en deze notitie. Een checklist die onder V1.28 of eerder ter akkoord ging, houdt zijn
+  eigen punten in de pdf; bewaarde voortgang van zo'n dossier blijft werken.
+
 ## Mappen
 
 ```
@@ -73,7 +88,13 @@ De constante `MODUS === "artifact"` (demo opent meteen in Controle, geen afdrukk
 
 ## Testen
 
-Er is geen testsuite. Zo controleer je een wijziging:
+**Alles in één keer** (sinds V1.29, ongeveer anderhalve minuut): start de server en draai `python -I .werk/rond.py`. Die draait alle
+tests naast elkaar in ketens, elk met een eigen Edge (poort en profiel); uitslagen in `.werk/rond/*.txt`. Eén of meer ketens:
+`python -I .werk/rond.py akk e2e`. Lees de uitslagen na: niet elke oude test zegt zelf OK of FOUT. `v122_rond` meldt "niet op
+hele pixel" ook bij goede rondjes (kijk naar dx/dy). `v129_test.py` test de vervallen punten en oude voortgang;
+`shots_cdp.py` maakt de schermafdrukken op 1280 en echt 375 px. Niet meer bruikbaar: `v112_test`, `v116_port`, `akk_cdp`.
+
+Los per onderdeel:
 
 ```bash
 sh .werk/draai.sh     # herkenning op alle 37 echte dossiers uit voorbeelden/*.html → .werk/uit.json
@@ -131,7 +152,7 @@ Werk op een nieuwe branch; commit en push alleen als Ramon erom vraagt.
 
 - **Instellingen** (sinds V1.8, tandwiel in de kop, `toonInstellingen()`): het team aanpassen in de tool:
   initialen, naam, e-mail en de rollen (`ROLLEN`: taxateur, uitvoerend, secretariaat). Met de gekoppelde map
-  staat het in `T:\Dossiers\2026\.checklists\instellingen.json` (`{ schema, bijgewerkt, door, team }`) en geldt
+  staat het in `T:\Checklists\instellingen.json` (sinds V1.27) (`{ schema, bijgewerkt, door, team }`) en geldt
   het voor iedereen; `instLaad()` leest het bij elke `akkLaad()` en `teamToepassen()` vervangt de inhoud van
   `TEAM` (zelfde array, dus `teamMet`/`teamLid` werken gewoon). Is het bestand intussen door een ander opgeslagen
   (`bijgewerkt` anders dan bij het openen), dan weigert `instBewaar` en moet je opnieuw openen. Zonder map geldt
@@ -181,7 +202,7 @@ Werk op een nieuwe branch; commit en push alleen als Ramon erom vraagt.
   Test: `.werk/v114_test.py` (na `e2e.py`).
   De **beheerder** (rol `beheerder`, nu RSC) krijgt `akkDashboard()` (tellers per fase, "Ligt bij" per persoon) en
   alle lopende checklists, kan herinneren (`akkHerinner`, mailto) en weghalen (`akkVerwijder`, naar
-  `.checklistserwijderd`, er gaat niets echt weg). Heeft het team een beheerder, dan kan alleen die het team
+  `Checklists\verwijderd`, er gaat niets echt weg). Heeft het team een beheerder, dan kan alleen die het team
   opslaan (`instMagBewaren`); anderen zien de velden uitgeschakeld. Het is vertrouwen, geen beveiliging: iedereen
   kan "Ik ben" kiezen en de map zelf openen.
 - In het blok **TEAM** bovenaan `index.html`: één regel per persoon, `Initialen | Rol | Naam | E-mail` (e-mail mag weg).
@@ -245,6 +266,17 @@ Werk op een nieuwe branch; commit en push alleen als Ramon erom vraagt.
   afgerond. Lukt schrijven niet, dan Download de pdf en blijft de checklist "klaar" (later opnieuw met "Maak de pdf
   en rond af"). Zelf afdrukken en de andere ontwerpen staan onder Geavanceerd. Zonder akkoordmap blijft Maak PDF.
 
+- **Checks buiten de controle** (sinds V1.28): de punten van sectie `checks` (check1, factuur) staan niet in de controle,
+  de stappen, de rail en het overzicht: ze komen met het akkoord in het dashboard. `inControle(p)`, `controleSecties()` en
+  `checksViaAkkoord()` (alleen met `akkKan()`; zonder map blijven ze erin). `tellingen()` telt alleen de controle;
+  `tellingen(true)` alles (blad `rKop`, `akkData`). `gaNaar` en `volgendeOpen` slaan checks over.
+- **Vraag akkoord** (sinds V1.28, stap 4 met `akkKan()`): na de laatste stap gaat Vraag akkoord (`volgendeStap`, ook Enter)
+  naar `a4` als niets meer open is, anders naar het overzicht; het overzicht heeft dezelfde knop. `vraagAkkoordHtml()` in
+  `tekenA4`: keuze 1e taxateur, secretariaat en invuller (`UI.akkKeuze`, `data-akkkeuze` → `verversMailVoorbeeld`), de mail
+  als voorbeeld (`akkMail(data)` geeft aan/onderwerp/tekst/mailto) en de vaste knop Stuur ter akkoord en mail
+  (`vraagAkkoordStuur` → `akkStuur` → `openMail`). Daarna de stand met Open de mail en Opnieuw ter akkoord (`UI.akkOpnieuw`).
+  Het oude venster `toonTerAkkoord` wordt niet meer gebruikt. Test: `.werk/v128_test.py` (met de server).
+
 **Inlezen** (zodat grote mappen op `T:\` snel blijven):
 1. `leesMap()` leest alleen namen, met voortgangsbalk en Stoppen (`STOP.aan`).
 2. `vulDetails()` haalt datum en grootte op, alleen van bestanden die bij een punt gevonden zijn.
@@ -282,7 +314,7 @@ en object), `type` en `keuze`. Voortgang wordt per dossier in `localStorage` bew
 - Vanaf `TOON = 2,5` ziet de gebruiker het bestand, vanaf `KIES = 4` staat het klaar (`voorgekozen`).
   Met `voorkeurAlleenLezen` (berekening) staat een bestand op alleen-lezen voor de rest.
   `isZeker()` bepaalt of `autoAfvinken()` het punt zelf afvinkt. Nooit automatisch: `nooitAuto`
-  (ondertekend rapport, onderbouwing markthuur, back-testing) en parafen; n.v.t. via `nvtAls` mag wel.
+  (back-testing; ook de vervallen punten onderbouwing markthuur en bevoegd ondertekend) en parafen; n.v.t. via `nvtAls` mag wel.
 - `eenLijst` (huur, sinds V1.16): bij een portefeuille telt een algemene huurlijst buiten de objectmappen voor elk
   object, als de naam op een lijst lijkt (`lijktHuurlijst`: huurlijst, huuroverzicht, rent roll …, niet met het nummer
   van een ander object). `controleerEenLijst()` (na `laadDossier`) leest de lijst (`tekstVanBestand`: Excel, pdf,
@@ -349,12 +381,16 @@ De hulp (V1.16-V1.17: PowerShell via een eigen protocol `checklisttool:` en de r
 alleen-lezen (`psAlleenLezen`, `psStap2`) zijn in V1.18 weggehaald op verzoek van Ramon: niets op de pc installeren.
 
 **Akkoorden** (sinds V1.7, blok `/* ===== Akkoorden … */` vóór het A4-blok): de checklist gaat ter akkoord
-in de gedeelde map `T:\Dossiers\2026\.checklists` (jaar voorlopig vast: `AKK_JAAR`). Iedereen kiest één keer
-de jaarmap `T:\Dossiers\2026` (standaard sinds V1.12: daarin `.checklists` en daarin zoekt de dossierlijst). `T:\Dossiers`
-of `.checklists` zelf werkt ook (`akkMap()`, `akkIsJaar()`, `akkIsChecklists()`); met alleen `.checklists` kan de browser
-niet hoger kijken, dus vraagt de dossierkiezer om de jaarmap. `S.relPad` begint altijd bij `T:\Dossiers` (met het jaar
-vooraan), ook als de jaarmap gekoppeld is; `dossierMapVan` slaat het jaar dan over. Test: `.werk/v112_test.py` en
-`.werk/e2e_jaar.py` (e2e met de jaarmap). De browser kan Verkenner niet op een vast pad laten openen (`startIn` neemt
+in de gedeelde map `T:\Checklists` (sinds V1.27, voor alle jaren; `AKK_MAP`, `akkMap()`, `akkPadTekst()`). Iedereen
+koppelt één keer de schijf `T:\` zelf (`AKK.root`, heet in de browser `\`): daarin `Checklists` en `Dossiers\<jaar>`
+(`akkDossiersMap()`, `akkJaarTekst()` = "T:\Dossiers"). Een map daaronder (oud: `Dossiers\2026`, `Dossiers`, `.checklists`,
+een jaar) weigert `akkNormaliseer()` (`akkOudeMap`), want de browser kan niet hoger kijken; een onthouden oude koppeling
+vergeet `akkHerstel()` en zet `AKK.oudeKoppeling` (tekst "De checklists staan nu in T:\Checklists"). `akkMap(true)` maakt
+`Checklists` alleen aan als er `Dossiers` naast staat. `S.relPad` begint altijd na `T:\Dossiers` (jaar vooraan;
+`akkPadUitMap` haalt "Dossiers" van `resolve` af) en `dossierMapVan` loopt vanaf `akkDossiersMap()`. De dossierlijst leest
+alle jaarmappen (nieuwste eerst, jaar in de rij). `akkId()` van een portefeuille: `2026 Q4 - <portefeuille>` (jaar en
+kwartaal uit `terugkerend`). Test: `.werk/v127_test.py` (OPFS-wortel speelt T:\, gevuld uit `voor T\Dossiers`); oudere tests
+met `_t` (`v126_test_t.py`, `v124_map_t.py`) koppelen de OPFS-wortel. De browser kan Verkenner niet op een vast pad laten openen (`startIn` neemt
 alleen een map-handle). De map-handle staat in
 IndexedDB (`akkGeheugen`), per sessie vraagt de browser "toestaan" (`akkToegang`). Indeling:
 - `data\<id>.json`: de checklist (`soort: "checklisttool"`, `id` = dossiernummer-versie of projectnaam, `ronde`,
@@ -407,9 +443,7 @@ klembord zet (`# Checklist Tool lijst<tab>pad<tab>tijd`, dan `R|-<tab>datum<tab>
 het vak leest meteen in (`leesPsLijst`, `laadPsTekst`, bron `soort: "inventaris"`, opdrachtgever → dossier kiezen).
 PowerShell 5 kan paden boven 260 tekens niet lezen (ook niet met `\\?\` of .NET); zulke mappen komen als `!`-regel in
 de lijst en de tool toont ze (`toonOvergeslagen`). "Lijst met paden" leest de PowerShell-lijst ook.
-**Koppelen**: koos iemand de schijf `T:\` (heet in de browser `\`) of `T:\Dossiers`, dan gaat `akkNormaliseer()` naar
-`Dossiers\2026`; een eerder onthouden verkeerde map zet `akkRootNaarJaar()` om zodra er toegang is. `akkMap(true)` maakt
-`.checklists` alleen aan in de jaarmap of in `Dossiers`. Test: `.werk/v113_test.py` (draait de PowerShell-opdracht echt
+**Koppelen**: zie Akkoorden (sinds V1.27 de schijf `T:\` zelf). Test: `.werk/v113_test.py` (draait de PowerShell-opdracht echt
 op de testomgeving, naar `.werk/pslijst.txt` in plaats van het klembord).
 
 **Pad en dossiermap** (sinds V1.10): het pad is `T:\Dossiers\<jaar>\<opdrachtgever>\<map>`. Kies je de dossiermap
@@ -419,7 +453,7 @@ binnen de gekoppelde Dossiers-map, dan berekent `akkPadUitMap()` met `AKK.root.r
 **Eigen pdf** (`PdfPen`, `maakChecklistPdf`, blok vóór de Akkoorden): een pdf zonder printdialoog, in de stijl van
 Formulier: Helvetica (WinAnsi, breedtes in `PDF_BREEDTE`), vectorvinkjes, het logo uit `LOGO_D`, per akkoord (sinds V1.26
 zonder vak, keuze van Ramon uit drie varianten): "Akkoord · naam" en tijd links, de handtekening rechts; geen rand, gele
-balk of bestandsnaam (`pdfAkkVak`; op het blad `akkBlokHtml`, in het venster Handtekeningen `htVakHtml`). Enkel object past op één blad (marges `L 13, R 197, ONDER 282`);
+balk of bestandsnaam (`pdfAkkVak`; op het blad `akkBlokHtml`, in het venster Handtekeningen `htVakHtml`). Een check met akkoord telt in de kop als nagelopen (23/23; `telMetAkkoord`, voor de pdf sinds V1.30 en via `rStandHtml` voor het blad sinds V1.31; `akkVulBlad` werkt een opgeslagen blad bij). Enkel object past op één blad (marges `L 13, R 197, ONDER 282`);
 een portefeuille krijgt een bijlage per object. Bekijken: `.werk/pdf_maak_test.py` en
 `powershell.exe -File .werk/pdf_naar_png.ps1 -Pdf … -Uit …` (Windows-pdf-weergave naar png).
 
@@ -437,19 +471,21 @@ JV en RSC, pdf's naar `.werk/pdf/e2e_*.pdf`) en `.werk/e2e_terugval.py` (laadven
 Handtekeningen beheren (`toonHandtekeningen`) een gescande png/jpg aan iemand uit het team; de bestandsnaam raadt de persoon
 (`htRaadPersoon`: `daan_klaver_sign.png` → DK). `htVerwerk` maakt het papier doorzichtig, de inkt één kleur, snijdt de rand
 eraf en verkleint (±300 px hoog). Per persoon `grootte` (mm), `dx`, `dy`, `dikte` (lijndikte, `htMetDikte`) en `kleur`.
-Opslag: `.checklists\handtekeningen.json` (`{ schema, bijgewerkt, door, lijst: { INI: {...} } }`), nooit in `index.html`
+Opslag: `T:\Checklists\handtekeningen.json` (`{ schema, bijgewerkt, door, lijst: { INI: {...} } }`), nooit in `index.html`
 (repo openbaar; de map `handtekeningen\` staat in `.gitignore`). `htLaad()` in `akkLaad`, `htBereid` zet ze klaar voor de pdf
 (`HT.pdf`, FlateDecode + SMask via `PdfPen.beeld`). In de pdf: in het akkoordvak bij Akkoord (`pdfAkkVak`, kolom Akkoord 50%)
 en bij Ingevuld door in de gegevens (twee kolommen, max `HT_CEL` mm hoog), zodat een enkel object op één blad blijft.
 Niet bij Niet akkoord of Akkoord gevraagd. TA's = secretariaat. Test: `.werk/v124_test.py` (echte plaatjes, pdf's, proef,
 venster op 1280/375) en `.werk/v124_map.py` (opslaan en teruglezen, met de server).
-**Map handtekeningen** (sinds V1.26, `htUitMap`, `HT_MAP`): scans in `.checklists\handtekeningen` koppelt de tool bij het laden
+**Map handtekeningen** (sinds V1.26, `htUitMap`, `HT_MAP`): scans in `T:\Checklists\handtekeningen` koppelt de tool bij het laden
 (`htLaad`, hoogstens eens per minuut; `htLaad(true)` bij het venster) op bestandsnaam aan een persoon. Bekend = zelfde `bron`
 én `bronTijd` in de lijst. Een nieuwe scan houdt grootte, plek, dikte en kleur (`{ ...HT_STANDAARD, ...oud, ...verwerkt }`).
 Niet te koppelen namen staan in `HT.losse` en als regel zonder persoon in het venster. Alleen wie `instMagBewaren()` schrijft
 `handtekeningen.json` (met de `bijgewerkt`-controle); anderen gebruiken ze alleen in het geheugen. Test: `.werk/v126_test.py`.
-**2027** (nog te doen): `AKK_JAAR` staat vast op 2026. Een gekoppelde map `2027` werkt grotendeels, maar teksten noemen 2026
-en `instellingen.json` en `handtekeningen.json` moeten dan ook in `2027\.checklists` staan.
+**Map "voor T"** (sinds V1.27, in `.gitignore`): `voor T\Checklists` (leeg: data, akkoord, afgerond, handtekeningen) kopieert
+Ramon zelf naar `T:\`, met zijn eigen `instellingen.json` en `handtekeningen.json` erin. `voor T\Dossiers` (2025 en 2026,
+fictief, via `BASIS="voor T/Dossiers/2026" python -I .werk/maak_testomgeving.py`) is alleen om te testen: koppel in Edge de
+map `voor T` als T:\. Claude komt nooit op T:\ zelf.
 
 **Pdf-tekst** (`PdfDoc`): objecten uit de ruwe bytes, objectstreams, FlateDecode
 (`DecompressionStream`), paginaboom, lettertypen met ToUnicode of codering, formulieren (`Do`).

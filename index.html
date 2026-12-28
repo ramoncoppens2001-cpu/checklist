@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Checklist Tool V1.26 · 17-12-2026 -->
+<!-- Checklist Tool V1.31 · 28-12-2026 -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -1195,6 +1195,19 @@ details.geavanceerd .sttekst{margin:4px 0 10px}
 .akkfeiten b{color:var(--inkt)}
 .akkblad{background:#E7E2DD;border-radius:12px;padding:12px;overflow:hidden;margin-top:10px}
 .akkblad .a4{margin:0 auto 12px}
+/* Vraag akkoord (V1.28): de keuzes onder elkaar en de mail als voorbeeld */
+.vakkvelden{display:flex;flex-direction:column;gap:10px}
+.vakkvelden .vld{display:flex;flex-direction:column;gap:4px}
+.vakkvelden label{font-size:12px;color:var(--zacht)}
+.vakkvelden select{width:100%}
+.mailvb{background:var(--wit);border-radius:10px;box-shadow:inset 0 0 0 1px var(--lijn);padding:10px 12px;font-size:12.5px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mvrij{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px}
+.mvrij span{color:var(--flauw)}
+.mvrij b{font-weight:500;overflow-wrap:anywhere}
+.mvtekst{margin:6px 0 0;padding-top:8px;border-top:.5px solid var(--lijn);font:inherit;color:var(--zacht);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.stkeuzes .cpunt .mini{margin-left:4px}
+.stactie{position:sticky;bottom:-16px;z-index:2;background:#FCFCFC;margin:10px -20px 0;padding:14px 20px 16px;box-shadow:0 -8px 16px -10px rgba(37,39,58,.18)}
+.mvtekst{max-height:220px;overflow:auto}
 .akkvelden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 10px}
 .akkvelden select{width:100%}
 .akkregels{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px;font-size:12.5px;margin:4px 0 0}
@@ -1483,6 +1496,7 @@ details.zelfdoen .keuzetegels{margin-top:10px}
   .vgmini i{display:block;height:100%;background:var(--goed)}
   .studio{grid-template-columns:minmax(0,1fr)}
   .stkeuzes{border-right:0;border-bottom:.5px solid var(--lijn)}
+  .stactie{position:static;box-shadow:none;margin:10px 0 0;padding:14px 0}
   .vldraster{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
@@ -1671,8 +1685,8 @@ details.zelfdoen .keuzetegels{margin-top:10px}
 "use strict";
 const MODUS = "bestand";
 const MERK = "logo";
-const VERSIE = "1.26";
-const VERSIES = [{"versie": "1.26", "datum": "17-12-2026", "punten": ["Van persoon wisselen kan alleen nog in Instellingen, via ‘Werkt iemand anders op deze pc?’: eerst iemand aanwijzen, dan bevestigen. De keuze ‘Ik ben’ staat niet meer in het dashboard en het overzicht.", "Handtekeningen: zet een scan in .checklists\\handtekeningen (bijvoorbeeld daan_klaver_sign.png) en de tool koppelt hem bij het openen zelf aan die persoon. Grootte en plek blijven in handtekeningen.json; een nieuwe scan houdt die instellingen. Een plaatje zonder herkenbare naam kies je in het venster Handtekeningen.", "Bovenin staan nu twee tabbladen naast het logo: Dashboard en je checklist (of Nieuwe checklist), met de teller van wat op jou wacht. De stappen 1 tot 4 en Opnieuw beginnen zie je alleen als je met een checklist bezig bent. Het logo brengt je naar het dashboard.", "Het akkoord op de pdf staat zonder vak: naam en tijd links, de handtekening rechts. Het voorbeeld bij Handtekeningen ziet er net zo uit.", "De knoppen rechtsboven staan precies in het midden (stonden een halve pixel scheef).", "Tegels in het overzicht en het dashboard vullen de hele breedte.", "Bij de gevonden bestanden staan de namen recht onder elkaar (PDF, Excel en Word even breed).", "Terugkerend (One-off, Q1 tot Q4) staat op één regel.", "De illustratie op het beginscherm van de taxateur wordt niet meer afgesneden.", "Een checklist bekijken heeft nog één schuifbalk; op de telefoon staan status en rol netjes boven de naam.", "Bij Akkoord: ‘1 punt staat nog open’ in plaats van ‘1 punten’, en er staat bij dat de checks met het akkoord komen.", "Stap klaar zegt ‘aanwezig’ in plaats van ‘akkoord’; meldingen in een venster staan niet meer tegen elkaar.", "Op de telefoon geen sneltoetsen meer op knoppen.", "Bij de akkoorden staat ‘MO wacht’ in plaats van ‘MO …’."]}, {"versie": "1.25", "datum": "17-12-2026", "punten": ["Kies je bij Ik ben iemand anders, dan zie je kort een kaartje met wie je nu bent en je rol, en ga je naar het beginscherm van die persoon (taxateur en uitvoerend: beginscherm; secretariaat en beheerder: dashboard; met een open dossier: dashboard).", "Instellingen is een overzicht: bovenaan Jij (wie ben je), daaronder Beheer met de tegels Team en Handtekeningen. Die openen elk een eigen venster met een knop terug.", "Bij Beheer staat meteen of jij mag aanpassen of wie dat wel mag."]}, {"versie": "1.24", "datum": "17-12-2026", "punten": ["Handtekeningen: de beheerder koppelt in Instellingen › Handtekeningen beheren een gescande handtekening aan iemand uit het team. De tool maakt het papier doorzichtig en snijdt de rand eraf.", "Per handtekening grootte, plek (links/rechts, omhoog/omlaag) en kleur in te stellen, met een voorbeeld zoals in de pdf en een Proef-pdf.", "De handtekeningen staan in T:\\Dossiers\\2026\\.checklists\\handtekeningen.json, voor iedereen gelijk; niet in dit bestand.", "In de pdf staat de handtekening in het akkoordvak bij Akkoord (taxateur en secretariaat) en bij Ingevuld door in de gegevens bovenaan.", "De kolom Akkoord in de pdf is breder, zodat de handtekening naast de tekst past. Een enkel object past nog steeds op één blad."]}, {"versie": "1.23", "datum": "10-12-2026", "punten": ["De tool leest de indeling van de schijf: staat er direct onder de opdrachtgever een dossiernummer, dan is het een enkel object; staat er een andere naam, dan is het een portefeuille met die naam.", "Projectnaam heet nu Portefeuille en wordt automatisch ingevuld met de naam van de portefeuillemap, net als jaar, opdrachtgever en dossiernummer.", "Kies je een map binnen een portefeuille, dan vult de tool ook Subportefeuille in. Die staat ook op het blad, in de pdf en in de naam van de pdf.", "Het jaar, de opdrachtgever en de portefeuille komen nu ook uit de gekoppelde map T:\\Dossiers, niet alleen uit een inventarisatie."]}, {"versie": "1.22", "datum": "10-12-2026", "punten": ["Stap voor stap: geen tweede balk meer onder de kop. Linksboven staat nu Stap 3 van 8 · Objectinformatie; klik erop voor een lijst met alle stappen. Ernaast een smalle balk met de voortgang per stap.", "In de kop staat bij Controle nu in welke stap je bent.", "Vinkjes, kruisjes en uitroeptekens staan precies in het midden van hun rondje."]}, {"versie": "1.21", "datum": "10-12-2026", "punten": ["Enkel object: geen veld Projectnaam meer, net als in de Excel-checklist. Bij een portefeuille blijft het staan.", "Ook op het blad en in de pdf van een enkel object staat geen projectnaam meer."]}, {"versie": "1.20", "datum": "10-12-2026", "punten": ["Nieuw: Stap voor stap. Je loopt de checklist per onderdeel door (Opdracht, Correspondentie, Objectinformatie …): bovenaan de stappen, daaronder de punten van de stap. Elk punt bevestig je zelf, ook wat de tool al heeft afgevinkt.", "Aan het eind van elke stap zie je wat je hebt besloten; daarna ga je door naar de volgende stap. Na de laatste stap kom je bij het overzicht.", "Rechtsboven kies je Stap voor stap of Lijst (de lijst links, zoals eerst). De tool onthoudt je keuze.", "De knoppen staan nu in een balk onderaan, met een grote groene knop Dit klopt. Enter doet hetzelfde.", "Controle: de lijst links staat tegen de rand en alles is minder rond."]}, {"versie": "1.19", "datum": "04-12-2026", "punten": ["Taxateurs: het beginscherm is je dashboard, met wat op jouw akkoord wacht. Onderaan start je zelf een checklist (enkel object of portefeuille).", "De knop rechtsboven en Nieuwe checklist brengen een taxateur naar hetzelfde beginscherm.", "Nog geen toegang tot de map of nog niet gekozen wie je bent? Dan zie je eerst het gewone beginscherm."]}, {"versie": "1.18", "datum": "04-12-2026", "punten": ["Berekening alleen-lezen: de knop Open de map met berekeningen zet het pad op je klembord en laat in een korte animatie zien hoe je de rekenmodellen in Verkenner zelf op alleen-lezen zet (Win+E, pad plakken, Eigenschappen, Alleen-lezen). Daarna klik je Gedaan.", "De hulp voor PowerShell is eruit: er hoeft niets meer op je computer te worden ingesteld.", "Portefeuille: de bestandsnamen haal je op met kopiëren en plakken in PowerShell, zoals in V1.13."]}, {"versie": "1.17", "datum": "04-12-2026", "punten": ["Back-testing: in het rekenmodel zie je alleen nog de tabbladen Comparison (Comparison total, BTL, resi, comparison (2) …) en Vergelijking, ook als ze verborgen zijn. Staat er geen, dan zie je alle tabbladen."]}, {"versie": "1.16", "datum": "03-12-2026", "punten": ["Foto’s laden pas als je erop klikt (of op Toon de foto’s): de tool leest niet meer tientallen grote foto’s tegelijk van de schijf.", "Alleen-lezen: bij het punt zie je meteen hoeveel rekenmodellen al op alleen-lezen staan en hoeveel nog niet.", "Stel één keer de hulp in (één opdracht plakken in PowerShell). Daarna start de tool PowerShell zelf: Controleer de stand, of Zet op alleen-lezen, met een balk en een bevestiging per bestand. Ook 80 berekeningen van een portefeuille in één keer.", "Zonder hulp werkt het nog zoals eerst: opdracht kopiëren en plakken.", "Padlengte opnieuw vormgegeven: het langste pad tegen de grens van 230, per pad hoeveel er over is, en rechts het pad in stukken met het aantal tekens per map.", "Een lange toelichting loopt op het blad en in de pdf door over meer regels, in plaats van af te breken met …. Ook een lange opmerking bij een akkoord.", "Nieuw: een toelichting bovenaan de checklist (bij Overzicht en bij Akkoord). Hij komt op de pdf onder de gegevens.", "Dashboard per rol achter de knop rechtsboven: taxateurs zien wat ze moeten checken, het secretariaat ook wat klaar is om af te ronden, uitvoerenden bij wie hun checklists liggen. Taxateurs en secretariaat komen bij het openen meteen op hun dashboard.", "Portefeuille: de tool leest niet meer de hele map via de browser, maar haalt de bestandsnamen op met PowerShell (via de hulp in één klik, anders kopiëren en plakken). Een bestand opent pas als je het bekijkt.", "Portefeuille met één huurlijst voor alle objecten: de tool leest de lijst en kijkt per object of het adres erin staat. Staat het erin, dan staat de lijst klaar; zo niet, dan blijft dat object open met “adres niet gevonden”."]}, {"versie": "1.15", "datum": "29-11-2026", "punten": ["De dossierlijst onthoudt de tool: bij Kies staat hij er meteen, in plaats van elke keer alle mappen opnieuw te lezen.", "Zodra de tool toegang heeft, werkt hij de lijst één keer op de achtergrond bij; naast vernieuw zie je wanneer dat was.", "Is de lijst er nog niet, dan kun je al zoeken in wat er gelezen is."]}, {"versie": "1.14", "datum": "29-11-2026", "punten": ["Bij het openen vraagt de tool meteen in een venster om toegang tot T:\\Dossiers\\2026 (of om de map te koppelen); daarna wie je bent.", "Het overzicht van de checklists staat niet meer op het beginscherm, maar achter de knop rechtsboven (nieuw icoon). Wacht er iets op jou, dan staat er één regel met Bekijk.", "Knoppen rechtsboven in een logische volgorde: opnieuw beginnen, overzicht, uitleg en helemaal rechts je initialen.", "Geen versienummer meer naast de naam; je vindt het onder de (i) en onderaan de pdf.", "Het tellertje bij Overzicht rechtsboven is weer zichtbaar (rood)."]}, {"versie": "1.13", "datum": "28-11-2026", "punten": ["Plak het pad van een map (Verkenner › Als pad kopiëren) en klik Open. Staat de map in de gekoppelde T:\\Dossiers\\2026, dan opent hij meteen.", "Staat de map ergens anders, dan haalt PowerShell in één keer alle bestandsnamen op, ook wat op alleen-lezen staat. Je plakt de lijst terug en de tool leest hem meteen in; handig voor grote portefeuilles.", "Een pad in het zoekvak van de dossierlijst werkt ook: Enter opent die map.", "Koos je bij het koppelen de schijf T:\\ of T:\\Dossiers, dan gaat de tool zelf naar T:\\Dossiers\\2026. Eerder gaf dat een verkeerd pad en geen dossiers."]}, {"versie": "1.12", "datum": "28-11-2026", "punten": ["Standaard koppel je nu de map T:\\Dossiers\\2026: de checklists staan in .checklists daarin, en de dossiers zoek je in dezelfde map.", "Heb je alleen .checklists gekoppeld, dan zegt de tool dat je één map hoger kiest, zodat het zoeken naar dossiers ook werkt.", "De initialen rechtsboven passen weer netjes in het rondje."]}, {"versie": "1.11", "datum": "27-11-2026", "punten": ["Is T:\\Dossiers gekoppeld, dan kies je het dossier uit een lijst met zoekvak, zonder Verkenner; je laatst geopende dossiers staan bovenaan.", "De browser onthoudt de map; vraagt hij opnieuw om toestemming, dan gebeurt dat bij je eerste klik, je hoeft geen knop te zoeken.", "Bij de eerste start vraagt de tool één keer wie je bent; daarna onthoudt de browser het.", "Kies je toch via Verkenner, dan opent die in T:\\Dossiers."]}, {"versie": "1.10", "datum": "27-11-2026", "punten": ["Zijn de 1e taxateur en het secretariaat allebei akkoord, dan maakt de tool de pdf zelf en zet hem in 06. Checklist van het dossier; een venster met een balk laat zien wat hij doet. Daarna gaat de checklist naar afgerond.", "De pdf maakt de tool zonder printvenster, in het ontwerp Formulier, met de akkoorden (naam en tijd) bij de checks.", "Stap 4 heet Akkoord. Maak PDF staat niet meer in de gewone route; zelf afdrukken kan nog onder Geavanceerd.", "Bij Akkoord: ‘Bekijk de pdf zoals hij wordt’.", "Het pad is nu T:\\Dossiers\\…; kies je de dossiermap binnen de gekoppelde map Dossiers, dan weet de tool het pad precies.", "Lukt het niet om in de dossiermap te schrijven, dan kun je de pdf downloaden en zelf neerzetten.", "Wat je ziet hangt af van wie je bent: taxateur en secretariaat zien eerst wat op hun akkoord wacht, de invuller zijn eigen checklists (met wat terugkomt bij niet akkoord bovenaan).", "Nieuwe rol beheerder (RSC): overzicht van alle checklists, met tellers per fase en bij wie iets ligt; herinneren en weghalen. Alleen een beheerder kan het team aanpassen."]}, {"versie": "1.9", "datum": "27-11-2026", "punten": ["Checklist ingevuld door wordt vanzelf ingevuld met wie er is ingelogd (Ik ben). Een eerder bewaard dossier waarin het al is ingevuld, blijft zoals het was.", "Kies je bij Ik ben iemand anders terwijl een dossier open staat, dan gaat Checklist ingevuld door mee (als het leeg was of de vorige persoon had).", "Rechtsboven staan je initialen in een rondje als je bent ingelogd; klikken opent Instellingen."]}, {"versie": "1.8", "datum": "27-11-2026", "punten": ["Instellingen (tandwiel in de kop): het team aanpassen in de tool. Per persoon initialen, naam, e-mail en de rollen taxateur, uitvoerend en secretariaat.", "Met de gedeelde map staat het team in .checklists\\instellingen.json: één keer aanpassen en iedereen ziet hetzelfde. Zonder map geldt het TEAM-blok in het bestand.", "Heeft iemand het team net aangepast, dan overschrijft Opslaan dat niet zomaar.", "Het TEAM-blok kan een vierde kolom e-mail hebben; de mail bij Stuur ter akkoord gebruikt die adressen.", "Kopieer als TEAM-blok: het team uit de instellingen in één keer in het bestand zetten."]}, {"versie": "1.7", "datum": "27-11-2026", "punten": ["Stuur ter akkoord (bij Overzicht en PDF): de checklist komt in T:\\Dossiers\\2026\\.checklists\\data, met wie akkoord moet geven (1e taxateur en secretariaat). Daarna opent een korte mail.", "Akkoord geven in de tool: op het beginscherm en achter de knop in de kop staat wat op jou wacht. Je bekijkt het blad en klikt Akkoord of Niet akkoord (met een opmerking).", "Elk akkoord is een eigen klein bestand in .checklists\\akkoord: wie, wanneer, welke checklist. Twee mensen tegelijk overschrijven elkaar nooit.", "Op het blad staat bij de checks ‘Akkoord gevraagd’, en daarna het akkoord met naam en tijd.", "Zijn alle akkoorden binnen: maak de pdf voor 06. Checklist en zet de checklist in afgerond.", "Eén keer de map T:\\Dossiers kiezen; de tool onthoudt hem. Bij ‘Ik ben’ kies je wie je bent."]}, {"versie": "1.6", "datum": "27-11-2026", "punten": ["Bij Berekening alleen-lezen: knop ‘Zet de berekeningen op alleen-lezen’. Je ziet de map en de rekenmodellen (.xlsm), vinkt aan wat moet, en klikt Zet op alleen-lezen.", "Daarna één keer plakken in PowerShell (de browser mag zelf geen bestanden aanpassen); daar loopt een balk mee en staat aan het eind hoeveel er zijn gezet. De code zelf blijft verstopt.", "Met ‘Gelukt: zet op In orde’ vinkt de tool het punt af, met een toelichting.", "PDF: standaard het ontwerp Formulier, gelijk aan de Excel-checklist. Andere ontwerpen staan onder Geavanceerd.", "Vier nieuwe ontwerpen volgens de Brand Guidelines en de Power BI-richtlijnen: Huisstijl, Kubus, Dashboard en Navy en teal."]}, {"versie": "1.5", "datum": "27-11-2026", "punten": ["Berekening: DRAFT in de naam telt niet meer tegen. Een rekenmodel als ‘11705-02 Werner von Siemensstraat DRAFT.xlsm’ in 4.1 Werkmap staat meteen klaar en wordt afgevinkt.", "Ook bij Onderbouwing markthuur en Berekening alleen-lezen telt het DRAFT-rekenmodel mee.", "Kopieën in een map back-up tellen net als Oud: wel in de lijst, niet klaar."]}, {"versie": "1.4", "datum": "27-11-2026", "punten": ["Nieuwe stijl, zoals Bronbestand: de vier stappen met nummer in de kop, keuzetegels met illustraties, en bij het dossier een samenvatting rechts met de knop om te beginnen.", "Het pad van de map stelt de tool zelf samen uit jaar, opdrachtgever en de naam van de map; plakken hoeft niet meer (aanpassen kan nog bij Pad).", "Berekening: rekenmodellen in submappen van de Werkmap en in Oud worden ook getoond. Staat er maar één rekenmodel, dan staat dat klaar, ook met DRAFT in de naam.", "Berekening: alleen-lezen en .xlsm wegen zwaarder; ‘Kopie van’ en ‘test’ gaan niet meer voor.", "Back-testing: het rekenmodel en het definitieve rapport staan klaar. Het rekenmodel opent op het tabblad Comparison (COM, BTL, resi …) en laat zien wat er is ingevuld.", "In een pdf zoekt de tool de back-testing en de ondertekening op, en opent hij de pagina waar die staan.", "Back-testing vinkt de tool nooit zelf af, behalve n.v.t. bij een volledige waardering of second opinion.", "De voorbeeldportefeuille is een herwaardering, met back-testing.", "Op een telefoon past de controle weer binnen het scherm."]}, {"versie": "1.3", "datum": "07-11-2026", "punten": ["Mappen volgens het sjabloon: 04. Berekening, 05. Rapport, 06. Checklist met Akkoord mails; bij een portefeuille de submappen 1 t/m 9 per object.", "Inventarisatie van een opdrachtgever inladen en dan het dossier kiezen; alleen-lezen komt mee.", "Objectmappen met een adres achter het nummer (12539 Radarweg 256) worden herkend.", "Akkoordmails van de taxateurs worden gevonden in Akkoord mails en andere akkoordmappen.", "Bij de berekening gaat het bestand op alleen-lezen voor.", "Back-testing kijkt ook in de map Vorige taxaties.", "Het sjabloon Onderbouwing referenties telt niet meer mee.", "Overzicht: controle van de mapindeling tegen het sjabloon.", "Op een telefoon passen de vier stappen in de kop."]}, {"versie": "1.2", "datum": "30-10-2026", "punten": ["Team met namen en rollen: 8 taxateurs, 15 uitvoerende taxateurs en het secretariaat.", "Bij Checklist ingevuld door staan alleen de uitvoerende taxateurs.", "Taxateurs staan in de volgorde waarin je ze kiest, met 1e en 2e erbij; zo komen ze ook op de pdf.", "Bij de paraaf voor de dossiercheck stelt de tool de 1e taxateur voor.", "Op de pdf staan namen met initialen; in het ontwerp Formulier krijgen lange namen twee vakken.", "PK en AT zijn uit de lijst gehaald; YE en ST zijn erbij gekomen.", "Versienummer in de tool, onderaan de pdf en in de bestandsnaam."]}, {"versie": "1.1", "datum": "30-10-2026", "punten": ["Open velden om zelf een naam of initialen te typen, bij Taxateurs, Checklist ingevuld door en de parafen.", "Blok TEAM bovenaan het bestand, om namen en rollen in Kladblok aan te passen."]}, {"versie": "1.0", "datum": "30-10-2026", "punten": ["Voortgangsbalk bij het inlezen van een map, met een knop Stoppen.", "Opnieuw beginnen gaat terug naar de keuze enkel object of portefeuille.", "Knop Maak PDF, en zes ontwerpen voor de pdf met een voorbeeld.", "Op de pdf donkere vinkjes, n.v.t. lichtgrijs, geen voetnoot, en bovenaan 'aanwezig'."]}];
+const VERSIE = "1.31";
+const VERSIES = [{"versie": "1.31", "datum": "28-12-2026", "punten": ["Het blad op het scherm telt nu hetzelfde als de pdf: na beide akkoorden staat er 23/23 nagelopen en akkoord gegeven, ook bij checklists die al ter akkoord of afgerond zijn."]}, {"versie": "1.30", "datum": "27-12-2026", "punten": ["Op de pdf telt een check met akkoord nu mee als nagelopen: met beide akkoorden staat er 23/23 in plaats van 21/23."]}, {"versie": "1.29", "datum": "27-12-2026", "punten": ["Vier punten staan niet meer in de checklist en op de pdf: aanvullende opdrachtcorrespondentie, referenties, onderbouwing markthuur en rendement, en bevoegd ondertekend. Dit is op proef en makkelijk terug te zetten.", "Ga je verder met een dossier van vóór deze versie, dan tellen de vervallen punten niet meer mee.", "In de werkwijze Lijst klopt het aantal weer (Punt 15 van 21): de twee checks bij het akkoord tellen daar niet mee."]}, {"versie": "1.28", "datum": "22-12-2026", "punten": ["De stap Checks staat niet meer in de controle: de check van de 1e taxateur en de factuur komen met het akkoord in het dashboard. Op de pdf staan ze nog gewoon.", "Na de laatste stap gaat de knop Vraag akkoord meteen naar stap 4; staat er nog iets open, dan eerst naar het overzicht. Ook het overzicht heeft de knop Vraag akkoord.", "Stap 4 heet Vraag akkoord: je kiest de 1e taxateur, het secretariaat en wie het invulde, en ziet meteen de mail die ze krijgen.", "Stuur ter akkoord en mail zet de checklist in T:\\Checklists en opent de mail in Outlook. Daarna staat op dezelfde plek de stand, met Open de mail als je hem nog eens wilt."]}, {"versie": "1.27", "datum": "17-12-2026", "punten": ["De gedeelde map is nu T:\\Checklists, voor alle jaren: checklists, akkoorden, het team en de handtekeningen. In januari hoeft er niets te verhuizen.", "Je koppelt één keer de schijf T:\\ zelf. Had je eerder T:\\Dossiers\\2026 gekoppeld, dan vraagt de tool één keer opnieuw.", "De dossierlijst zoekt in alle jaren van T:\\Dossiers, het nieuwste jaar bovenaan, met het jaar bij elk dossier.", "Een checklist van een portefeuille heet nu met jaar en kwartaal ervoor (2026 Q4 - Stadshaven Wonen B.V), zodat jaren en kwartalen elkaar niet overschrijven."]}, {"versie": "1.26", "datum": "17-12-2026", "punten": ["Van persoon wisselen kan alleen nog in Instellingen, via ‘Werkt iemand anders op deze pc?’: eerst iemand aanwijzen, dan bevestigen. De keuze ‘Ik ben’ staat niet meer in het dashboard en het overzicht.", "Handtekeningen: zet een scan in .checklists\\handtekeningen (bijvoorbeeld daan_klaver_sign.png) en de tool koppelt hem bij het openen zelf aan die persoon. Grootte en plek blijven in handtekeningen.json; een nieuwe scan houdt die instellingen. Een plaatje zonder herkenbare naam kies je in het venster Handtekeningen.", "Bovenin staan nu twee tabbladen naast het logo: Dashboard en je checklist (of Nieuwe checklist), met de teller van wat op jou wacht. De stappen 1 tot 4 en Opnieuw beginnen zie je alleen als je met een checklist bezig bent. Het logo brengt je naar het dashboard.", "Het akkoord op de pdf staat zonder vak: naam en tijd links, de handtekening rechts. Het voorbeeld bij Handtekeningen ziet er net zo uit.", "De knoppen rechtsboven staan precies in het midden (stonden een halve pixel scheef).", "Tegels in het overzicht en het dashboard vullen de hele breedte.", "Bij de gevonden bestanden staan de namen recht onder elkaar (PDF, Excel en Word even breed).", "Terugkerend (One-off, Q1 tot Q4) staat op één regel.", "De illustratie op het beginscherm van de taxateur wordt niet meer afgesneden.", "Een checklist bekijken heeft nog één schuifbalk; op de telefoon staan status en rol netjes boven de naam.", "Bij Akkoord: ‘1 punt staat nog open’ in plaats van ‘1 punten’, en er staat bij dat de checks met het akkoord komen.", "Stap klaar zegt ‘aanwezig’ in plaats van ‘akkoord’; meldingen in een venster staan niet meer tegen elkaar.", "Op de telefoon geen sneltoetsen meer op knoppen.", "Bij de akkoorden staat ‘MO wacht’ in plaats van ‘MO …’."]}, {"versie": "1.25", "datum": "17-12-2026", "punten": ["Kies je bij Ik ben iemand anders, dan zie je kort een kaartje met wie je nu bent en je rol, en ga je naar het beginscherm van die persoon (taxateur en uitvoerend: beginscherm; secretariaat en beheerder: dashboard; met een open dossier: dashboard).", "Instellingen is een overzicht: bovenaan Jij (wie ben je), daaronder Beheer met de tegels Team en Handtekeningen. Die openen elk een eigen venster met een knop terug.", "Bij Beheer staat meteen of jij mag aanpassen of wie dat wel mag."]}, {"versie": "1.24", "datum": "17-12-2026", "punten": ["Handtekeningen: de beheerder koppelt in Instellingen › Handtekeningen beheren een gescande handtekening aan iemand uit het team. De tool maakt het papier doorzichtig en snijdt de rand eraf.", "Per handtekening grootte, plek (links/rechts, omhoog/omlaag) en kleur in te stellen, met een voorbeeld zoals in de pdf en een Proef-pdf.", "De handtekeningen staan in T:\\Dossiers\\2026\\.checklists\\handtekeningen.json, voor iedereen gelijk; niet in dit bestand.", "In de pdf staat de handtekening in het akkoordvak bij Akkoord (taxateur en secretariaat) en bij Ingevuld door in de gegevens bovenaan.", "De kolom Akkoord in de pdf is breder, zodat de handtekening naast de tekst past. Een enkel object past nog steeds op één blad."]}, {"versie": "1.23", "datum": "10-12-2026", "punten": ["De tool leest de indeling van de schijf: staat er direct onder de opdrachtgever een dossiernummer, dan is het een enkel object; staat er een andere naam, dan is het een portefeuille met die naam.", "Projectnaam heet nu Portefeuille en wordt automatisch ingevuld met de naam van de portefeuillemap, net als jaar, opdrachtgever en dossiernummer.", "Kies je een map binnen een portefeuille, dan vult de tool ook Subportefeuille in. Die staat ook op het blad, in de pdf en in de naam van de pdf.", "Het jaar, de opdrachtgever en de portefeuille komen nu ook uit de gekoppelde map T:\\Dossiers, niet alleen uit een inventarisatie."]}, {"versie": "1.22", "datum": "10-12-2026", "punten": ["Stap voor stap: geen tweede balk meer onder de kop. Linksboven staat nu Stap 3 van 8 · Objectinformatie; klik erop voor een lijst met alle stappen. Ernaast een smalle balk met de voortgang per stap.", "In de kop staat bij Controle nu in welke stap je bent.", "Vinkjes, kruisjes en uitroeptekens staan precies in het midden van hun rondje."]}, {"versie": "1.21", "datum": "10-12-2026", "punten": ["Enkel object: geen veld Projectnaam meer, net als in de Excel-checklist. Bij een portefeuille blijft het staan.", "Ook op het blad en in de pdf van een enkel object staat geen projectnaam meer."]}, {"versie": "1.20", "datum": "10-12-2026", "punten": ["Nieuw: Stap voor stap. Je loopt de checklist per onderdeel door (Opdracht, Correspondentie, Objectinformatie …): bovenaan de stappen, daaronder de punten van de stap. Elk punt bevestig je zelf, ook wat de tool al heeft afgevinkt.", "Aan het eind van elke stap zie je wat je hebt besloten; daarna ga je door naar de volgende stap. Na de laatste stap kom je bij het overzicht.", "Rechtsboven kies je Stap voor stap of Lijst (de lijst links, zoals eerst). De tool onthoudt je keuze.", "De knoppen staan nu in een balk onderaan, met een grote groene knop Dit klopt. Enter doet hetzelfde.", "Controle: de lijst links staat tegen de rand en alles is minder rond."]}, {"versie": "1.19", "datum": "04-12-2026", "punten": ["Taxateurs: het beginscherm is je dashboard, met wat op jouw akkoord wacht. Onderaan start je zelf een checklist (enkel object of portefeuille).", "De knop rechtsboven en Nieuwe checklist brengen een taxateur naar hetzelfde beginscherm.", "Nog geen toegang tot de map of nog niet gekozen wie je bent? Dan zie je eerst het gewone beginscherm."]}, {"versie": "1.18", "datum": "04-12-2026", "punten": ["Berekening alleen-lezen: de knop Open de map met berekeningen zet het pad op je klembord en laat in een korte animatie zien hoe je de rekenmodellen in Verkenner zelf op alleen-lezen zet (Win+E, pad plakken, Eigenschappen, Alleen-lezen). Daarna klik je Gedaan.", "De hulp voor PowerShell is eruit: er hoeft niets meer op je computer te worden ingesteld.", "Portefeuille: de bestandsnamen haal je op met kopiëren en plakken in PowerShell, zoals in V1.13."]}, {"versie": "1.17", "datum": "04-12-2026", "punten": ["Back-testing: in het rekenmodel zie je alleen nog de tabbladen Comparison (Comparison total, BTL, resi, comparison (2) …) en Vergelijking, ook als ze verborgen zijn. Staat er geen, dan zie je alle tabbladen."]}, {"versie": "1.16", "datum": "03-12-2026", "punten": ["Foto’s laden pas als je erop klikt (of op Toon de foto’s): de tool leest niet meer tientallen grote foto’s tegelijk van de schijf.", "Alleen-lezen: bij het punt zie je meteen hoeveel rekenmodellen al op alleen-lezen staan en hoeveel nog niet.", "Stel één keer de hulp in (één opdracht plakken in PowerShell). Daarna start de tool PowerShell zelf: Controleer de stand, of Zet op alleen-lezen, met een balk en een bevestiging per bestand. Ook 80 berekeningen van een portefeuille in één keer.", "Zonder hulp werkt het nog zoals eerst: opdracht kopiëren en plakken.", "Padlengte opnieuw vormgegeven: het langste pad tegen de grens van 230, per pad hoeveel er over is, en rechts het pad in stukken met het aantal tekens per map.", "Een lange toelichting loopt op het blad en in de pdf door over meer regels, in plaats van af te breken met …. Ook een lange opmerking bij een akkoord.", "Nieuw: een toelichting bovenaan de checklist (bij Overzicht en bij Akkoord). Hij komt op de pdf onder de gegevens.", "Dashboard per rol achter de knop rechtsboven: taxateurs zien wat ze moeten checken, het secretariaat ook wat klaar is om af te ronden, uitvoerenden bij wie hun checklists liggen. Taxateurs en secretariaat komen bij het openen meteen op hun dashboard.", "Portefeuille: de tool leest niet meer de hele map via de browser, maar haalt de bestandsnamen op met PowerShell (via de hulp in één klik, anders kopiëren en plakken). Een bestand opent pas als je het bekijkt.", "Portefeuille met één huurlijst voor alle objecten: de tool leest de lijst en kijkt per object of het adres erin staat. Staat het erin, dan staat de lijst klaar; zo niet, dan blijft dat object open met “adres niet gevonden”."]}, {"versie": "1.15", "datum": "29-11-2026", "punten": ["De dossierlijst onthoudt de tool: bij Kies staat hij er meteen, in plaats van elke keer alle mappen opnieuw te lezen.", "Zodra de tool toegang heeft, werkt hij de lijst één keer op de achtergrond bij; naast vernieuw zie je wanneer dat was.", "Is de lijst er nog niet, dan kun je al zoeken in wat er gelezen is."]}, {"versie": "1.14", "datum": "29-11-2026", "punten": ["Bij het openen vraagt de tool meteen in een venster om toegang tot T:\\Dossiers\\2026 (of om de map te koppelen); daarna wie je bent.", "Het overzicht van de checklists staat niet meer op het beginscherm, maar achter de knop rechtsboven (nieuw icoon). Wacht er iets op jou, dan staat er één regel met Bekijk.", "Knoppen rechtsboven in een logische volgorde: opnieuw beginnen, overzicht, uitleg en helemaal rechts je initialen.", "Geen versienummer meer naast de naam; je vindt het onder de (i) en onderaan de pdf.", "Het tellertje bij Overzicht rechtsboven is weer zichtbaar (rood)."]}, {"versie": "1.13", "datum": "28-11-2026", "punten": ["Plak het pad van een map (Verkenner › Als pad kopiëren) en klik Open. Staat de map in de gekoppelde T:\\Dossiers\\2026, dan opent hij meteen.", "Staat de map ergens anders, dan haalt PowerShell in één keer alle bestandsnamen op, ook wat op alleen-lezen staat. Je plakt de lijst terug en de tool leest hem meteen in; handig voor grote portefeuilles.", "Een pad in het zoekvak van de dossierlijst werkt ook: Enter opent die map.", "Koos je bij het koppelen de schijf T:\\ of T:\\Dossiers, dan gaat de tool zelf naar T:\\Dossiers\\2026. Eerder gaf dat een verkeerd pad en geen dossiers."]}, {"versie": "1.12", "datum": "28-11-2026", "punten": ["Standaard koppel je nu de map T:\\Dossiers\\2026: de checklists staan in .checklists daarin, en de dossiers zoek je in dezelfde map.", "Heb je alleen .checklists gekoppeld, dan zegt de tool dat je één map hoger kiest, zodat het zoeken naar dossiers ook werkt.", "De initialen rechtsboven passen weer netjes in het rondje."]}, {"versie": "1.11", "datum": "27-11-2026", "punten": ["Is T:\\Dossiers gekoppeld, dan kies je het dossier uit een lijst met zoekvak, zonder Verkenner; je laatst geopende dossiers staan bovenaan.", "De browser onthoudt de map; vraagt hij opnieuw om toestemming, dan gebeurt dat bij je eerste klik, je hoeft geen knop te zoeken.", "Bij de eerste start vraagt de tool één keer wie je bent; daarna onthoudt de browser het.", "Kies je toch via Verkenner, dan opent die in T:\\Dossiers."]}, {"versie": "1.10", "datum": "27-11-2026", "punten": ["Zijn de 1e taxateur en het secretariaat allebei akkoord, dan maakt de tool de pdf zelf en zet hem in 06. Checklist van het dossier; een venster met een balk laat zien wat hij doet. Daarna gaat de checklist naar afgerond.", "De pdf maakt de tool zonder printvenster, in het ontwerp Formulier, met de akkoorden (naam en tijd) bij de checks.", "Stap 4 heet Akkoord. Maak PDF staat niet meer in de gewone route; zelf afdrukken kan nog onder Geavanceerd.", "Bij Akkoord: ‘Bekijk de pdf zoals hij wordt’.", "Het pad is nu T:\\Dossiers\\…; kies je de dossiermap binnen de gekoppelde map Dossiers, dan weet de tool het pad precies.", "Lukt het niet om in de dossiermap te schrijven, dan kun je de pdf downloaden en zelf neerzetten.", "Wat je ziet hangt af van wie je bent: taxateur en secretariaat zien eerst wat op hun akkoord wacht, de invuller zijn eigen checklists (met wat terugkomt bij niet akkoord bovenaan).", "Nieuwe rol beheerder (RSC): overzicht van alle checklists, met tellers per fase en bij wie iets ligt; herinneren en weghalen. Alleen een beheerder kan het team aanpassen."]}, {"versie": "1.9", "datum": "27-11-2026", "punten": ["Checklist ingevuld door wordt vanzelf ingevuld met wie er is ingelogd (Ik ben). Een eerder bewaard dossier waarin het al is ingevuld, blijft zoals het was.", "Kies je bij Ik ben iemand anders terwijl een dossier open staat, dan gaat Checklist ingevuld door mee (als het leeg was of de vorige persoon had).", "Rechtsboven staan je initialen in een rondje als je bent ingelogd; klikken opent Instellingen."]}, {"versie": "1.8", "datum": "27-11-2026", "punten": ["Instellingen (tandwiel in de kop): het team aanpassen in de tool. Per persoon initialen, naam, e-mail en de rollen taxateur, uitvoerend en secretariaat.", "Met de gedeelde map staat het team in .checklists\\instellingen.json: één keer aanpassen en iedereen ziet hetzelfde. Zonder map geldt het TEAM-blok in het bestand.", "Heeft iemand het team net aangepast, dan overschrijft Opslaan dat niet zomaar.", "Het TEAM-blok kan een vierde kolom e-mail hebben; de mail bij Stuur ter akkoord gebruikt die adressen.", "Kopieer als TEAM-blok: het team uit de instellingen in één keer in het bestand zetten."]}, {"versie": "1.7", "datum": "27-11-2026", "punten": ["Stuur ter akkoord (bij Overzicht en PDF): de checklist komt in T:\\Dossiers\\2026\\.checklists\\data, met wie akkoord moet geven (1e taxateur en secretariaat). Daarna opent een korte mail.", "Akkoord geven in de tool: op het beginscherm en achter de knop in de kop staat wat op jou wacht. Je bekijkt het blad en klikt Akkoord of Niet akkoord (met een opmerking).", "Elk akkoord is een eigen klein bestand in .checklists\\akkoord: wie, wanneer, welke checklist. Twee mensen tegelijk overschrijven elkaar nooit.", "Op het blad staat bij de checks ‘Akkoord gevraagd’, en daarna het akkoord met naam en tijd.", "Zijn alle akkoorden binnen: maak de pdf voor 06. Checklist en zet de checklist in afgerond.", "Eén keer de map T:\\Dossiers kiezen; de tool onthoudt hem. Bij ‘Ik ben’ kies je wie je bent."]}, {"versie": "1.6", "datum": "27-11-2026", "punten": ["Bij Berekening alleen-lezen: knop ‘Zet de berekeningen op alleen-lezen’. Je ziet de map en de rekenmodellen (.xlsm), vinkt aan wat moet, en klikt Zet op alleen-lezen.", "Daarna één keer plakken in PowerShell (de browser mag zelf geen bestanden aanpassen); daar loopt een balk mee en staat aan het eind hoeveel er zijn gezet. De code zelf blijft verstopt.", "Met ‘Gelukt: zet op In orde’ vinkt de tool het punt af, met een toelichting.", "PDF: standaard het ontwerp Formulier, gelijk aan de Excel-checklist. Andere ontwerpen staan onder Geavanceerd.", "Vier nieuwe ontwerpen volgens de Brand Guidelines en de Power BI-richtlijnen: Huisstijl, Kubus, Dashboard en Navy en teal."]}, {"versie": "1.5", "datum": "27-11-2026", "punten": ["Berekening: DRAFT in de naam telt niet meer tegen. Een rekenmodel als ‘11705-02 Werner von Siemensstraat DRAFT.xlsm’ in 4.1 Werkmap staat meteen klaar en wordt afgevinkt.", "Ook bij Onderbouwing markthuur en Berekening alleen-lezen telt het DRAFT-rekenmodel mee.", "Kopieën in een map back-up tellen net als Oud: wel in de lijst, niet klaar."]}, {"versie": "1.4", "datum": "27-11-2026", "punten": ["Nieuwe stijl, zoals Bronbestand: de vier stappen met nummer in de kop, keuzetegels met illustraties, en bij het dossier een samenvatting rechts met de knop om te beginnen.", "Het pad van de map stelt de tool zelf samen uit jaar, opdrachtgever en de naam van de map; plakken hoeft niet meer (aanpassen kan nog bij Pad).", "Berekening: rekenmodellen in submappen van de Werkmap en in Oud worden ook getoond. Staat er maar één rekenmodel, dan staat dat klaar, ook met DRAFT in de naam.", "Berekening: alleen-lezen en .xlsm wegen zwaarder; ‘Kopie van’ en ‘test’ gaan niet meer voor.", "Back-testing: het rekenmodel en het definitieve rapport staan klaar. Het rekenmodel opent op het tabblad Comparison (COM, BTL, resi …) en laat zien wat er is ingevuld.", "In een pdf zoekt de tool de back-testing en de ondertekening op, en opent hij de pagina waar die staan.", "Back-testing vinkt de tool nooit zelf af, behalve n.v.t. bij een volledige waardering of second opinion.", "De voorbeeldportefeuille is een herwaardering, met back-testing.", "Op een telefoon past de controle weer binnen het scherm."]}, {"versie": "1.3", "datum": "07-11-2026", "punten": ["Mappen volgens het sjabloon: 04. Berekening, 05. Rapport, 06. Checklist met Akkoord mails; bij een portefeuille de submappen 1 t/m 9 per object.", "Inventarisatie van een opdrachtgever inladen en dan het dossier kiezen; alleen-lezen komt mee.", "Objectmappen met een adres achter het nummer (12539 Radarweg 256) worden herkend.", "Akkoordmails van de taxateurs worden gevonden in Akkoord mails en andere akkoordmappen.", "Bij de berekening gaat het bestand op alleen-lezen voor.", "Back-testing kijkt ook in de map Vorige taxaties.", "Het sjabloon Onderbouwing referenties telt niet meer mee.", "Overzicht: controle van de mapindeling tegen het sjabloon.", "Op een telefoon passen de vier stappen in de kop."]}, {"versie": "1.2", "datum": "30-10-2026", "punten": ["Team met namen en rollen: 8 taxateurs, 15 uitvoerende taxateurs en het secretariaat.", "Bij Checklist ingevuld door staan alleen de uitvoerende taxateurs.", "Taxateurs staan in de volgorde waarin je ze kiest, met 1e en 2e erbij; zo komen ze ook op de pdf.", "Bij de paraaf voor de dossiercheck stelt de tool de 1e taxateur voor.", "Op de pdf staan namen met initialen; in het ontwerp Formulier krijgen lange namen twee vakken.", "PK en AT zijn uit de lijst gehaald; YE en ST zijn erbij gekomen.", "Versienummer in de tool, onderaan de pdf en in de bestandsnaam."]}, {"versie": "1.1", "datum": "30-10-2026", "punten": ["Open velden om zelf een naam of initialen te typen, bij Taxateurs, Checklist ingevuld door en de parafen.", "Blok TEAM bovenaan het bestand, om namen en rollen in Kladblok aan te passen."]}, {"versie": "1.0", "datum": "30-10-2026", "punten": ["Voortgangsbalk bij het inlezen van een map, met een knop Stoppen.", "Opnieuw beginnen gaat terug naar de keuze enkel object of portefeuille.", "Knop Maak PDF, en zes ontwerpen voor de pdf met een voorbeeld.", "Op de pdf donkere vinkjes, n.v.t. lichtgrijs, geen voetnoot, en bovenaan 'aanwezig'."]}];
 const MERKNAAM = "Savills ";
 const LOGO_D = "M72.884,468.165c-25.574,0-42.914-13.098-42.914-37.422v-0.936h14.038v0.621c0,15.904,11.536,25.268,28.998,25.268c9.356,0,27.132-4.057,27.132-19.031c0-28.997-66.737-8.416-66.737-49.893c0-20.896,19.463-30.252,38.797-30.252c22.765,0,38.232,13.094,38.232,34.305v0.936H96.399v-0.936c0-13.723-9.67-21.833-25.267-21.833c-10.915,0-23.701,4.678-23.701,17.158c0,27.132,66.737,8.102,66.737,49.894C114.168,458.183,93.461,468.165,72.884,468.165 M210.424,465.048c-1.244-3.119-2.13-13.723-2.13-18.708v-57.388c0-22.765-13.974-32.432-38.304-32.432c-22.45,0-42.099,9.981-42.099,34.619v0.936h14.038v-0.936c0-15.911,11.851-22.14,26.511-22.14c17.461,0,25.566,6.229,25.566,20.267c0,10.91-5.296,12.161-15.281,13.408l-5.296,0.629c-24.638,2.803-49.904,5.611-49.904,33.673c0,19.337,13.102,31.188,34.937,31.188c19.02,0,31.178-8.416,36.481-19.96c0,0,0,11.229,1.558,16.843H210.424z M194.006,424.193c0,8.108-2.802,15.596-8.105,21.21c-6.547,6.544-15.91,10.289-26.51,10.289c-10.286,0-21.829-5.614-21.829-19.023c0-16.218,17.462-19.956,36.174-22.146l9.979-1.244c2.815-0.307,8.112-1.25,10.292-3.116V424.193z M300.97,359.636h-1.244h-13.767l-28.647,89.323l-28.954-89.323h-16.261l37.424,105.409h15.282L300.97,359.636z M324.835,331.893c0-5.572-4.582-9.828-9.82-9.828c-5.24,0-9.821,4.256-9.821,9.5c0,5.568,4.581,9.82,9.821,9.82c5.238,0,9.82-4.252,9.82-9.82V331.893z M322.497,465.045V359.636h-0.936h-13.724v105.409H322.497z M351.495,465.045V319.717h-0.93h-13.723v145.328H351.495z M380.2,465.045V319.717h-0.937H365.54v145.328H380.2z M431.52,468.165c20.592,0,41.291-9.982,41.291-32.121c0-41.792-67.044-22.762-67.044-49.894c0-12.48,12.779-17.158,24.002-17.158c15.596,0,25.266,8.109,25.266,21.833v0.936h14.031v-0.936c0-21.21-15.468-34.305-38.54-34.305c-19.341,0-38.797,9.356-38.797,30.252c0,41.477,67.044,20.896,67.044,49.893c0,14.975-18.083,19.031-27.432,19.031c-17.162,0-29.012-9.363-29.012-25.268v-0.621h-14.038v0.936C388.291,455.067,405.638,468.165,431.52,468.165";
 /* =====================================================================
@@ -1785,6 +1799,10 @@ const DOC = ["pdf", "msg", "eml", "docx", "doc"];
 const MAIL = ["msg", "eml", "pdf"];
 const EXCEL = ["xlsm", "xlsx", "xlsb", "xls"];
 const BEELD = ["jpg", "jpeg", "png", "heic", "heif", "gif", "webp", "tif", "tiff", "bmp"];
+
+/* Op proef uit de checklist (sinds V1.29, voorstel van Martijn; Ramon controleert dit nog).
+   Terugzetten: haal het id uit dit lijstje, de punten zelf staan hieronder nog. */
+const PUNTEN_UIT = ["opdrachtcorr", "referenties", "onderbouwing", "ondertekend"];
 
 const PUNTEN = [
   /* ---------- 1. Opdracht ---------- */
@@ -2146,7 +2164,7 @@ const PUNTEN = [
       ext: MAIL,
     },
   },
-];
+].filter((p) => !PUNTEN_UIT.includes(p.id));
 
 /* =====================================================================
    Lezers voor het voorbeeld: zip (xlsx, docx, pptx, zip), Outlook .msg
@@ -3823,7 +3841,7 @@ function herzie(pid) { const st = S.punten[pid]; st.status = null; st.objRes = {
 
 /* ---------------- automatisch afvinken ---------------- */
 /* Alleen als het zeker is: naam én map kloppen voor elk object, geen sjabloon,
-   en nooit bij punten waar je echt moet kijken (ondertekening, tabblad) of een paraaf. */
+   en nooit bij punten waar je echt moet kijken (back-testing) of een paraaf. */
 function zekerheid(p) {
   if (p.paraaf) return null;
   const vs = voorstel(p);
@@ -3861,12 +3879,19 @@ function welkeTekst(p) {
   return lab.length ? `Aanwezig: ${lab.join(", ")}` : "";
 }
 /* Stap voor stap begint bij het eerste punt dat nog niet door jou is bevestigd (ook wat automatisch is afgevinkt). */
-const nogTeDoen = (p) => { const st = S.punten[p.id]; return !st.status || (stapModus() && st.auto); };
+/* De checks (1e taxateur en factuur) komen met het akkoord in het dashboard; in de controle staan ze niet (sinds V1.28).
+   Zonder gedeelde map (geen akkoord mogelijk) blijven ze er wel in. */
+const checksViaAkkoord = () => MODUS === "bestand" && akkKan();
+const inControle = (p) => !!p && (p.sectie !== "checks" || !checksViaAkkoord());
+const controleSecties = () => SECTIES.filter((s) => s.id !== "checks" || !checksViaAkkoord());
+const nogTeDoen = (p) => { const st = S.punten[p.id]; return inControle(p) && (!st.status || (stapModus() && st.auto)); };
 function eersteOpen() { const i = PUNTEN.findIndex(nogTeDoen); return i < 0 ? 0 : i; }
 
-function tellingen() {
-  const t = { totaal: PUNTEN.length, ok: 0, nvt: 0, mist: 0, deels: 0, open: 0, auto: 0, autoOk: 0 };
-  for (const p of PUNTEN) { const st = S.punten[p.id]; const s = st?.status; if (s) { t[s]++; if (st.auto) { t.auto++; if (s === "ok") t.autoOk++; } } else t.open++; }
+/* Standaard alleen de punten van de controle; alles = ook de checks (voor de pdf en het bestand ter akkoord). */
+function tellingen(alles = false) {
+  const lijst = alles ? PUNTEN : PUNTEN.filter(inControle);
+  const t = { totaal: lijst.length, ok: 0, nvt: 0, mist: 0, deels: 0, open: 0, auto: 0, autoOk: 0 };
+  for (const p of lijst) { const st = S.punten[p.id]; const s = st?.status; if (s) { t[s]++; if (st.auto) { t.auto++; if (s === "ok") t.autoOk++; } } else t.open++; }
   t.klaar = t.totaal - t.open;
   return t;
 }
@@ -4182,6 +4207,7 @@ const svgKruis = (n = 14) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24
 const svgStreep = (n = 14) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 12h10"/></svg>`;
 const svgUitroep = (n = 10) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v8M12 18.5v.01"/></svg>`;
 const svgLet = (n = 14) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>`;
+const svgMail = (n = 16) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>`;
 const svgBestand = (n = 16) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8l4.5 4.6v13a.8.8 0 01-.8.8H6a.8.8 0 01-.8-.8V3.6a.8.8 0 01.8-.8z"/><path d="M13.8 2.8v4.8h4.7"/></svg>`;
 const svgSlot = (n = 16) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/></svg>`;
 const svgKopieer = (n = 16) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 00-1.5-1.5H6A1.5 1.5 0 004.5 6v8A1.5 1.5 0 006 15.5h2.5"/></svg>`;
@@ -4471,12 +4497,12 @@ function stapRegel(s, t) {
   if (s === "dossier") return S.bron ? (S.type === "portefeuille" ? portNaam() || S.bron.naam : S.dossier.dossiernummer || S.bron.naam) : S.keuze ? "kies de map" : "kies het soort";
   if (!t) return "";
   if (s === "controle") {
-    if (UI.scherm === "controle" && stapModus()) { const sid = UI.stapKlaar || PUNTEN[S.huidig]?.sectie; return `stap ${SECTIES.findIndex((x) => x.id === sid) + 1} van ${SECTIES.length}`; }
+    if (UI.scherm === "controle" && stapModus()) { const sid = UI.stapKlaar || PUNTEN[S.huidig]?.sectie, ss = controleSecties(); return `stap ${ss.findIndex((x) => x.id === sid) + 1} van ${ss.length}`; }
     return `${t.klaar} van ${t.totaal} nagelopen`;
   }
   if (s === "overzicht") return t.open ? `${t.open} nog open` : t.mist + t.deels ? `${t.mist + t.deels} ontbreekt` : "alles in orde";
   if (S.terAkkoord) { const a = akkVoorBlad(); const n = a ? AKK_ROLLEN.filter((r) => a[r.pid]?.antwoord?.akkoord).length : 0; return n === 2 ? "akkoord gegeven" : `ter akkoord (${n} van 2)`; }
-  return t.open ? "na de controle" : "klaar om te sturen";
+  return t.open ? "na de controle" : "vraag akkoord";
 }
 function tekenKop() {
   const t = S.bron ? tellingen() : null;
@@ -4625,7 +4651,7 @@ function beginDashboard() {
 function mapKiezen() {
   const port = S.keuze === "portefeuille";
   const naam = port ? "portefeuillemap" : "dossiermap";
-  const lijst = akkKan() && MODUS === "bestand" && AKK.root && AKK.toegang === "granted" && AKK.root.name.toLowerCase() !== ".checklists";
+  const lijst = akkKan() && MODUS === "bestand" && AKK.root && AKK.toegang === "granted";
   return `<section class="paneel mapkaart ${lijst ? "metlijst" : ""}">
     <div class="kicker">${soortNaam(S.keuze)} · <button class="linkje" data-actie="wijzigkeuze">wijzig</button></div>
     <h1>Kies de ${naam}</h1>
@@ -4716,7 +4742,7 @@ function afgeleidPad() {
   const d = S.dossier, b = S.bron;
   if (!b) return "";
   if (b.root) return b.root;
-  if (S.relPad && AKK.root) return ["T:", akkIsJaar() ? "Dossiers" : AKK.root.name, ...S.relPad].join("\\");
+  if (S.relPad && AKK.root) return ["T:", AKK_DOSSIERS, ...S.relPad].join("\\");
   const port = S.type === "portefeuille" && d.subportefeuille && d.projectnaam && d.projectnaam !== b.naam ? `${d.projectnaam}\\` : "";
   return `T:\\Dossiers\\${d.jaar || new Date().getFullYear()}\\${(d.opdrachtgever || "").trim() || "…"}\\${port}${b.naam}`;
 }
@@ -4821,6 +4847,7 @@ function gegevensFormulier() {
 }
 /* ---------------- 2 · CONTROLE ---------------- */
 function tekenControle() {
+  if (!inControle(PUNTEN[S.huidig])) S.huidig = eersteOpen();
   const c = $(".controle");
   c.classList.toggle("stapmodus", stapModus());
   if (!stapModus()) UI.stapKlaar = null;
@@ -4840,7 +4867,7 @@ function sectieStand(sid) {
 function tekenStapBalk() {
   const vak = $("#stapKop");
   if (!vak) return;
-  const nu = UI.stapKlaar || PUNTEN[S.huidig]?.sectie;
+  const nu = UI.stapKlaar || PUNTEN[S.huidig]?.sectie, SECTIES = controleSecties();
   const i = SECTIES.findIndex((s) => s.id === nu), s = SECTIES[i];
   const open = !!$(".stapkiezer.open", vak);
   const pijl = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -4902,15 +4929,18 @@ function toonStapKlaar(sid) {
   $(".sbseg.aan .sblijn")?.classList.add("sbpop");
 }
 function volgendeStap() {
+  const SECTIES = controleSecties();
   const i = SECTIES.findIndex((s) => s.id === UI.stapKlaar);
   const s = SECTIES[i + 1];
   UI.stapKlaar = null;
   if (s) { gaNaarSectie(s.id); return; }
   const t = tellingen();
   if (!t.open) melding(`${svgVink(14)} Alle stappen gedaan`, "goed");
-  toonScherm("overzicht");
+  // alles nagelopen: door naar Vraag akkoord; anders eerst het overzicht met wat nog open staat
+  toonScherm(!t.open && checksViaAkkoord() ? "a4" : "overzicht");
 }
 function tekenStapKlaar() {
+  const SECTIES = controleSecties();
   const sid = UI.stapKlaar, i = SECTIES.findIndex((s) => s.id === sid), s = SECTIES[i], na = SECTIES[i + 1];
   const l = puntenVan(sid), t = sectieStand(sid);
   const tel = { ok: 0, nvt: 0, mist: 0, deels: 0 };
@@ -4924,7 +4954,8 @@ function tekenStapKlaar() {
     return `<li><button class="skrij s-${stand} ${st.auto ? "auto" : ""}" data-punt="${j}"><span class="ri">${statusIkoon(stand, 10)}</span><b>${esc(p.kort || p.titel)}</b>${onder ? `<small>${esc(onder)}</small>` : ""}<span class="st s-${stand}">${st.auto ? "nog bevestigen" : statusTekst(p, st.status)}</span></button></li>`;
   };
   const delen = [tel.ok && `${tel.ok} aanwezig`, tel.nvt && `${tel.nvt} n.v.t.`, tel.deels && `${tel.deels} deels`, tel.mist && `${tel.mist} ontbreekt`].filter(Boolean);
-  const volgendeTekst = na ? `Volgende stap: ${esc(na.titel)}` : "Naar het overzicht";
+  const naarAkk = !na && !rest && checksViaAkkoord();
+  const volgendeTekst = na ? `Volgende stap: ${esc(na.titel)}` : naarAkk ? "Vraag akkoord" : "Naar het overzicht";
   $("#puntKop").innerHTML = `<div class="pkboven"><div class="stapkop" id="stapKop"></div><div class="pknav">${werkwijzeKnop()}</div></div>
   <div class="stapklaar" role="status">
     <div class="skikoon ${open.length ? "open" : ""}">${open.length ? svgLet(26) : svgVink(26, 3)}</div>
@@ -4935,6 +4966,7 @@ function tekenStapKlaar() {
     ${!na && rest ? `<p class="sknoot">In de hele checklist ${rest === 1 ? "staat nog 1 punt" : `staan nog ${rest} punten`} open. Je ziet ze in het overzicht.</p>` : ""}
     <div class="skknoppen">
       <button class="k stil" data-actie="terugstap">${'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'} Terug naar ${esc(s.titel)}</button>
+      ${naarAkk ? `<button class="k stil" data-stap="overzicht">Bekijk het overzicht</button>` : ""}
       <button class="k groen groot" data-actie="volgendestap">${volgendeTekst} ${svgPijl()}<kbd>↵</kbd></button>
     </div>
   </div>`;
@@ -4946,7 +4978,7 @@ function tekenRail() {
   const t = tellingen();
   const pct = Math.round((t.klaar / t.totaal) * 100);
   let h = `<div class="railkop"><div class="vgtekst"><b>${t.klaar}</b> van ${t.totaal} nagelopen</div><div class="vgbalk" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${t.auto ? `<div class="vgauto"><span class="ri auto">${svgVink(9, 3.2)}</span>${t.auto} automatisch · <b>${t.open}</b> nakijken</div>` : ""}</div>`;
-  for (const s of SECTIES) {
+  for (const s of controleSecties()) {
     const punten = PUNTEN.map((p, i) => ({ p, i })).filter((x) => x.p.sectie === s.id);
     const klaar = punten.filter((x) => S.punten[x.p.id].status).length;
     h += `<div class="railsectie"><div class="rslabel"><span>${esc(sectieLabel(s))}</span><span>${klaar}/${punten.length}</span></div>`;
@@ -5012,10 +5044,10 @@ function tekenPunt() {
   const pijl = (r) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${r ? "M9 5l7 7-7 7" : "M15 5l-7 7 7 7"}"/></svg>`;
   $("#puntKop").innerHTML = `
     <div class="pkboven">
-      ${stapModus() ? `<div class="stapkop" id="stapKop"></div>` : `<div class="pkmeta"><span>${esc(sectieLabel(s))}</span><span>Punt ${S.huidig + 1} van ${PUNTEN.length}</span></div>`}
+      ${stapModus() ? `<div class="stapkop" id="stapKop"></div>` : `<div class="pkmeta"><span>${esc(sectieLabel(s))}</span><span>Punt ${S.huidig + 1} van ${PUNTEN.filter(inControle).length}</span></div>`}
       <div class="pknav">${werkwijzeKnop()}
         <button class="ikoonknop" data-actie="vorige" title="Vorige punt (←)" aria-label="Vorige punt" ${S.huidig === 0 ? "disabled" : ""}>${pijl(false)}</button>
-        <button class="ikoonknop" data-actie="volgende" title="Volgende punt (→)" aria-label="Volgende punt" ${S.huidig === PUNTEN.length - 1 && !stapModus() ? "disabled" : ""}>${pijl(true)}</button>
+        <button class="ikoonknop" data-actie="volgende" title="Volgende punt (→)" aria-label="Volgende punt" ${!inControle(PUNTEN[S.huidig + 1]) && !stapModus() ? "disabled" : ""}>${pijl(true)}</button>
       </div>
     </div>
     ${stapModus() ? stapChips(p) : ""}
@@ -5204,7 +5236,7 @@ function tekenBeslis() {
 
 /* ---------------- handelingen in de controle ---------------- */
 function gaNaar(i, { zacht = false } = {}) {
-  if (i < 0 || i >= PUNTEN.length) return;
+  if (i < 0 || i >= PUNTEN.length || !inControle(PUNTEN[i])) return;
   S.huidig = i; S.focus = null; UI.stapKlaar = null;
   tekenControle();
   if (!zacht) { const sc = $("#s-controle"); if (sc) sc.scrollTop = 0; }
@@ -5212,7 +5244,7 @@ function gaNaar(i, { zacht = false } = {}) {
 function volgendeOpen(vanaf) {
   for (let k = 1; k <= PUNTEN.length; k++) {
     const i = (vanaf + k) % PUNTEN.length;
-    if (!S.punten[PUNTEN[i].id].status) return i;
+    if (inControle(PUNTEN[i]) && !S.punten[PUNTEN[i].id].status) return i;
   }
   return -1;
 }
@@ -5434,7 +5466,7 @@ function tekenOverzicht() {
   const aandacht = aandachtspunten();
   const tegel = (l, w, s, hoofd = false) => `<div class="tegel ${hoofd ? "hoofd" : ""}"><div class="tl">${l}</div><div class="tw">${w}</div><div class="ts">${s}</div>${hoofd ? `<span class="tbalk"><i style="width:${Math.round((t.klaar / t.totaal) * 100)}%"></i></span>` : ""}</div>`;
   let lijst = "";
-  for (const s of SECTIES) {
+  for (const s of controleSecties()) {
     const ps = PUNTEN.filter((p) => p.sectie === s.id);
     lijst += `<tr class="gkop"><td colspan="4">${esc(sectieLabel(s))}</td></tr>`;
     for (const p of ps) {
@@ -5449,7 +5481,7 @@ function tekenOverzicht() {
     }
   }
   $("#overzichtInhoud").innerHTML = `
-    <div class="ovkop"><div><div class="kicker">Stap 3 van 4</div><h1>Overzicht</h1><p>${kopContext()}</p></div><div class="rechtsin"><button class="k stil" data-stap="controle">Terug naar de controle</button>${akkKan() ? `<button class="k stil" data-stap="a4">Bekijk het blad</button><button class="k cta" data-actie="stuurakkoord">${S.terAkkoord ? "Opnieuw ter akkoord" : "Stuur ter akkoord"} ${svgPijl()}</button>` : `<button class="k cta" data-stap="a4">Maak PDF ${svgPijl()}</button>`}</div></div>
+    <div class="ovkop"><div><div class="kicker">Stap 3 van 4</div><h1>Overzicht</h1><p>${kopContext()}</p></div><div class="rechtsin"><button class="k stil" data-stap="controle">Terug naar de controle</button>${akkKan() ? `<button class="k cta" data-stap="a4">${S.terAkkoord ? "Naar het akkoord" : "Vraag akkoord"} ${svgPijl()}</button>` : `<button class="k cta" data-stap="a4">Maak PDF ${svgPijl()}</button>`}</div></div>
     ${S.terAkkoord ? `<div class="paneel akkover">${akkStatusTekst()}</div>` : ""}
     <div class="tegels">
       ${tegel("Nagelopen", `${t.klaar}<small>/${t.totaal}</small>`, t.open ? `${t.open} nog open` : `${svgVink(11)} alles nagelopen`, true)}
@@ -5462,6 +5494,87 @@ function tekenOverzicht() {
     <section class="paneel ovtabel"><table class="lijsttab"><thead><tr><th>Punt</th><th>Status</th><th>Bewijs</th><th>Toelichting</th></tr></thead><tbody>${lijst}</tbody></table></section>`;
 }
 
+/* ---------------- 4 · Vraag akkoord (sinds V1.28) ----------------
+   Na de controle: kies wie akkoord geeft, zie de mail die ze krijgen en stuur de checklist ter akkoord.
+   Daarna staat hier de stand, met de mail om (nog eens) te openen. */
+function vraagAkkoordKeuze() {
+  const tax = teamMet("taxateur"), sec = teamMet("secretariaat"), inv = invullers();
+  const k = UI.akkKeuze || {};
+  const of = (lijst, ...w) => { for (const x of w) { const p = lijst.find((y) => zelfde(y.ini, x)); if (p) return p.ini; } return lijst[0]?.ini || ""; };
+  return {
+    tax: of(tax, k.tax, S.dossier.taxateurs?.[0]), sec: of(sec, k.sec), door: of(inv, k.door, S.dossier.ingevuldDoor, AKK.ik),
+    lijsten: { tax, sec, door: inv },
+  };
+}
+/* Wat de mail zou zijn, al voor het sturen (zelfde opbouw als na het sturen). */
+function vraagAkkoordData(k) {
+  const id = akkId(), bestaand = AKK.lijst.find((x) => x.data.id === id && !x.afgerond);
+  return { id, titel: akkTitel(), ronde: bestaand ? (bestaand.data.ronde || 1) + 1 : 1, telling: tellingen(true), door: k.door,
+    vraag: [{ pid: "check1", rol: "1e taxateur", ini: k.tax }, { pid: "factuur", rol: "secretariaat", ini: k.sec }] };
+}
+function mailVoorbeeldHtml(m) {
+  return `<div class="mailvb" id="akkMailVb"><div class="mvrij"><span>Aan</span><b>${esc(m.aan || "—")}</b></div><div class="mvrij"><span>Onderwerp</span><b>${esc(m.onderwerp)}</b></div><pre class="mvtekst">${esc(m.tekst)}</pre></div>`;
+}
+function vraagAkkoordHtml(t) {
+  const opnieuw = !S.terAkkoord || UI.akkOpnieuw;
+  if (!opnieuw) {
+    const item = AKK.lijst.find((x) => x.data.id === S.terAkkoord.id && x.data.ronde === S.terAkkoord.ronde);
+    const data = item?.data || { ...S.terAkkoord, titel: akkTitel(), telling: tellingen(true), door: S.dossier.ingevuldDoor || AKK.ik };
+    const stand = item ? akkStand(item) : null;
+    return `<div class="stkop"><div class="kicker">Stap 4 van 4</div><h2>${{ klaar: "Alle akkoorden binnen", nee: "Niet akkoord", afgerond: "Afgerond" }[stand?.fase] || "Staat ter akkoord"}</h2><p>De 1e taxateur en het secretariaat geven akkoord in hun dashboard. Zijn ze allebei akkoord, dan maakt de tool de pdf zelf en zet hem in 06. Checklist van het dossier.</p></div>
+    <div class="stgroep"><div class="stlabel">Stand</div>${akkStatusTekst()}
+      <button class="k cta breed" data-actie="akkmail">${svgMail(15)} Open de mail</button>
+      <p class="sttekst">Nog niet gemaild? De mail staat klaar; versturen doe je zelf in Outlook.</p>
+      <button class="k stil breed" data-actie="pdfvoorbeeld">${svgBestand(14)} Bekijk de pdf zoals hij wordt</button>
+      <button class="k spook breed" data-actie="akkopnieuw">Iets veranderd? Opnieuw ter akkoord</button></div>`;
+  }
+  const k = vraagAkkoordKeuze(), data = vraagAkkoordData(k);
+  const kies = (veld, lijst, w) => `<select class="invoer" id="${veld}" data-akkkeuze>${lijst.map((p) => `<option value="${esc(p.ini)}" ${zelfde(p.ini, w) ? "selected" : ""}>${esc(p.ini)}${p.naam ? " · " + esc(p.naam) : ""}</option>`).join("")}</select>`;
+  const bestaand = AKK.lijst.find((x) => x.data.id === data.id && !x.afgerond);
+  return `<div class="stkop"><div class="kicker">Stap 4 van 4</div><h2>Vraag akkoord</h2><p>${t.open ? "Nog niet alles is nagelopen." : "Alles is nagelopen."} Kies wie akkoord geeft. De checklist gaat naar ${esc(akkPadTekst())}; de 1e taxateur en het secretariaat geven akkoord in hun dashboard.</p></div>
+    ${t.open ? `<div class="cpunt let"><span class="dci">${svgUitroep(10)}</span><span>${meervoud(t.open, "punt staat", "punten staan")} nog open. Die komen leeg op het blad. <button class="mini" data-stap="controle">Naar de controle</button></span></div>` : ""}
+    ${bestaand ? `<div class="cpunt let"><span class="dci">${svgUitroep(10)}</span><span>Staat al ter akkoord (ronde ${bestaand.data.ronde}: ${esc(akkStand(bestaand).tekst)}). Opnieuw sturen begint ronde ${bestaand.data.ronde + 1}; de akkoorden van nu tellen dan niet meer.</span></div>` : ""}
+    <div class="stgroep"><div class="stlabel">Wie geeft akkoord</div>
+      <div class="vakkvelden">
+        <div class="vld"><label for="akkTax">1e taxateur · rapport, berekening en dossier</label>${kies("akkTax", k.lijsten.tax, k.tax)}</div>
+        <div class="vld"><label for="akkSec">Secretariaat · factuur</label>${kies("akkSec", k.lijsten.sec, k.sec)}</div>
+        <div class="vld"><label for="akkDoor">Ingevuld door</label>${kies("akkDoor", k.lijsten.door, k.door)}</div>
+      </div></div>
+    <div class="stgroep"><div class="stlabel">De mail</div>${mailVoorbeeldHtml(akkMail(data))}</div>
+    <div class="stgroep stactie">
+      <button class="k cta groot breed" data-actie="akkstuur">${svgMail(16)} Stuur ter akkoord en mail</button>
+      <p class="sttekst">De tool zet de checklist in de gedeelde map en opent de mail in Outlook. Versturen doe je zelf.</p>
+      ${UI.akkOpnieuw ? `<button class="k spook breed" data-actie="akkterug">Toch niet opnieuw</button>` : ""}
+      <button class="k stil breed" data-actie="pdfvoorbeeld">${svgBestand(14)} Bekijk de pdf zoals hij wordt</button></div>`;
+}
+/* Een andere persoon gekozen: alleen de mail bijwerken, niet het hele paneel. */
+function verversMailVoorbeeld() {
+  UI.akkKeuze = { tax: $("#akkTax")?.value, sec: $("#akkSec")?.value, door: $("#akkDoor")?.value };
+  const vak = $("#akkMailVb");
+  if (vak) vak.outerHTML = mailVoorbeeldHtml(akkMail(vraagAkkoordData(vraagAkkoordKeuze())));
+}
+async function vraagAkkoordStuur() {
+  if (!akkKan()) { melding("Ter akkoord sturen kan alleen in Edge of Chrome.", "mis"); return; }
+  const k = vraagAkkoordKeuze();
+  if (!k.tax || !k.sec) { melding("Kies een 1e taxateur en iemand van het secretariaat.", "mis"); return; }
+  if (!(await akkKlaar())) return;
+  try {
+    const data = await akkStuur(k.tax, k.sec, k.door);
+    if (!data) return;
+    UI.akkOpnieuw = false;
+    if (UI.scherm === "a4") tekenA4();
+    melding(`${svgVink(14)} Staat ter akkoord in ${esc(akkPadTekst())}`, "goed");
+    openMail(akkMail(data).mailto);
+  } catch (e) { melding(`Opslaan lukte niet: ${esc(e?.message || e)}`, "mis"); }
+}
+/* Outlook openen met de mail (een aparte functie, zodat een test hem kan opvangen). */
+function openMail(url) { location.href = url; }
+function vraagAkkoordMail() {
+  const t = S.terAkkoord; if (!t) return;
+  const item = AKK.lijst.find((x) => x.data.id === t.id && x.data.ronde === t.ronde);
+  openMail(akkMail(item?.data || { ...t, titel: akkTitel(), telling: tellingen(true), door: S.dossier.ingevuldDoor || AKK.ik }).mailto);
+}
+
 /* ---------------- 4 · A4 ---------------- */
 const sjKaart = (sj, breed = false) => `<button class="sjkaart ${breed ? "breed" : ""} ${A4.sjabloon === sj.id ? "aan" : ""}" data-sjabloon="${sj.id}" aria-pressed="${A4.sjabloon === sj.id}"><span class="sjbeeld">${sjabloonPlaatje(sj.id)}</span><span class="sjtekst"><b>${esc(sj.naam)}${breed ? ' <span class="st klaar">standaard</span>' : ""}</b><span>${esc(sj.uitleg)}</span></span></button>`;
 /* Standaard het ontwerp Formulier (zoals de Excel-checklist); de rest staat onder Geavanceerd.
@@ -5472,11 +5585,7 @@ function tekenA4() {
   // met de gedeelde map maakt de tool de pdf na het akkoord zelf; zelf afdrukken staat dan onder Geavanceerd
   $("#knopPrint").classList.toggle("verborgen", auto);
   $("#a4Keuzes").innerHTML = `
-    <div class="stkop"><h2>${auto ? "Akkoord en pdf" : "PDF maken"}</h2><p>${auto ? "Stuur de checklist ter akkoord. Zijn de 1e taxateur en het secretariaat akkoord, dan maakt de tool de pdf zelf en zet hem in 06. Checklist van het dossier." : "Kies een ontwerp. Het voorbeeld past zich meteen aan."}</p></div>
-    ${auto ? `<div class="stgroep"><div class="stlabel">Akkoord</div>${akkStatusTekst()}
-      ${(() => { const viaAkk = AKK_ROLLEN.filter((r) => !S.punten[r.pid].status).length, rest = t.open - viaAkk; return rest > 0 ? `<div class="cpunt let"><span class="dci">${svgUitroep(10)}</span><span>${meervoud(rest, "punt staat", "punten staan")} nog open. Die komen leeg op het blad.${viaAkk ? ` De ${viaAkk === 1 ? "check komt" : `${viaAkk} checks komen`} er met het akkoord op.` : ""}</span></div>` : ""; })()}
-      <button class="k cta breed" data-actie="stuurakkoord">${S.terAkkoord ? "Opnieuw ter akkoord sturen" : "Stuur ter akkoord"} ${svgPijl()}</button>
-      <button class="k stil breed" data-actie="pdfvoorbeeld">${svgBestand(14)} Bekijk de pdf zoals hij wordt</button></div>` : ""}
+    ${auto ? vraagAkkoordHtml(t) : `<div class="stkop"><h2>PDF maken</h2><p>Kies een ontwerp. Het voorbeeld past zich meteen aan.</p></div>`}
     <div class="stgroep"><div class="stlabel">Ontwerp</div>
       ${sjKaart(SJABLONEN[0], true)}
       <details class="geavanceerd" ${A4.sjabloon !== "formulier" ? "open" : ""}>
@@ -5535,10 +5644,10 @@ function laadDossier(bron, lijst, extra = {}) {
   if (S.type === "portefeuille") setTimeout(() => controleerEenLijst().catch(() => {}), 60); // de huurlijst lezen: staan de adressen erin?
   const oud = laadBewaard();
   if (oud && oud.punten) {
-    const n = Object.values(oud.punten).filter((x) => x.status).length;
+    const mee = PUNTEN.filter(inControle), n = mee.filter((p) => oud.punten[p.id]?.status).length;
     if (n) openVenster({
       titel: "Verder waar je was?",
-      tekst: `Op deze pc is dit dossier al eens nagelopen: ${n} van ${PUNTEN.length} punten, ${datumKort(new Date(oud.tijd))} om ${tijdNL(new Date(oud.tijd))}.`,
+      tekst: `Op deze pc is dit dossier al eens nagelopen: ${n} van ${mee.length} punten, ${datumKort(new Date(oud.tijd))} om ${tijdNL(new Date(oud.tijd))}.`,
       knoppen: [
         { tekst: "Opnieuw beginnen", actie: () => { try { localStorage.removeItem(sleutel()); } catch {} } },
         { tekst: "Verder gaan", klasse: "cta", actie: () => { S.dossier = { ...S.dossier, ...oud.dossier }; S.keuze = oud.keuze || oud.type || S.keuze; S.typeGenegeerd = true; S.objectenAlle.forEach((o) => (o.mee = !(oud.uit || []).includes(o.nr))); S.punten = oud.punten; S.terAkkoord = oud.terAkkoord || null; analyseer({ behoud: true }); autoAfvinken(); S.huidig = eersteOpen(); UI.stapKlaar = null; toonScherm(UI.scherm); } },
@@ -5669,9 +5778,9 @@ async function openPad(tekst) {
   if (h) return S.keuze === "portefeuille" ? leesViaPowerShell(h, h.name, pad) : leesEnLaad(h, h.name);
   toonPsLijst(pad);
 }
-/* De map via de gekoppelde jaarmap, zonder Verkenner. Lukt dat niet: null. */
+/* De map via de gekoppelde schijf T:\, zonder Verkenner. Lukt dat niet: null. */
 async function handleUitPad(pad) {
-  if (!akkKan() || !AKK.root || akkIsChecklists()) return null;
+  if (!akkKan() || !AKK.root) return null;
   const delen = relPadUitPad(pad);
   if (!delen || delen.length < 2) return null;
   if (AKK.toegang !== "granted" && !(await akkToegang())) return null;
@@ -5736,7 +5845,7 @@ function toonPsLijst(pad, handle = null, naam = "") {
    Een portefeuille heeft duizenden bestanden; de browser leest ze één voor één en dat duurt op T: lang. PowerShell
    haalt in één keer alle namen op, met alleen-lezen, datum en grootte. De map zelf (handle) onthoudt de tool wel:
    een bestand opent hij pas bij het voorbeeld. */
-const dossiersRootTekst = () => akkPadTekst().replace(/\\[^\\]+\\\.checklists$/i, "");
+const dossiersRootTekst = () => akkJaarTekst();
 function leesViaPowerShell(handle, naam, pad) { toonPsLijst(pad, handle, naam); }
 /* Geeft altijd false terug: het venster sluit hij zelf (kiezen uit een opdrachtgever opent een nieuw venster). */
 function laadPsTekst(tekst) {
@@ -5868,7 +5977,11 @@ function koppel() {
     if (actie === "dbnieuw") { if (!S.bron) S.keuze = null; toonScherm("dossier"); $("#beginZelf")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (actie === "dosopnieuw") { vulDossierLijst(true); return; }
     if (actie === "akktoegang") { akkToegang(); return; }
-    if (actie === "stuurakkoord") { toonTerAkkoord(); return; }
+    if (actie === "stuurakkoord") { UI.akkOpnieuw = !!S.terAkkoord; toonScherm("a4"); return; }
+    if (actie === "akkstuur") { vraagAkkoordStuur(); return; }
+    if (actie === "akkmail") { vraagAkkoordMail(); return; }
+    if (actie === "akkopnieuw") { UI.akkOpnieuw = true; tekenA4(); return; }
+    if (actie === "akkterug") { UI.akkOpnieuw = false; tekenA4(); return; }
     if (actie === "pdfvoorbeeld") { akkPdfVoorbeeld(); return; }
     if (actie === "zelfafdrukken") { afdrukken(); return; }
     if (actie === "padwijzig") { const rij = $("#padRij"); if (rij) { rij.innerHTML = padRij(true); const v = $("#v-pad"); v.focus(); v.select(); } return; }
@@ -5941,6 +6054,7 @@ function koppel() {
     }
   }, true);
   document.addEventListener("change", (e) => {
+    if (e.target.matches("[data-akkkeuze]")) { verversMailVoorbeeld(); return; }
     if (e.target.id === "v-pad") {
       // klaar met het pad: leeg = weer automatisch
       if (!e.target.value.trim()) S.dossier.padHand = false;
@@ -6337,18 +6451,17 @@ function maakChecklistPdf(data, stand) {
     y += 21;
     // stand
     pen.rect(L, y, W, 6.4, { lijn: NAVY, dikte: 0.3 });
-    const terAkk = (stand?.per || []).filter((p) => !(data.punten || []).find((x) => x.id === p.pid)?.status).length;
+    const { gegeven, terAkk, open } = telMetAkkoord(t, stand?.per, data.punten);
     let x = L + 4;
     const item = (tekst, kleur) => {
       if (kleur) { pen.cirkel(x + 0.9, y + 3.3, 0.9, { vul: kleur }); x += 2.6; }
       pen.tekst(x, y + 4.3, tekst, { pt: 7, font: "F1" });
       x += pdfBreedte(tekst, "F1", 7) + 5;
     };
-    item(`${t.klaar ?? 0}/${t.totaal ?? 0} nagelopen`);
+    item(`${(t.klaar ?? 0) + gegeven}/${t.totaal ?? 0} nagelopen`);
     item(`${t.ok ?? 0} aanwezig`, NAVY);
     item(`${t.nvt ?? 0} n.v.t.`, LICHT);
     item(`${(t.mist ?? 0) + (t.deels ?? 0)} ontbreekt`, "#CE181E");
-    const open = (t.open ?? 0) - terAkk;
     if (open > 0) item(`${open} open`);
     if (stand?.fase === "klaar" || stand?.fase === "afgerond") item("akkoord gegeven");
     else if (terAkk) item(`${terAkk} ter akkoord`);
@@ -6497,7 +6610,7 @@ function maakChecklistPdf(data, stand) {
         kop: `${a.akkoord ? "Akkoord" : "Niet akkoord"} · ${persoonTekst(a.ini || per.ini)}`,
         regel: `in de Checklist Tool · ${datumNL(tijd)} ${tijdNL(tijd)}`,
         opmerking: a.opmerking || "",
-        voet: a.bestand ? `Vastgelegd: .checklists\\akkoord\\${a.bestand}` : "",
+        voet: a.bestand ? `Vastgelegd: Checklists\\akkoord\\${a.bestand}` : "",
         hand: a.akkoord ? a.ini || per.ini : "",
       }, vakW);
     }
@@ -6554,7 +6667,7 @@ function maakChecklistPdf(data, stand) {
 
 /* =====================================================================
    Akkoorden: de checklist ter akkoord in een gedeelde map, en akkoord
-   geven in de tool. De map is T:\Dossiers\<jaar>\.checklists met
+   geven in de tool. Je koppelt de schijf T:\ (sinds V1.27); de map is T:\Checklists, voor alle jaren, met
      data\      één JSON per lopende checklist (met het blad zoals het
                 ter akkoord ging)
      akkoord\   één klein JSON-bestand per akkoord: wie, wanneer, welke
@@ -6566,7 +6679,9 @@ function maakChecklistPdf(data, stand) {
    akkoord geven elkaar nooit overschrijven. De browser (Edge, Chrome)
    mag in de map schrijven nadat je hem één keer hebt gekozen.
    ===================================================================== */
-const AKK_JAAR = "2026"; // voorlopig vast; later het jaar van de taxatie
+const AKK_MAP = "Checklists"; // T:\Checklists: checklists, akkoorden, team en handtekeningen van alle jaren
+const AKK_DOSSIERS = "Dossiers"; // T:\Dossiers\<jaar>\<opdrachtgever>\<dossier>
+const AKK_SCHIJF = "T:\\";
 const AKK_ROLLEN = [
   { pid: "check1", rol: "1e taxateur", team: "taxateur" },
   { pid: "factuur", rol: "secretariaat", team: "secretariaat" },
@@ -6601,11 +6716,12 @@ function akkGeheugen(actie, waarde, sleutel = "dossiers") {
 }
 async function akkHerstel() {
   if (!akkKan()) return;
-  const h = await akkGeheugen("haal");
+  let h = await akkGeheugen("haal");
+  if (akkOudeMap(h)) { h = null; AKK.oudeKoppeling = true; } // eerder T:\Dossiers\2026 gekoppeld: opnieuw, nu T:\
   if (h) {
     AKK.root = h;
     try { AKK.toegang = await h.queryPermission({ mode: "readwrite" }); } catch { AKK.toegang = "prompt"; }
-    if (AKK.toegang === "granted") { await akkRootNaarJaar(); await akkLaad(); }
+    if (AKK.toegang === "granted") await akkLaad();
     else akkVraagBijKlik();
   }
   akkTekenPaneel();
@@ -6613,20 +6729,13 @@ async function akkHerstel() {
   // team uit de gedeelde map: knoppen bij Dossier en de parafen bijwerken
   if (TEAM_BRON.soort === "map" && S.bron) toonScherm(UI.scherm);
 }
-/* Koos je de schijf T:\ of T:\Dossiers, dan gaat de tool zelf door naar Dossiers\2026.
-   (De schijf zelf heet in de browser "\", vandaar eerder "T:\\\2026".) */
+/* Sinds V1.27 koppel je de schijf T:\ zelf: daarin staan Checklists en Dossiers. Een map daaronder (zoals
+   T:\Dossiers\2026 van vroeger) werkt niet meer: de browser kan niet hoger kijken dan de gekozen map. */
+const akkOudeMap = (h) => !!h && (/^\d{4}$/.test(h.name) || /^(dossiers|checklists|\.checklists)$/i.test(h.name));
 async function akkNormaliseer(h) {
-  if (!h || /^\d{4}$/.test(h.name) || h.name.toLowerCase() === ".checklists") return h;
-  const kind = async (d, n) => { try { return await d.getDirectoryHandle(n); } catch { return null; } };
-  const jaar = await kind(h, AKK_JAAR);
-  if (jaar) return jaar;
-  const dos = await kind(h, "Dossiers");
-  return (dos && (await kind(dos, AKK_JAAR))) || null;
-}
-/* Een eerder onthouden map (bijvoorbeeld de schijf T:\) alsnog omzetten naar de jaarmap. */
-async function akkRootNaarJaar() {
-  const n = await akkNormaliseer(AKK.root);
-  if (n && n !== AKK.root) { AKK.root = n; UI.dosIndex = null; UI.dosVooraf = false; await akkGeheugen("zet", n); }
+  if (!h || akkOudeMap(h)) return null;
+  const kind = async (n) => { try { return await h.getDirectoryHandle(n); } catch { return null; } };
+  return (await kind(AKK_DOSSIERS)) || (await kind(AKK_MAP)) ? h : null;
 }
 async function akkKoppel() {
   try {
@@ -6634,7 +6743,9 @@ async function akkKoppel() {
     const h = await akkNormaliseer(gekozen);
     if (!h) {
       const naam = /^\\$|^[a-z]:\\?$/i.test(gekozen.name) ? "deze schijf" : gekozen.name;
-      melding(`In ${esc(naam)} staat geen map ${AKK_JAAR} of Dossiers\\${AKK_JAAR}. Kies T:\\Dossiers\\${AKK_JAAR}.`, "mis");
+      melding(akkOudeMap(gekozen)
+        ? `Je koos ${esc(naam)}. Kies de schijf ${AKK_SCHIJF} zelf (bovenaan in Verkenner): daarin staan Checklists en Dossiers.`
+        : `In ${esc(naam)} staan geen mappen Checklists of Dossiers. Kies de schijf ${AKK_SCHIJF}.`, "mis");
       return false;
     }
     AKK.root = h; AKK.toegang = "granted";
@@ -6655,7 +6766,6 @@ async function akkToegang() {
   AKK.vraagt = (async () => {
     try { AKK.toegang = await AKK.root.requestPermission({ mode: "readwrite" }); } catch { AKK.toegang = "prompt"; }
     if (AKK.toegang !== "granted") return false;
-    await akkRootNaarJaar();
     await akkLaad(); akkTekenPaneel();
     if (!S.bron && UI.scherm === "dossier" && S.keuze) tekenDossier();
     return true;
@@ -6667,25 +6777,21 @@ async function akkKlaar() {
   if (AKK.root && AKK.toegang === "granted") return true;
   return AKK.root ? akkToegang() : akkKoppel();
 }
-/* Standaard koppel je de jaarmap T:\Dossiers\2026: daarin staat .checklists en daarin zoekt de tool de dossiers. */
-const akkIsJaar = () => !!AKK.root && /^\d{4}$/.test(AKK.root.name);
-const akkIsChecklists = () => !!AKK.root && AKK.root.name.toLowerCase() === ".checklists";
-/* De map .checklists, of je nu de jaarmap, T:\Dossiers of .checklists zelf kiest. */
+/* T:\Checklists. Aanmaken alleen naast Dossiers, dus nooit op een verkeerde schijf. */
 async function akkMap(maak = false) {
   const r = AKK.root;
-  if (r.name.toLowerCase() === ".checklists") return r;
-  // nooit .checklists aanmaken op een verkeerde plek (zoals T:\2026)
-  if (maak && !akkIsJaar() && !/^dossiers$/i.test(r.name)) throw new Error(`koppel T:\\Dossiers\\${AKK_JAAR}`);
-  const jaar = /^\d{4}$/.test(r.name) ? r : await r.getDirectoryHandle(AKK_JAAR, { create: maak });
-  return jaar.getDirectoryHandle(".checklists", { create: maak });
+  if (maak) {
+    try { return await r.getDirectoryHandle(AKK_MAP); } catch {}
+    try { await r.getDirectoryHandle(AKK_DOSSIERS); } catch { throw new Error(`koppel de schijf ${AKK_SCHIJF}`); }
+  }
+  return r.getDirectoryHandle(AKK_MAP, { create: maak });
+}
+/* T:\Dossiers: daarin de jaren, de opdrachtgevers en de dossiers. */
+async function akkDossiersMap() {
+  try { return await AKK.root.getDirectoryHandle(AKK_DOSSIERS); } catch { return null; }
 }
 async function akkSub(naam, maak = false) { return (await akkMap(maak)).getDirectoryHandle(naam, { create: maak }); }
-function akkPadTekst() {
-  const r = AKK.root;
-  if (!r || akkIsChecklists()) return `T:\\Dossiers\\${AKK_JAAR}\\.checklists`;
-  if (akkIsJaar()) return `T:\\Dossiers\\${r.name}\\.checklists`;
-  return `T:\\${r.name}\\${AKK_JAAR}\\.checklists`;
-}
+const akkPadTekst = () => `${AKK_SCHIJF}${AKK_MAP}`;
 async function leesJsons(dir) {
   const uit = [];
   for await (const [naam, h] of dir.entries()) {
@@ -6730,6 +6836,13 @@ function akkStand(item) {
   const tekst = { afgerond: "Afgerond", nee: `Niet akkoord · ${nee?.antwoord.ini || ""}`, wacht: `Wacht op ${open.map((p) => p.rol).join(" en ")}`, klaar: "Alle akkoorden binnen" }[fase];
   return { per, fase, tekst };
 }
+/* Checks die met een akkoord gaan: is het akkoord binnen, dan telt de check als nagelopen (pdf sinds V1.30, blad sinds V1.31).
+   per = de gevraagde akkoorden, punten = [{ id, status }]; een check die al is ingevuld telt niet dubbel. */
+function telMetAkkoord(t, per, punten) {
+  const viaAkk = (per || []).filter((p) => !(punten || []).find((x) => x.id === p.pid)?.status);
+  const gegeven = viaAkk.filter((p) => p.antwoord?.akkoord).length;
+  return { gegeven, terAkk: viaAkk.length - gegeven, open: (t.open ?? 0) - viaAkk.length };
+}
 const akkIk = (ini) => !!AKK.ik && zelfde(AKK.ik, ini);
 const akkVoorMij = (item) => { const s = akkStand(item); return s.fase === "wacht" && s.per.some((p) => !p.antwoord && akkIk(p.ini)); };
 
@@ -6762,6 +6875,8 @@ function akkVulBlad(item) {
     const p = s.per.find((x) => x.pid === vak.dataset.pid);
     if (p) vak.innerHTML = akkBlokHtml(p, item.data.terAkkoord);
   });
+  // de telling bovenaan gaat mee met de akkoorden (V1.31)
+  if (item.data.telling) sjabloon.content.querySelectorAll(".rstand").forEach((x) => (x.innerHTML = rStandHtml(item.data.telling, s.per, item.data.punten)));
   const div = document.createElement("div");
   div.appendChild(sjabloon.content);
   return div.innerHTML;
@@ -6798,7 +6913,7 @@ function akkTekenPaneel(vanBegin = false) {
 function akkStartRegel() {
   if (!akkKan() || MODUS !== "bestand") return "";
   const regel = (tekst, actie, knop, soort = "") => `<button type="button" class="startregel ${soort}" data-actie="${actie}"><span>${tekst}</span><b>${knop} ${svgPijl(14)}</b></button>`;
-  if (!AKK.root) return regel(`Koppel één keer <b>T:\\Dossiers\\${AKK_JAAR}</b> voor de akkoorden en de dossierlijst.`, "akkkoppel", "Koppel");
+  if (!AKK.root) return regel(AKK.oudeKoppeling ? `De checklists staan nu in <b>T:\\Checklists</b>. Koppel één keer de schijf <b>T:\\</b>.` : `Koppel één keer de schijf <b>T:\\</b> voor de akkoorden en de dossierlijst.`, "akkkoppel", "Koppel");
   if (AKK.toegang !== "granted") return regel(`De tool heeft nog geen toegang tot <b>${esc(akkJaarTekst())}</b>.`, "akktoegang", "Geef toegang");
   if (!AKK.ik) return "";
   const mij = AKK.lijst.filter(akkVoorMij).length, terug = AKK.lijst.filter(terugNaarMij).length;
@@ -6852,7 +6967,7 @@ function akkPaneel(inVenster = false) {
   if (!akkKan()) return "";
   const rol = ikRol();
   const kop = (tekst) => `<div class="akkkop"><div><div class="kicker">${rol === "beheerder" ? "Overzicht · beheerder" : "Akkoorden"}</div><b>${tekst}</b></div></div>`;
-  if (!AKK.root) return `<section class="paneel akkpaneel">${kop("Checklists ter akkoord")}<p class="akkuitleg">Koppel één keer de map <b>T:\\Dossiers\\${AKK_JAAR}</b>. De checklists staan dan in <b>.checklists</b> daarin, en de dossiers zoek je in dezelfde map. Daarna zie je hier wat voor jou is.</p><button class="k vol" data-actie="akkkoppel">${svgMap(15)} Kies T:\\Dossiers\\${AKK_JAAR}</button></section>`;
+  if (!AKK.root) return `<section class="paneel akkpaneel">${kop("Checklists ter akkoord")}<p class="akkuitleg">Koppel één keer de schijf <b>T:\\</b>. De checklists staan dan in <b>T:\\Checklists</b>, en de dossiers zoek je in dezelfde map. Daarna zie je hier wat voor jou is.</p><button class="k vol" data-actie="akkkoppel">${svgMap(15)} Kies T:\\</button></section>`;
   if (AKK.toegang !== "granted") return `<section class="paneel akkpaneel">${kop("Checklists ter akkoord")}<p class="akkuitleg">De browser vraagt opnieuw of de tool in <b>${esc(akkPadTekst())}</b> mag lezen en schrijven.</p><button class="k vol" data-actie="akktoegang">Geef toegang</button></section>`;
   if (!AKK.ik) return `<section class="paneel akkpaneel mij">${kop("Wie ben je?")}<p class="akkuitleg">Kies hierboven je naam. Dan laat de tool zien wat voor jou is, en vult hij ‘Checklist ingevuld door’ voortaan zelf in.</p></section>`;
   const mij = AKK.lijst.filter(akkVoorMij);
@@ -6880,7 +6995,7 @@ function akkPaneel(inVenster = false) {
 }
 /* Het overzicht is sinds V1.16 een eigen scherm (dashboard). */
 function akkLijstVenster() { sluitVenster(); naarDashboard(); }
-/* Beheerder: een checklist weghalen (gaat naar .checklists\verwijderd, er gaat niets echt weg). */
+/* Beheerder: een checklist weghalen (gaat naar Checklists\verwijderd, er gaat niets echt weg). */
 async function akkVerwijder(item) {
   openVenster({
     titel: "Checklist weghalen?",
@@ -6955,7 +7070,7 @@ function dashboardHtml() {
   const rol = ikRol(), naam = ikNaam();
   const kop = (sub) => `<div class="ovkop dbkop"><div><div class="kicker">${esc({ beheerder: "Dashboard · beheerder", taxateur: "Dashboard · taxateur", secretariaat: "Dashboard · secretariaat", uitvoerend: "Mijn checklists" }[rol] || "Dashboard")}</div><h1>${naam ? `${esc(groet())}, ${esc(naam)}` : "Dashboard"}</h1><p>${sub}</p></div><div class="rechtsin"><button class="k stil" data-actie="dbvernieuw">Vernieuw</button>${S.bron ? `<button class="k stil" data-stap="controle">Terug naar je checklist</button>` : `<button class="k ${rol === "uitvoerend" || rol === "beheerder" ? "cta" : "stil"}" data-actie="dbnieuw">Nieuwe checklist ${svgPijl()}</button>`}</div></div>`;
   if (!akkKan()) return kop("Het dashboard werkt in Microsoft Edge, met de map op de netwerkschijf.");
-  if (!AKK.root) { return kop(`Koppel één keer <b>T:\\Dossiers\\${AKK_JAAR}</b>: daarin staan de checklists ter akkoord.`) + `<section class="paneel dbgroep"><button class="k vol" data-actie="akkkoppel">${svgMap(15)} Kies T:\\Dossiers\\${AKK_JAAR}</button></section>`; }
+  if (!AKK.root) { return kop(`Koppel één keer de schijf <b>T:\\</b>: in T:\\Checklists staan de checklists ter akkoord.`) + `<section class="paneel dbgroep"><button class="k vol" data-actie="akkkoppel">${svgMap(15)} Kies T:\\</button></section>`; }
   if (AKK.toegang !== "granted") { return kop(`De browser vraagt opnieuw of de tool in <b>${esc(akkPadTekst())}</b> mag kijken.`) + `<section class="paneel dbgroep"><button class="k vol" data-actie="akktoegang">Geef toegang</button></section>`; }
   if (!AKK.ik) return kop("Kies in Instellingen (het tandwiel rechtsboven) wie je bent. Dan zie je hier wat voor jou is.");
   const L = AKK.lijst, lopend = L.filter((x) => !x.afgerond), st = (x) => akkStand(x);
@@ -7017,7 +7132,7 @@ function dashboardHtml() {
   }
   return `${kop(sub)}${AKK.fout ? `<div class="cpunt mis"><span class="dci">${svgUitroep(10)}</span><span>Lezen lukte niet: ${esc(AKK.fout)}</span></div>` : ""}${tegels ? `<div class="dbtegels groot">${tegels}</div>` : ""}<div class="dbgroepen">${delen.join("")}</div>`;
 }
-/* Naar het dashboard: eerst verse gegevens uit .checklists (als de tool erbij mag). */
+/* Naar het dashboard: eerst verse gegevens uit T:\Checklists (als de tool erbij mag). */
 async function naarDashboard() {
   // taxateur zonder open dossier: zijn dashboard is het beginscherm
   if (!S.bron && beginIsDashboard()) { S.keuze = null; toonScherm("dossier"); }
@@ -7127,7 +7242,7 @@ function akkData(tax, sec, door, { ronde = 1, nu = new Date().toISOString(), bla
     soort: "checklisttool", tool: VERSIE, id: akkId(), ronde, terAkkoord: nu, door: door || d.ingevuldDoor || AKK.ik, titel: akkTitel(), type: S.type, ontwerp: A4.sjabloon,
     relPad: S.relPad || relPadUitPad(d.pad),
     dossier: { jaar: d.jaar, opdrachtgever: d.opdrachtgever, projectnaam: d.projectnaam, subportefeuille: d.subportefeuille || "", dossiernummer: d.dossiernummer, versie: d.versie, flowId: d.flowId, typeTaxatie: d.typeTaxatie, highRisk: d.highRisk, terugkerend: d.terugkerend, taxateurs: d.taxateurs, ingevuldDoor: d.ingevuldDoor || door, pad: d.pad, opmerking: (d.opmerking || "").trim() },
-    telling: tellingen(),
+    telling: tellingen(true),
     objecten: S.type === "portefeuille" ? S.objecten.map((o) => ({ nr: o.nr, versie: o.versie, adres: o.adres, plaats: o.plaats })) : [],
     punten: PUNTEN.map((p) => {
       const st = S.punten[p.id];
@@ -7140,8 +7255,7 @@ function akkData(tax, sec, door, { ronde = 1, nu = new Date().toISOString(), bla
 /* Het pad van de dossiermap binnen T:\Dossiers, als lijst mappen: ["2026", "Voorbeeldbank N.V", "10482"]. */
 function relPadUitPad(pad) {
   const delen = String(pad || "").split(/[\\/]+/).filter(Boolean);
-  const naam = (AKK.root && !akkIsJaar() && !akkIsChecklists() ? AKK.root.name : "Dossiers").toLowerCase();
-  const i = delen.findIndex((x) => x.toLowerCase() === naam);
+  const i = delen.findIndex((x) => x.toLowerCase() === AKK_DOSSIERS.toLowerCase());
   return i >= 0 && i < delen.length - 1 ? delen.slice(i + 1) : null;
 }
 /* Kies je de dossiermap binnen de gekoppelde map, dan weet de browser precies waar hij staat. */
@@ -7155,13 +7269,7 @@ function recentBewaar(relPad) {
   const sleutel = relPad.join("\\");
   try { localStorage.setItem(RECENT_SLEUTEL, JSON.stringify([sleutel, ...recentLees().filter((x) => x !== sleutel)].slice(0, 8))); } catch {}
 }
-async function akkJaarMap() {
-  const r = AKK.root;
-  if (!r || r.name.toLowerCase() === ".checklists") return null;
-  if (/^\d{4}$/.test(r.name)) return r;
-  try { return await r.getDirectoryHandle(AKK_JAAR); } catch { return null; }
-}
-const akkJaarTekst = () => (akkIsJaar() ? `T:\\Dossiers\\${AKK.root.name}` : `T:\\${AKK.root && !akkIsChecklists() ? AKK.root.name : "Dossiers"}\\${AKK_JAAR}`);
+const akkJaarTekst = () => `${AKK_SCHIJF}${AKK_DOSSIERS}`;
 async function submappenVan(map) {
   const uit = [];
   for await (const [naam, h] of map.entries()) if (h.kind === "directory" && !naam.startsWith(".") && !naam.startsWith("~")) uit.push(h);
@@ -7177,15 +7285,17 @@ function dossierIndex(opnieuw = false) {
   if (UI.dosLaden) return UI.dosLaden; // nooit twee keer tegelijk lezen
   UI.dosVoortgang = null;
   UI.dosLaden = (async () => {
-    const jaar = await akkJaarMap();
-    if (!jaar) return [];
-    const voor = [jaar.name]; // altijd vanaf T:\Dossiers, ook als de jaarmap gekoppeld is
-    const ogs = (await submappenVan(jaar)).sort((a, b) => a.name.localeCompare(b.name, "nl"));
+    const dos = await akkDossiersMap();
+    if (!dos) return [];
+    // alle jaarmappen (V1.27), het nieuwste jaar eerst; per opdrachtgever onthoudt de tool het jaar
+    const jaren = (await submappenVan(dos)).filter((j) => /^\d{4}$/.test(j.name)).sort((a, b) => b.name.localeCompare(a.name));
+    const ogs = [];
+    for (const j of jaren) (await submappenVan(j)).sort((a, b) => a.name.localeCompare(b.name, "nl")).forEach((og) => { og.jaar = j.name; ogs.push(og); });
     const lijst = [];
     UI.dosDeel = lijst; UI.dosVoortgang = { klaar: 0, tot: ogs.length };
     for (let i = 0; i < ogs.length; i += PARALLEL) {
-      const delen = await Promise.all(ogs.slice(i, i + PARALLEL).map(async (og) => { try { return (await submappenVan(og)).map((h) => ({ og: og.name, naam: h.name, handle: h })); } catch { return []; } }));
-      delen.flat().forEach((d) => lijst.push({ ...d, rel: [...voor, d.og, d.naam].join("\\"), zoek: normTekst(`${d.naam} ${d.og}`) }));
+      const delen = await Promise.all(ogs.slice(i, i + PARALLEL).map(async (og) => { try { return (await submappenVan(og)).map((h) => ({ og: og.name, jaar: og.jaar, naam: h.name, handle: h })); } catch { return []; } }));
+      delen.flat().forEach((d) => lijst.push({ og: d.og, naam: d.naam, handle: d.handle, rel: [d.jaar, d.og, d.naam].join("\\"), zoek: normTekst(`${d.naam} ${d.og} ${d.jaar}`) }));
       UI.dosVoortgang.klaar = Math.min(ogs.length, i + PARALLEL);
       if (!UI.dosIndex) dosLijstStraks(); // alleen tussendoor tekenen als er nog niets onthouden was
     }
@@ -7212,7 +7322,7 @@ function dosCacheBewaar() {
 }
 /* Na toegang: onthouden lijst klaarzetten en één keer per sessie op de achtergrond bijwerken. */
 async function dossierIndexVooraf() {
-  if (UI.dosVooraf || !AKK.root || AKK.toegang !== "granted" || akkIsChecklists() || MODUS !== "bestand") return;
+  if (UI.dosVooraf || !AKK.root || AKK.toegang !== "granted" || MODUS !== "bestand") return;
   UI.dosVooraf = true;
   await dosCacheLaad();
   dosLijstTekenen();
@@ -7220,17 +7330,15 @@ async function dossierIndexVooraf() {
 }
 function dossierKiezerHtml() {
   if (!akkKan() || MODUS !== "bestand") return "";
-  if (!AKK.root) return `<div class="doskies leeg"><span>Koppel één keer <b>T:\\Dossiers\\${AKK_JAAR}</b>; daarna kies je het dossier hier uit een lijst, zonder Verkenner.</span><button class="k stil" data-actie="akkkoppel">${svgMap(14)} Koppel T:\\Dossiers\\${AKK_JAAR}</button></div>`;
-  // alleen .checklists gekoppeld: de browser kan niet één map hoger kijken, dus de jaarmap opnieuw kiezen
-  if (akkIsChecklists()) return `<div class="doskies leeg"><span>Nu is alleen <b>.checklists</b> gekoppeld. Kies één map hoger, <b>T:\\Dossiers\\${AKK_JAAR}</b>, dan zoekt de tool daar ook de dossiers.</span><button class="k stil" data-actie="akkkoppel">${svgMap(14)} Koppel T:\\Dossiers\\${AKK_JAAR}</button></div>`;
+  if (!AKK.root) return `<div class="doskies leeg"><span>Koppel één keer de schijf <b>T:\\</b>; daarna kies je het dossier hier uit een lijst, zonder Verkenner.</span><button class="k stil" data-actie="akkkoppel">${svgMap(14)} Koppel T:\\</button></div>`;
   if (AKK.toegang !== "granted") return `<div class="doskies leeg"><span>De browser vraagt of de tool weer in <b>${esc(akkJaarTekst())}</b> mag kijken.</span><button class="k vol" data-actie="akktoegang">Geef toegang</button></div>`;
   return `<div class="doskies">
-    <div class="doskop"><b>Dossiers in ${esc(akkJaarTekst())}</b><span class="dosstatus" id="dosStatus"></span><button class="linkje" data-actie="dosopnieuw">vernieuw</button></div>
+    <div class="doskop"><b>Zoek in ${esc(akkJaarTekst())}</b><span class="dosstatus" id="dosStatus"></span><button class="linkje" data-actie="dosopnieuw">vernieuw</button></div>
     <input id="dosZoek" class="invoer" type="search" data-doszoek placeholder="Zoek op dossiernummer, adres of opdrachtgever" autocomplete="off" spellcheck="false" aria-label="Zoek een dossier">
     <div id="dosLijst" class="doslijst" aria-live="polite"><span class="zacht dosbezig">Mappen lezen…</span></div>
   </div>`;
 }
-const dosRij = (d) => `<button type="button" class="dosrij" data-dosrel="${esc(d.rel)}"><b>${esc(d.naam)}</b><small>${esc(d.og)}</small></button>`;
+const dosRij = (d) => `<button type="button" class="dosrij" data-dosrel="${esc(d.rel)}"><b>${esc(d.naam)}</b><small>${esc(d.og)} · ${esc(String(d.rel).split("\\")[0])}</small></button>`; // met het jaar (V1.27)
 /* Wacht niet op het lezen: toon wat er is (onthouden lijst of wat al gelezen is) en start zo nodig het lezen. */
 async function vulDossierLijst(opnieuw = false) {
   if (!$("#dosLijst")) return;
@@ -7314,13 +7422,13 @@ function vraagToegangBijStart() {
   const nieuw = !AKK.root;
   const daarna = (p) => Promise.resolve(p).catch(() => {}).finally(() => setTimeout(vraagWieBenJe, 50));
   openVenster({
-    titel: nieuw ? "Koppel de map met dossiers" : "Geef de tool toegang",
+    titel: nieuw ? "Koppel de schijf T:\\" : "Geef de tool toegang",
     tekst: nieuw
-      ? `Kies één keer <b>T:\\Dossiers\\${AKK_JAAR}</b>. Daarin staan de checklists ter akkoord en zoek je de dossiers. De browser onthoudt de map.`
+      ? `${AKK.oudeKoppeling ? "De checklists staan nu in <b>T:\\Checklists</b>, voor alle jaren. " : ""}Kies één keer de schijf <b>T:\\</b> (bovenaan in Verkenner, niet een map daarin). Daarin staan <b>Checklists</b> en <b>Dossiers</b>. De browser onthoudt het.`
       : `De browser vraagt bij elke start of de tool weer in <b>${esc(akkJaarTekst())}</b> mag kijken en schrijven. Klik op Geef toegang en kies daarna in het venster van de browser <b>Toestaan</b> (staat er ‘bij elk bezoek’, kies dat: dan vraagt hij het niet meer).`,
     knoppen: [
       { tekst: "Later", actie: () => { try { sessionStorage.setItem("checklisttool:toegangLater", "1"); } catch {} setTimeout(vraagWieBenJe, 50); } },
-      { tekst: nieuw ? `${svgMap(15)} Kies T:\\Dossiers\\${AKK_JAAR}` : "Geef toegang", klasse: "cta", actie: () => { daarna(nieuw ? akkKoppel() : akkToegang()); } },
+      { tekst: nieuw ? `${svgMap(15)} Kies T:\\` : "Geef toegang", klasse: "cta", actie: () => { daarna(nieuw ? akkKoppel() : akkToegang()); } },
     ],
   });
 }
@@ -7436,8 +7544,9 @@ async function akkPadUitMap() {
   if (!S.bron?.handle || !AKK.root || AKK.toegang !== "granted" || typeof AKK.root.resolve !== "function") return false;
   try {
     const delen = await AKK.root.resolve(S.bron.handle);
-    if (!delen || !delen.length) return false;
-    S.relPad = akkIsJaar() ? [AKK.root.name, ...delen] : delen; // altijd vanaf T:\Dossiers
+    // vanaf T:\ komt er ["Dossiers", "2026", …]; relPad begint (zoals altijd) na Dossiers
+    if (!delen || delen.length < 2 || delen[0].toLowerCase() !== AKK_DOSSIERS.toLowerCase()) return false;
+    S.relPad = delen.slice(1);
     if (!S.dossier.padHand) S.dossier.pad = afgeleidPad();
     return true;
   } catch { return false; }
@@ -7445,14 +7554,9 @@ async function akkPadUitMap() {
 async function dossierMapVan(data) {
   const delen = data.relPad || relPadUitPad(data.dossier?.pad);
   if (!delen || !delen.length) throw new Error("het pad van het dossier is onbekend");
-  let d = AKK.root, rest = delen;
-  if (akkIsChecklists()) throw new Error("koppel T:\\Dossiers\\2026 in plaats van alleen .checklists");
-  if (akkIsJaar()) {
-    // relPad begint bij T:\Dossiers; de jaarmap is al gekoppeld
-    if (delen[0].toLowerCase() !== AKK.root.name.toLowerCase()) throw new Error(`het dossier staat niet in ${akkJaarTekst()}`);
-    rest = delen.slice(1);
-  }
-  for (const s of rest) d = await d.getDirectoryHandle(s);
+  let d = await akkDossiersMap();
+  if (!d) throw new Error(`koppel de schijf ${AKK_SCHIJF}: daarin staat ${AKK_DOSSIERS}`);
+  for (const s of delen) d = await d.getDirectoryHandle(s);
   return d;
 }
 /* 06. Checklist in het dossier (of een andere map met Checklist in de naam); bestaat hij niet, dan maken. */
@@ -7526,7 +7630,12 @@ async function akkRondAf(item) {
 
 /* ---------------- ter akkoord sturen (vanuit Overzicht of Akkoord) ---------------- */
 function akkId() {
-  if (S.type === "portefeuille") return veiligeNaam(portNaam(S.dossier, " - ") || S.bron?.naam || "portefeuille");
+  if (S.type === "portefeuille") {
+    // T:\Checklists geldt voor alle jaren: "2026 Q4 - Stadshaven Wonen B.V", zodat jaren en kwartalen niet botsen
+    const d = S.dossier, q = /^Q[1-4]$/.test(d.terugkerend || "") ? ` ${d.terugkerend}` : "";
+    const naam = portNaam(d, " - ") || S.bron?.naam || "portefeuille";
+    return veiligeNaam(d.jaar ? `${d.jaar}${q} - ${naam}` : naam);
+  }
   const nr = S.dossier.dossiernummer || S.objecten[0]?.nr || S.bron?.naam || "dossier";
   const v = String(S.dossier.versie || S.objecten[0]?.versie || "01").split(",")[0].trim() || "01";
   return veiligeNaam(`${nr}-${v}`);
@@ -7602,8 +7711,8 @@ async function akkStuur(tax, sec, door) {
   if (UI.scherm === "overzicht") tekenOverzicht();
   return data;
 }
-/* Daarna: een mail aan de twee, met waar ze de checklist vinden. */
-function akkGestuurd(data) {
+/* De mail aan de twee, met waar ze de checklist vinden (ook als voorbeeld op Vraag akkoord). */
+function akkMail(data) {
   const naam = (ini) => teamLid(ini)?.naam || ini;
   const [tax, sec] = data.vraag;
   const t = data.telling || {};
@@ -7613,7 +7722,7 @@ function akkGestuurd(data) {
     `De checklist van ${data.titel} staat ter akkoord${data.ronde > 1 ? ` (ronde ${data.ronde})` : ""}.`,
     `Aanwezig ${t.ok ?? 0} · n.v.t. ${t.nvt ?? 0} · ontbreekt ${(t.mist ?? 0) + (t.deels ?? 0)}.`,
     "",
-    "Akkoord geven: open de Checklist Tool. De checklist staat bovenaan bij \"wacht op jouw akkoord\".",
+    "Akkoord geven: open de Checklist Tool. In het Dashboard staat hij bij \"Te checken\".",
     `Gevraagd: 1e taxateur ${tax.ini}, secretariaat ${sec.ini}.`,
     `Map: ${akkPadTekst()}`,
     "",
@@ -7621,10 +7730,17 @@ function akkGestuurd(data) {
     naam(data.door),
   ].join("\r\n");
   const aan = [tax.ini, sec.ini].map((i) => teamLid(i)?.email || naam(i)).filter(Boolean).join("; ");
-  const mailto = `mailto:${encodeURIComponent(aan)}?subject=${encodeURIComponent(`Checklist ${data.id} ter akkoord · ${data.titel}`)}&body=${encodeURIComponent(tekst)}`;
+  const onderwerp = `Checklist ${data.id} ter akkoord · ${data.titel}`;
+  const mailto = `mailto:${encodeURIComponent(aan)}?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(tekst)}`;
+  return { aan, onderwerp, tekst, mailto };
+}
+/* Na het sturen vanuit het venster (oude weg, nog voor tests): de mail aanbieden. */
+function akkGestuurd(data) {
+  const naam = (ini) => teamLid(ini)?.naam || ini;
+  const [tax, sec] = data.vraag, { mailto } = akkMail(data);
   openVenster({
     titel: "Ter akkoord gestuurd",
-    tekst: `Checklist <b>${esc(data.id)}</b> staat in ${esc(akkPadTekst())}\\data. ${esc(naam(tax.ini))} en ${esc(naam(sec.ini))} zien hem in de tool bij “wacht op jouw akkoord”.`,
+    tekst: `Checklist <b>${esc(data.id)}</b> staat in ${esc(akkPadTekst())}\\data. ${esc(naam(tax.ini))} en ${esc(naam(sec.ini))} zien hem in hun dashboard bij “Te checken”.`,
     lijf: `<p class="sttekst">Laat het ze weten met een korte mail. Outlook opent hem; versturen doe je zelf.</p>`,
     knoppen: [{ tekst: "Sluiten" }, { tekst: "Mail opstellen", klasse: "cta", actie: () => { location.href = mailto; } }],
   });
@@ -7633,7 +7749,7 @@ function akkGestuurd(data) {
 /* =====================================================================
    Instellingen: het team (initialen, naam, e-mail en rollen) aanpassen
    in de tool. Met een gekoppelde map staat het in
-   T:\Dossiers\<jaar>\.checklists\instellingen.json, dus voor iedereen
+   T:\Checklists\instellingen.json, dus voor iedereen
    gelijk. Zonder map geldt het TEAM-blok bovenin dit bestand.
    ===================================================================== */
 const TEAM_BESTAND = TEAM.map((p) => ({ ...p, rollen: [...p.rollen] }));
@@ -7694,7 +7810,7 @@ function instTekenRijen(lijst) {
 function instBronTekst() {
   if (TEAM_BRON.soort === "map") return `Gedeeld voor iedereen in <b>${esc(akkPadTekst())}\\instellingen.json</b>${TEAM_BRON.bijgewerkt ? ` · bijgewerkt ${esc(datumKort(new Date(TEAM_BRON.bijgewerkt)))}${TEAM_BRON.door ? " door " + esc(TEAM_BRON.door) : ""}` : ""}.`;
   if (akkKan() && AKK.root && AKK.toegang === "granted") return `Nu nog uit het TEAM-blok van dit bestand. Met Opslaan geldt het voor iedereen, in <b>${esc(akkPadTekst())}\\instellingen.json</b>.`;
-  return `Nu uit het TEAM-blok van dit bestand. Koppel de map T:\\Dossiers\\${AKK_JAAR} om het team voor iedereen op te slaan.`;
+  return `Nu uit het TEAM-blok van dit bestand. Koppel de schijf T:\\ om het team voor iedereen op te slaan in T:\\Checklists.`;
 }
 /* Zodra het team een beheerder heeft, mag alleen die het team opslaan. */
 const instMagBewaren = () => !TEAM.some((p) => p.rollen.includes("beheerder")) || isBeheerder();
@@ -7805,7 +7921,7 @@ async function instBewaar(geladen) {
 /* =====================================================================
    Handtekeningen (sinds V1.24): de beheerder koppelt een gescande
    handtekening aan iemand uit het team en stelt grootte en plek in.
-   Ze staan in T:\Dossiers\<jaar>\.checklists\handtekeningen.json, nooit
+   Ze staan in T:\Checklists\handtekeningen.json, nooit
    in dit bestand (de repo is openbaar). De tool zet ze in de pdf bij een
    akkoord en bij wie de checklist invulde.
    Per persoon: { beeld (png, kleur + doorzichtig), px, py, inkt, bron,
@@ -7913,7 +8029,7 @@ async function htLaad(mapNu = false) {
   }
   await htUitMap(mapNu);
 }
-/* De map .checklists\handtekeningen (V1.26): zet daar een scan neer, bijvoorbeeld daan_klaver_sign.png, en de tool
+/* De map Checklists\handtekeningen (V1.26): zet daar een scan neer, bijvoorbeeld daan_klaver_sign.png, en de tool
    koppelt hem bij het openen zelf aan die persoon. Grootte, plek, dikte en kleur blijven in handtekeningen.json staan;
    een nieuwe scan van iemand die er al is, houdt die instellingen. Een plaatje heet bekend als het met dezelfde naam en
    tijd al in de lijst staat. Kan de tool de naam niet koppelen, dan staat het in HT.losse en kies je in het venster
@@ -8092,7 +8208,7 @@ async function toonHandtekeningen() {
     titel: "Handtekeningen",
     tekst: "Koppel een gescande handtekening aan iemand uit het team. Hij komt in de pdf bij een akkoord (taxateur, secretariaat) en bij wie de checklist invulde. Stel grootte en plek in tot het voorbeeld klopt.",
     breed: "heel",
-    lijf: `<div class="instbron">${kan ? `Gedeeld voor iedereen in <b>${esc(akkPadTekst())}\\handtekeningen.json</b>${HT.bijgewerkt ? ` · bijgewerkt ${esc(datumKort(new Date(HT.bijgewerkt)))}${HT.door ? " door " + esc(HT.door) : ""}` : ""}. Wie de map kan openen, kan ze ook zien.` : `Koppel eerst de map T:\\Dossiers\\${AKK_JAAR}: daar staan de handtekeningen, voor iedereen gelijk.`}</div>
+    lijf: `<div class="instbron">${kan ? `Gedeeld voor iedereen in <b>${esc(akkPadTekst())}\\handtekeningen.json</b>${HT.bijgewerkt ? ` · bijgewerkt ${esc(datumKort(new Date(HT.bijgewerkt)))}${HT.door ? " door " + esc(HT.door) : ""}` : ""}. Wie de map kan openen, kan ze ook zien.` : `Koppel eerst de schijf T:\\: in T:\\Checklists staan de handtekeningen, voor iedereen gelijk.`}</div>
       ${kan ? `<div class="htmapuitleg">${svgMap(15)}<span>Of zet de scans in <b>${esc(akkPadTekst())}\\${HT_MAP}</b>. Bij het openen koppelt de tool nieuwe plaatjes zelf op naam; grootte en plek stel je hier in.${uitMap.length ? ` <b>Net uit de map: ${esc(uitMap.join(", "))}.</b>` : ""}${(HT.losse || []).length ? ` Kies hieronder van wie ${(HT.losse || []).length === 1 ? "het plaatje zonder naam is" : "de plaatjes zonder naam zijn"}.` : ""}</span></div>` : ""}
       <div class="instacties" style="margin:0 0 12px"><button type="button" class="k vol" id="htKies">+ Kies plaatjes</button><span class="zacht htuitleg">png of jpg, meer tegelijk mag; de naam (bijv. daan_klaver_sign.png) koppelt hem zelf aan de juiste persoon.</span>
         <input type="file" id="htBestand" accept="image/png,image/jpeg" multiple hidden></div>
@@ -8181,7 +8297,7 @@ async function htProef(rijen) {
     y += 14;
     const kol = [L, L + W * 0.36, L + W * 0.5, L + W];
     for (const r of rijen) {
-      const vak = pdfAkkVak({ soort: "ok", kop: `Akkoord · ${persoonTekst(r.ini)}`, regel: `in de Checklist Tool · ${datumNL(nu)} ${tijdNL(nu)}`, voet: `Vastgelegd: .checklists\\akkoord\\voorbeeld · ${r.ini}.json`, hand: r.ini }, HT_VAK);
+      const vak = pdfAkkVak({ soort: "ok", kop: `Akkoord · ${persoonTekst(r.ini)}`, regel: `in de Checklist Tool · ${datumNL(nu)} ${tijdNL(nu)}`, voet: `Vastgelegd: Checklists\\akkoord\\voorbeeld · ${r.ini}.json`, hand: r.ini }, HT_VAK);
       if (y + vak.h > 280) { pen.nieuw(); y = 18; }
       pen.rect(L, y, W, vak.h, { lijn: "#C4C5CC", dikte: 0.2 });
       pen.tekst(kol[0] + 1.6, y + 4.6, pdfPast(persoonTekst(r.ini), "F1", 7.5, kol[1] - kol[0] - 3), { pt: 7.5 });
@@ -8348,13 +8464,23 @@ function rOpmerking() {
   const t = (S.dossier.opmerking || "").trim();
   return t ? `<div class="ropmerking"><span>Toelichting</span><p>${esc(t)}</p></div>` : "";
 }
+/* De stand bovenaan het blad; per = de gevraagde akkoorden (met antwoord als dat er is). */
+function rStandHtml(t, per, punten) {
+  const { gegeven, terAkk, open } = telMetAkkoord(t, per, punten);
+  const rond = per.length > 0 && per.every((p) => p.antwoord?.akkoord);
+  const deel = (tekst, bol = "") => `<span class="rs">${bol ? `<i class="rbol ${bol}"></i>` : ""}${tekst}</span>`;
+  return deel(`<b>${(t.klaar ?? 0) + gegeven}/${t.totaal ?? 0}</b> nagelopen`) + deel(`<b>${t.ok ?? 0}</b> aanwezig`, "ok") + deel(`<b>${t.nvt ?? 0}</b> n.v.t.`, "nvt")
+    + deel(`<b>${(t.mist ?? 0) + (t.deels ?? 0)}</b> ontbreekt${t.deels ? " of deels" : ""}`, "mist")
+    + (open > 0 ? `<span class="rs ropen"><b>${open}</b> open</span>` : "")
+    + (terAkk ? `<span class="rs ropen"><b>${terAkk}</b> ter akkoord</span>` : rond || open <= 0 ? `<span class="rs rklaar">${svgVink(9, 3.4)} ${rond ? "akkoord gegeven" : "compleet nagelopen"}</span>` : "");
+}
 function rKop(vervolg = false) {
-  const t = tellingen();
+  const t = tellingen(true);
   const d = S.dossier;
   const sub = [d.opdrachtgever, d.typeTaxatie, S.type === "portefeuille" ? `portefeuille, ${meervoud(S.objecten.length, "object", "objecten")}` : "enkel object"].filter(Boolean).map(esc).join(" · ");
   if (vervolg) return `<div class="rkop vervolg">${A4.sjabloon === "kubus" ? kubusBand() + rRaster() : ""}<i class="rgeel"></i><div class="rtekst"><div class="rklein">Checklist digitaal dossier · vervolg</div><h1>${rTitel()}</h1></div><div class="rr">${merkSvg("rlogo")}</div></div>`;
   return `<div class="rkop">${A4.sjabloon === "kubus" ? kubusBand() + rRaster() : ""}<i class="rgeel"></i><div class="rtekst"><div class="rklein">Checklist digitaal dossier</div><h1>${rTitel()}</h1><div class="rsub">${sub}</div></div><div class="rr">${merkSvg("rlogo")}<span class="rdatum">${datumLang(new Date())}</span></div></div>
-    <div class="rstand"><span class="rs"><b>${t.klaar}/${t.totaal}</b> nagelopen</span><span class="rs"><i class="rbol ok"></i><b>${t.ok}</b> aanwezig</span><span class="rs"><i class="rbol nvt"></i><b>${t.nvt}</b> n.v.t.</span><span class="rs"><i class="rbol mist"></i><b>${t.mist + t.deels}</b> ontbreekt${t.deels ? " of deels" : ""}</span>${(() => { const terAkk = A4.akkoord ? AKK_ROLLEN.filter((r) => A4.akkoord[r.pid] && !S.punten[r.pid].status).length : 0; const open = t.open - terAkk; return (open ? `<span class="rs ropen"><b>${open}</b> open</span>` : terAkk ? "" : `<span class="rs rklaar">${svgVink(9, 3.4)} compleet nagelopen</span>`) + (terAkk ? `<span class="rs ropen"><b>${terAkk}</b> ter akkoord</span>` : ""); })()}</div>`;
+    <div class="rstand">${rStandHtml(t, A4.akkoord ? AKK_ROLLEN.map((r) => A4.akkoord[r.pid]).filter(Boolean) : [], PUNTEN.map((p) => ({ id: p.id, status: S.punten[p.id].status })))}</div>`;
 }
 function rObjectBijlage() {
   const items = PUNTEN.filter((p) => p.scope === "object");
